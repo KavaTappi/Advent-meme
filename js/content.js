@@ -5,7 +5,9 @@ window.ACATONI_CONFIG = {
   // Sblocco temporaneo della prima card, anche su GitHub Pages. Imposta false a sviluppo finito.
   unlockFirstDayForDevelopment: true,
   title: "ACATONI",
-  intro: "Dietro ogni casella, una sorpresa.\nAprine una al giorno e aspetta il Natale con noi.",
+  intro: "Il natal è alle porte e di feste farem scorte\n, guardando indietro a questi giorni passati, ci accorgiam che siamo scatenati!\n\
+  Tra risate improvvise, battute e follie,abbiamo riempito di vita le nostre giornate e le nostre vie.\n\
+  Quindi brindiamo pure al Natale che sta per arrivare, ma soprattutto a tutto ciò che non potremo mai scordare!n",
   lockedImage: "./Images/box-notOpen.png",
   fallbackImage: "./Images/placeholder.png",
   galleryButton: "Apri la gallery",
@@ -22,17 +24,36 @@ window.ACATONI_CONFIG = {
 */
 const DAY_CONTENT = {
   1: {
-    title: "Si comincia!",
-    description: "Il conto alla rovescia più buono dell'anno comincia qui. Scopri la prima sorpresa di ACATONI.",
-    image: "./Images/placeholder.png",
+    title: "11000",
+    description: "Dicembre arriva, il freddo si fa sentire,\n\
+la prima casella siamo pronti ad aprire!\n\
+Inizia oggi il nostro Avvento speciale,\n\
+il conto alla rovescia verso il Natale.\n\
+\n\
+Oggi brindiamo a un evento sensazionale,\n\
+è il compleanno della nostra Agnese nazionale!\n\
+\n\
+24 sono gli anni ed, ancor di più i malanni,\n\
+andiamo avanti con qualche acciacco\n\
+pronti ormai per il prossimo pacco!",
+    image: "./Images/day-01/carousel/01.jpeg",
     imageAlt: "Biscotti e decorazioni di Natale",
     gallery: [
       {
-        src: "./Images/day-01/box-01-background.png",
+        src: "./Images/day-01/carousel/02.jpeg",
         alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
-        caption: "Il primo assaggio di Natale.",
+        caption: "Ecco il nostro Babbo Natale, con un gran pacco da scartare.",
       },
-      // Esempio: { src: "./Images/day-01/foto-02.jpg", alt: "Descrizione della foto", caption: "La tua didascalia" },
+      {
+        src: "./Images/day-01/carousel/04.jpeg",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Gli occhi dobbiam aguzzare per capir dove il custode dovrà sostare",
+      },
+            {
+        src: "./Images/day-01/carousel/03.jpeg",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Del forno è il custode, dio cane non so che fa rima con sutode comunque è spaventoso. ",
+      },
     ],
   },
   // 2: {
