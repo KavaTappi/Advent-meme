@@ -1,0 +1,36 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { isUnlocked, cardImage } = require("../js/calendar.js");
+const config = { year: 2026, timeZone: "Europe/Rome", lockedImage: "locked.png" };
+
+test("lo sblocco avviene a mezzanotte italiana, non a mezzanotte UTC", () => {
+  assert.equal(isUnlocked(1, new Date("2026-11-30T22:59:59Z"), config), false);
+  assert.equal(isUnlocked(1, new Date("2026-11-30T23:00:00Z"), config), true);
+  assert.equal(isUnlocked(2, new Date("2026-12-01T22:59:59Z"), config), false);
+  assert.equal(isUnlocked(2, new Date("2026-12-01T23:00:00Z"), config), true);
+});
+
+test("i giorni passati rimangono aperti, quelli futuri rimangono chiusi", () => {
+  for (let day = 1; day <= 24; day++) {
+    assert.equal(isUnlocked(day, new Date("2026-12-12T12:00:00Z"), config), day <= 12);
+    assert.equal(isUnlocked(day, new Date("2026-01-01T12:00:00Z"), config), false);
+    assert.equal(isUnlocked(day, new Date("2027-01-01T12:00:00Z"), config), true);
+  }
+});
+
+test("il 24 dicembre si sblocca solo alla propria data", () => {
+  assert.equal(isUnlocked(24, new Date("2026-12-23T22:59:59Z"), config), false);
+  assert.equal(isUnlocked(24, new Date("2026-12-23T23:00:00Z"), config), true);
+});
+
+test("il primo giorno mostra la sua icona anche quando è bloccato", () => {
+  const before = new Date("2026-11-20T12:00:00Z");
+  assert.equal(cardImage({ day: 1, cardImage: "day-01.png" }, before, config), "day-01.png");
+  assert.equal(isUnlocked(1, before, config), false);
+  assert.equal(cardImage({ day: 2, cardImage: "day-02.png" }, before, config), "locked.png");
+  assert.equal(cardImage({ day: 2, cardImage: "day-02.png" }, new Date("2026-12-02T12:00:00Z"), config), "day-02.png");
+});
+
+test("l'anno è configurabile", () => {
+  assert.equal(isUnlocked(1, new Date("2026-12-25T12:00:00Z"), { ...config, year: 2027 }), false);
+});

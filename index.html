@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#285d3c">
+  <meta name="description" content="Il calendario dell'Avvento ACATONI. Una casella, una sorpresa, ogni giorno fino a Natale.">
+  <title>ACATONI — Calendario dell'Avvento</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./js/content.js" defer></script>
+  <script src="./js/calendar.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+  <main class="calendar">
+    <header class="calendar-header">
+      <p class="eyebrow">IL CALENDARIO DELL'AVVENTO</p>
+      <h1 id="site-title">ACATONI</h1>
+      <p id="site-intro" class="intro"></p>
+      <p id="calendar-status" class="calendar-status"></p>
+    </header>
+    <section id="calendar-grid" class="calendar-grid" aria-label="Le 24 sorprese di dicembre"></section>
+    <noscript><p class="noscript">Attiva JavaScript per aprire le caselle del calendario.</p></noscript>
+    <footer class="calendar-footer"><span aria-hidden="true">✧</span> Un giorno alla volta, fino a Natale. <span aria-hidden="true">✧</span></footer>
+  </main>
+
+  <dialog id="day-dialog" class="day-dialog" aria-labelledby="dialog-title">
+    <button id="close-dialog" class="icon-button close-button" type="button" aria-label="Chiudi la finestra" autofocus>×</button>
+    <div id="day-detail" class="day-detail">
+      <img id="detail-image" class="detail-image" alt="">
+      <div class="detail-copy">
+        <p id="detail-date" class="detail-date"></p>
+        <h2 id="dialog-title"></h2>
+        <p id="detail-description" class="detail-description"></p>
+        <button id="open-gallery" class="primary-button" type="button">Apri la gallery</button>
+      </div>
+    </div>
+    <section id="gallery-view" class="gallery-view" aria-label="Gallery del giorno" hidden>
+      <button id="back-to-day" class="text-button" type="button">Torna alla sorpresa</button>
+      <h2 id="gallery-title"></h2>
+      <div id="gallery-content">
+        <figure class="gallery-figure">
+          <img id="gallery-image" class="gallery-image" alt="">
+          <figcaption id="gallery-caption"></figcaption>
+        </figure>
+        <div class="gallery-controls">
+          <button id="previous-image" class="secondary-button" type="button" aria-label="Immagine precedente">Precedente</button>
+          <span id="gallery-counter" role="status" aria-live="polite" aria-atomic="true"></span>
+          <button id="next-image" class="secondary-button" type="button" aria-label="Immagine successiva">Successiva</button>
+        </div>
+      </div>
+      <p id="gallery-empty" class="gallery-empty" hidden></p>
+    </section>
+  </dialog>
+
+  <div id="snackbar" class="snackbar" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
