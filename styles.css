@@ -82,7 +82,7 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 .gallery-view h2 { padding-right: 20px; font-size: 2rem; }
 .gallery-figure { margin: 0; }
 .gallery-image { display: block; width: 100%; height: min(52dvh, 480px); object-fit: contain; }
-.gallery-figure figcaption { margin-top: 14px; text-align: center; line-height: 1.5; }
+.gallery-figure figcaption { margin-top: 14px; text-align: center; line-height: 1.5; white-space: pre-line; }
 .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; }
 #gallery-counter { white-space: nowrap; font-size: .9rem; }
 .gallery-empty { padding: 48px 12px; text-align: center; line-height: 1.6; }

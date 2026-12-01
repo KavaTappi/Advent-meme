@@ -58,6 +58,49 @@ pronti ormai per il prossimo pacco!",
       },
     ],
   },
+    2: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-02/Frah Quintale - Hai visto mai.mp3",
+    title: "Parmata Ghe Mel",
+    description: "Il primo pacco abbiamo scartato\n\
+ed il nostro viaggio per il Natale ufficialmente abbiam iniziato!\n\
+È il secondo giorno di questo Avvento speciale,\n\
+dove ogni ricordo diventa un regalo eccezionale.\n\
+Dalla grande Milano a quella che è la patria del prosciutto e del formaggio,\n\
+abbiamo fatto tutti insieme un indimenticabile viaggio:\n\
+tra risate, chiacchiere e un po' di sana baldoria fino a Parma,\n\
+che il nostro iconico gruppo, unite e inarrestabili,\n\
+è nato!\n",
+    image: "./Images/day-02/carousel/01.png",
+    imageAlt: "Biscotti e decorazioni di Natale",
+    gallery: [
+      {
+        src: "./Images/day-02/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Di prosciutto abbiam fatto scorpacciata,\n\
+        tanto che la nostra pancia non ci è bastata!\n\
+        Eppure, oltre al cibo, c'era un altro dettaglio da ricordare:\n\
+        faceva un caldo così assurdo che sembrava di stare al mare!\n\
+        Sotto un sole cocente che non ci dava tregua né riparo,\n\
+        abbiamo sudato l'anima, questo è poco ma sicuro, e ben chiaro!",
+      },
+      {
+        src: "./Images/day-02/carousel/04.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Dato che il nostro forte è esagerare,\n\
+        anche un panino abbiamo deciso di portare.\n\
+        Di cipolla l'odore in treno abbiam sofferto,\n\
+        ma la bontà del caval pist abbiamo scoperto!\n\
+        E come se non bastasse per la nostra gola infinita,\n\
+        la giornata di certo non era ancora finita:\n\
+        con il pollo fritto abbiamo fatto una sgravata memorabile,\n\
+        sfidando lo stomaco in modo davvero inarrestabile!\n\
+        Forza Përma, forza Përma,\n\
+        che nador gh'è chi se feërma!",
+      },
+
+    ],
+  },
   // 2: {
   //   title: "Il titolo del secondo giorno",
   //   description: "Il testo della finestra in primo piano.",
