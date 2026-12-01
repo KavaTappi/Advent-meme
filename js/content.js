@@ -4,8 +4,8 @@ window.ACATONI_CONFIG = {
   timeZone: "Europe/Rome",
   // Sblocco temporaneo della prima card, anche su GitHub Pages. Imposta false a sviluppo finito.
   unlockFirstDayForDevelopment: true,
-  title: "ACATONI",
-  intro: "Il natal è alle porte e di feste farem scorte\n, guardando indietro a questi giorni passati, ci accorgiam che siamo scatenati!\n\
+  title: "Er monnezzari",
+  intro: "Il natal è alle porte e di feste farem scorte,\n guardando indietro a questi giorni passati, ci accorgiam che siamo scatenati!\n\
   Tra risate improvvise, battute e follie,abbiamo riempito di vita le nostre giornate e le nostre vie.\n\
   Quindi brindiamo pure al Natale che sta per arrivare, ma soprattutto a tutto ciò che non potremo mai scordare!n",
   lockedImage: "./Images/box-notOpen.png",
@@ -24,6 +24,8 @@ window.ACATONI_CONFIG = {
 */
 const DAY_CONTENT = {
   1: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-01/Happy Birthday_128k.mp3",
     title: "11000",
     description: "Dicembre arriva, il freddo si fa sentire,\n\
 la prima casella siamo pronti ad aprire!\n\
@@ -52,7 +54,7 @@ pronti ormai per il prossimo pacco!",
             {
         src: "./Images/day-01/carousel/03.jpeg",
         alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
-        caption: "Del forno è il custode, dio cane non so che fa rima con sutode comunque è spaventoso. ",
+        caption: "Del forno è il custode, ma di bellezza sicur non gode",
       },
     ],
   },
@@ -79,6 +81,7 @@ window.ACATONI_DAYS = Array.from({ length: 24 }, (_, index) => {
     description: "Un altro giorno, una nuova sorpresa da scoprire insieme.",
     image: cardImage,
     imageAlt: `La sorpresa del ${day} dicembre`,
+    audioSrc: "",
     gallery: [],
     ...DAY_CONTENT[day],
   };

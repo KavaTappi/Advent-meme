@@ -9,6 +9,8 @@
   --modal-bg: #ffffff;
   --body-font: "Trebuchet MS", Arial, sans-serif;
   --title-font: Georgia, "Times New Roman", serif;
+  /* Durata scopertura: valori maggiori = più lenta; minori = più veloce. */
+  --reveal-duration: 1.2s;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -22,6 +24,8 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 h1 { margin: 0; font-family: var(--title-font); font-weight: 400; font-size: clamp(3.8rem, 8vw, 7rem); letter-spacing: .035em; line-height: 1.15; }
 .intro { margin: 22px 0 18px; font-size: clamp(1rem, 2vw, 1.35rem); line-height: 1.5; white-space: pre-line; }
 .calendar-status { margin: 0; color: var(--gold); font-size: .9rem; }
+.replay-button { margin-top: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid #eed99c66; border-radius: 22px; background: transparent; color: var(--gold); font-size: .85rem; }
+.replay-button:hover { background: #ffffff10; }
 .calendar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 .day-card { position: relative; display: grid; place-items: center; isolation: isolate; width: 100%; aspect-ratio: 1; border: 0; padding: 20px 14px 25px; background: var(--card-bg); color: var(--cream); transition: transform .2s, box-shadow .2s; }
 /* Piccoli ritagli sui quattro bordi, come i francobolli del modello Canva. */
@@ -29,6 +33,14 @@ h1 { margin: 0; font-family: var(--title-font); font-weight: 400; font-size: cla
 .day-card:nth-child(3n + 2) { background-color: #972717; }
 .day-number { position: absolute; z-index: 1; top: 13px; left: 14px; font-size: clamp(1.15rem, 2vw, 1.7rem); font-weight: 700; text-shadow: 0 1px 5px #0009; }
 .card-image { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.card-cover { display: none; position: absolute; inset: 0; width: 100%; height: 100%; padding: 20px 14px 25px; object-fit: contain; background: var(--card-bg); transform-origin: left center; pointer-events: none; z-index: 2; }
+.day-card:nth-child(3n + 2) .card-cover { background-color: #972717; }
+.day-card.is-revealing .card-cover { display: block; animation: uncover var(--reveal-duration) ease-in-out both; }
+@keyframes uncover {
+  0%, 15% { transform: perspective(700px) rotateY(0); opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: perspective(700px) rotateY(-105deg); opacity: 0; }
+}
 .card-state { position: absolute; bottom: 9px; left: 0; right: 0; font-size: .8rem; letter-spacing: .04em; }
 .day-card.is-unlocked { box-shadow: 0 0 0 1px #eed99c55; }
 .day-card.is-today { box-shadow: 0 0 25px #d4e4a444, 0 0 0 2px var(--gold); }
@@ -42,6 +54,16 @@ h1 { margin: 0; font-family: var(--title-font); font-weight: 400; font-size: cla
 .day-dialog { position: fixed; width: min(780px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 40px; border: 0; border-radius: 14px; background: var(--modal-bg); color: var(--ink); box-shadow: 0 24px 80px #00190c66; overflow-y: auto; }
 .day-dialog::backdrop { background: rgb(0 18 9 / 78%); }
 .day-dialog[open] { animation: appear .2s ease-out; }
+.day-dialog.has-audio { padding-top: 68px; }
+.audio-button { position: absolute; top: 10px; left: 16px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 24px; color: var(--ink); background: var(--cream); font-size: .9rem; }
+.audio-button[aria-pressed="true"] { background: var(--ink); color: white; }
+.audio-status { margin: 0 0 16px; color: var(--accent); font-size: .9rem; }
+.image-preview-button { display: block; width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; }
+.image-hint { display: block; margin-top: 8px; font-size: .8rem; }
+.image-dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 64px 8px 16px; border: 0; background: #07130f; color: white; overflow: auto; }
+.image-dialog::backdrop { background: #07130f; }
+.image-dialog .close-button { position: fixed; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); color: white; background: #ffffff20; }
+.full-image { display: block; width: 100%; height: 100%; object-fit: contain; }
 @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 .day-detail { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; }
 .detail-image { width: 100%; height: 320px; object-fit: contain; border-radius: 10px; }
@@ -73,7 +95,8 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
   .calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .day-dialog { padding: 40px 24px 24px; }
   .day-detail { grid-template-columns: 1fr; gap: 20px; }
-  .detail-image { height: 220px; }
+  .detail-image { display: block; height: auto; max-height: 55dvh; object-fit: contain; }
+  .gallery-image { height: auto; max-height: 60dvh; object-fit: contain; }
   .detail-copy { text-align: center; }
   .detail-description { font-size: 1rem; }
 }
@@ -88,4 +111,5 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .day-card.is-shaking { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .day-card.is-revealing .card-cover { display: none; }
 }

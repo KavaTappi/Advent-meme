@@ -18,16 +18,23 @@
       <h1 id="site-title">ACATONI</h1>
       <p id="site-intro" class="intro"></p>
       <p id="calendar-status" class="calendar-status"></p>
+      <button id="replay-reveal" class="replay-button" type="button" hidden>Ripeti animazione di oggi</button>
     </header>
     <section id="calendar-grid" class="calendar-grid" aria-label="Le 24 sorprese di dicembre"></section>
     <noscript><p class="noscript">Attiva JavaScript per aprire le caselle del calendario.</p></noscript>
-    <footer class="calendar-footer"><span aria-hidden="true">✧</span> Un giorno alla volta, fino a Natale. <span aria-hidden="true">✧</span></footer>
+    <footer class="calendar-footer"><span aria-hidden="true">✧</span> Oggi, ieri, per sempre<span aria-hidden="true">✧</span></footer>
   </main>
 
   <dialog id="day-dialog" class="day-dialog" aria-labelledby="dialog-title">
+    <button id="toggle-audio" class="audio-button" type="button" aria-pressed="false" hidden>▶ Audio</button>
+    <audio id="day-audio" loop preload="none"></audio>
+    <p id="audio-status" class="audio-status" role="status" hidden></p>
     <button id="close-dialog" class="icon-button close-button" type="button" aria-label="Chiudi la finestra" autofocus>×</button>
     <div id="day-detail" class="day-detail">
-      <img id="detail-image" class="detail-image" alt="">
+      <button id="detail-preview" class="image-preview-button" type="button" aria-label="Ingrandisci la foto della sorpresa" aria-haspopup="dialog">
+        <img id="detail-image" class="detail-image" alt="">
+        <span class="image-hint">Ingrandisci la foto</span>
+      </button>
       <div class="detail-copy">
         <p id="detail-date" class="detail-date"></p>
         <h2 id="dialog-title"></h2>
@@ -40,7 +47,10 @@
       <h2 id="gallery-title"></h2>
       <div id="gallery-content">
         <figure class="gallery-figure">
-          <img id="gallery-image" class="gallery-image" alt="">
+          <button id="gallery-preview" class="image-preview-button" type="button" aria-label="Ingrandisci la foto della gallery" aria-haspopup="dialog">
+            <img id="gallery-image" class="gallery-image" alt="">
+            <span class="image-hint">Ingrandisci la foto</span>
+          </button>
           <figcaption id="gallery-caption"></figcaption>
         </figure>
         <div class="gallery-controls">
@@ -51,6 +61,11 @@
       </div>
       <p id="gallery-empty" class="gallery-empty" hidden></p>
     </section>
+  </dialog>
+
+  <dialog id="image-dialog" class="image-dialog" aria-label="Foto ingrandita">
+    <button id="close-image" class="icon-button close-button" type="button" aria-label="Chiudi la foto ingrandita" autofocus>&times;</button>
+    <img id="full-image" class="full-image" alt="">
   </dialog>
 
   <div id="snackbar" class="snackbar" role="status" aria-live="polite" aria-atomic="true"></div>

@@ -63,6 +63,18 @@ Lo sblocco è una regola dell'interfaccia basata sull'orologio del dispositivo. 
 
 ## Anteprima e verifiche
 
+### Animazione, audio e immagini ingrandite
+
+La casella del giorno si scopre con una breve animazione quando entra in vista, una sola volta per browser e per edizione. Il ricordo viene salvato in `localStorage`; cancellando i dati del sito l'animazione torna disponibile. Se lo storage non è disponibile, il ricordo vale per la visita corrente. Le date simulate in locale usano un ricordo separato. Non vengono animate le caselle dei giorni passati, né lo sblocco anticipato di sviluppo; le preferenze di movimento ridotto vengono rispettate.
+
+Il pulsante **Ripeti animazione di oggi**, sotto il contatore delle sorprese, riporta in vista la casella odierna e ne ripete l'animazione senza cancellare la memoria della prima visita. Compare durante i giorni del calendario (1–24 dicembre dell'anno configurato), anche nelle anteprime locali. Rispetta le preferenze di movimento ridotto.
+
+Per regolare la velocità, modifica `--reveal-duration: 0.9s;` nel blocco `:root` all'inizio di `styles.css`: `0.5s` è più veloce, `1.5s` più lento. La stessa durata vale per la prima scopertura e per il replay. La curva `ease-in-out` nella regola `.day-card.is-revealing .card-cover` controlla accelerazione e decelerazione.
+
+Per abilitare l'audio di un giorno, aggiungi il file al progetto e imposta `audioSrc` nel relativo oggetto di `DAY_CONTENT`, ad esempio `audioSrc: "./Audio/day-01.mp3"`. Con un percorso vuoto il pulsante resta nascosto. Il pulsante in alto a sinistra avvia/mette in pausa la traccia in loop: la riproduzione continua nella gallery e nella foto ingrandita. Chiudendo la sorpresa (pulsante, Escape o sfondo) si interrompe; alla riapertura attende un nuovo click e riparte dall'inizio. Un file non riproducibile mostra un messaggio nella card.
+
+Su PC e dispositivi mobili, clicca o tocca la foto iniziale o quella della gallery per aprirla su tutto lo schermo mantenendo le proporzioni. Chiudi la foto con il pulsante in alto a destra o Escape per tornare alla stessa card/foto, senza interrompere l'audio.
+
 Dalla root della repository:
 
 ```sh

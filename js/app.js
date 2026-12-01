@@ -7,6 +7,13 @@
   const grid = byId("calendar-grid");
   const dialog = byId("day-dialog");
   const snackbar = byId("snackbar");
+  const audio = byId("day-audio");
+  const audioButton = byId("toggle-audio");
+  const imageDialog = byId("image-dialog");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const revealedThisSession = new Set();
+  let audioRequest = 0;
+  let audioWanted = false;
   let activeDay = null;
   let galleryIndex = 0;
   let snackbarTimer;
@@ -18,6 +25,64 @@
   const parsedPreview = /^\d{4}-\d{2}-\d{2}$/.test(previewDate || "")
     ? new Date(`${previewDate}T12:00:00Z`) : null;
   const now = () => parsedPreview && !Number.isNaN(parsedPreview.getTime()) ? parsedPreview : new Date();
+
+  function animateReveal(card) {
+    card.classList.remove("is-revealing");
+    if (reducedMotion.matches) return;
+    void card.offsetWidth; // Riavvia anche se il pulsante viene premuto durante l'animazione.
+    card.classList.add("is-revealing");
+  }
+
+  function revealToday(card, day) {
+    const storageKey = `acatoni:reveal:${location.pathname}:${parsedPreview ? "preview:" : ""}${config.year}:${day}`;
+    if (revealedThisSession.has(storageKey)) return;
+    try { if (window.localStorage.getItem(storageKey)) return; } catch { /* Storage privato/non disponibile. */ }
+    revealedThisSession.add(storageKey);
+    const reveal = () => {
+      if (rules.dateKey(now(), config.timeZone) !== config.year * 10000 + 1200 + day) return;
+      try { window.localStorage.setItem(storageKey, "1"); } catch { /* Resta valido per questa visita. */ }
+      animateReveal(card);
+    };
+    // Aspetta che la casella entri in vista, anche per i giorni in fondo al calendario.
+    if ("IntersectionObserver" in window) {
+      const observer = new window.IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          reveal();
+        }
+      }, { threshold: 0.5 });
+      observer.observe(card);
+    } else reveal();
+  }
+
+  function updateAudioButton() {
+    audioButton.textContent = audioWanted ? "Ⅱ Pausa" : "▶ Audio";
+    audioButton.setAttribute("aria-pressed", String(audioWanted));
+    audioButton.setAttribute("aria-label", audioWanted ? "Metti in pausa l'audio" : "Riproduci l'audio in loop");
+  }
+
+  function stopAudio() {
+    audioRequest += 1;
+    audioWanted = false;
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+    updateAudioButton();
+  }
+
+  function audioError() {
+    audioWanted = false;
+    audio.pause();
+    updateAudioButton();
+    byId("audio-status").textContent = "Impossibile riprodurre l'audio. Riprova tra poco.";
+    byId("audio-status").hidden = false;
+  }
+
+  function openImage(image) {
+    if (image.hidden || !dialog.open || imageDialog.open) return;
+    setImage(byId("full-image"), image.currentSrc || image.src, image.alt);
+    imageDialog.showModal();
+  }
 
   function setImage(image, src, alt) {
     image.alt = alt;
@@ -46,10 +111,14 @@
   }
 
   function updateCalendar() {
+    if (document.hidden) return;
     const date = now();
     const key = rules.dateKey(date, config.timeZone);
     if (key === lastDateKey) return;
     lastDateKey = key;
+    const today = days.find((day) => key === config.year * 10000 + 1200 + day.day);
+    byId("replay-reveal").hidden = !today;
+    byId("replay-reveal").dataset.day = today ? String(today.day) : "";
     let unlockedCount = 0;
     days.forEach((day) => {
       const card = grid.querySelector(`[data-day="${day.day}"]`);
@@ -60,6 +129,7 @@
       card.setAttribute("aria-label", `${day.day} dicembre: ${unlocked ? "apri la sorpresa" : "ancora da scoprire"}`);
       card.querySelector(".card-state").textContent = unlocked ? "Scopri" : `${day.day} dicembre`;
       setImage(card.querySelector("img"), rules.cardImage(day, date, config), "");
+      if (unlocked && key === config.year * 10000 + 1200 + day.day) revealToday(card, day.day);
     });
     const status = unlockedCount === 0 ? `Si comincia il 1° dicembre ${config.year}`
       : unlockedCount === days.length ? "Tutte le sorprese sono aperte. Buon Natale!"
@@ -82,6 +152,11 @@
       return;
     }
     activeDay = day;
+    stopAudio();
+    audioButton.hidden = !day.audioSrc;
+    dialog.classList.toggle("has-audio", Boolean(day.audioSrc));
+    byId("audio-status").hidden = true;
+    if (day.audioSrc) audio.src = day.audioSrc;
     showDetail();
     byId("detail-date").textContent = `${day.day} dicembre`;
     byId("dialog-title").textContent = day.title;
@@ -131,9 +206,17 @@
     image.decoding = "async";
     const state = document.createElement("span");
     state.className = "card-state";
-    card.append(number, image, state);
+    const cover = document.createElement("img");
+    cover.className = "card-cover";
+    cover.src = config.lockedImage;
+    cover.alt = "";
+    cover.setAttribute("aria-hidden", "true");
+    card.append(number, image, state, cover);
     card.addEventListener("click", () => openDay(day, card));
-    card.addEventListener("animationend", () => card.classList.remove("is-shaking"));
+    card.addEventListener("animationend", (event) => {
+      if (event.animationName === "uncover") card.classList.remove("is-revealing");
+      if (event.animationName === "shake") card.classList.remove("is-shaking");
+    });
     grid.append(card);
   });
 
@@ -154,12 +237,45 @@
   byId("previous-image").addEventListener("click", () => moveGallery(-1));
   byId("next-image").addEventListener("click", () => moveGallery(1));
   byId("close-dialog").addEventListener("click", () => dialog.close());
+  audioButton.addEventListener("click", async () => {
+    if (!activeDay?.audioSrc) return;
+    const request = ++audioRequest;
+    audioWanted = !audioWanted;
+    byId("audio-status").hidden = true;
+    updateAudioButton();
+    if (!audioWanted) { audio.pause(); return; }
+    try {
+      await audio.play();
+    } catch (error) {
+      if (request === audioRequest && dialog.open && error.name !== "AbortError") audioError();
+    }
+  });
+  audio.addEventListener("error", () => { if (audioWanted && dialog.open) audioError(); });
+  byId("detail-preview").addEventListener("click", () => openImage(byId("detail-image")));
+  byId("gallery-preview").addEventListener("click", () => openImage(byId("gallery-image")));
+  byId("close-image").addEventListener("click", () => imageDialog.close());
+  imageDialog.addEventListener("click", (event) => { if (event.target === imageDialog) imageDialog.close(); });
+  imageDialog.addEventListener("close", () => byId("full-image").removeAttribute("src"));
+  byId("replay-reveal").addEventListener("click", () => {
+    updateCalendar();
+    const day = byId("replay-reveal").dataset.day;
+    if (!day) return;
+    if (reducedMotion.matches) {
+      showSnackbar("Animazioni disattivate dalle preferenze di movimento ridotto del dispositivo.");
+      return;
+    }
+    const card = grid.querySelector(`[data-day="${day}"]`);
+    card.scrollIntoView({ behavior: "instant", block: "center" });
+    animateReveal(card);
+  });
   dialog.addEventListener("click", (event) => {
     const bounds = dialog.getBoundingClientRect();
     if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right
       || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    stopAudio();
+    if (imageDialog.open) imageDialog.close();
     document.body.classList.remove("modal-open");
     activeDay = null;
   });
