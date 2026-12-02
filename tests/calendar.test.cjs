@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { isUnlocked, cardImage } = require("../js/calendar.js");
+const { isUnlocked, isPreOpening, cardImage } = require("../js/calendar.js");
 const config = { year: 2026, timeZone: "Europe/Rome", lockedImage: "locked.png" };
 
 test("lo sblocco avviene a mezzanotte italiana, non a mezzanotte UTC", () => {
@@ -8,6 +8,16 @@ test("lo sblocco avviene a mezzanotte italiana, non a mezzanotte UTC", () => {
   assert.equal(isUnlocked(1, new Date("2026-11-30T23:00:00Z"), config), true);
   assert.equal(isUnlocked(2, new Date("2026-12-01T22:59:59Z"), config), false);
   assert.equal(isUnlocked(2, new Date("2026-12-01T23:00:00Z"), config), true);
+});
+
+test("la preapertura inizia alle 21 italiane della sera precedente", () => {
+  assert.equal(isPreOpening(3, new Date("2026-12-02T19:59:59Z"), config), false);
+  assert.equal(isPreOpening(3, new Date("2026-12-02T20:00:00Z"), config), true);
+  assert.equal(isPreOpening(3, new Date("2026-12-02T22:59:59Z"), config), true);
+  assert.equal(isPreOpening(3, new Date("2026-12-02T23:00:00Z"), config), false);
+  assert.equal(isUnlocked(3, new Date("2026-12-02T22:59:59Z"), config), false);
+  assert.equal(isPreOpening(1, new Date("2026-11-30T20:00:00Z"), config), true);
+  assert.equal(isPreOpening(4, new Date("2026-12-02T20:00:00Z"), config), false);
 });
 
 test("i giorni passati rimangono aperti, quelli futuri rimangono chiusi", () => {

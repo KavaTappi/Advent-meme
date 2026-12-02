@@ -17,7 +17,7 @@
   let activeDay = null;
   let galleryIndex = 0;
   let snackbarTimer;
-  let lastDateKey;
+  let lastTimeKey;
 
   // Anteprima date SOLO su localhost: ?date=2026-12-01. Ignorata su GitHub Pages.
   const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
@@ -28,31 +28,25 @@
 
   function animateReveal(card) {
     card.classList.remove("is-revealing");
-    if (reducedMotion.matches) return;
     void card.offsetWidth; // Riavvia anche se il pulsante viene premuto durante l'animazione.
     card.classList.add("is-revealing");
   }
 
-  function revealToday(card, day) {
-    const storageKey = `acatoni:reveal:${location.pathname}:${parsedPreview ? "preview:" : ""}${config.year}:${day}`;
+  function revealKey(day) {
+    return `acatoni:reveal:${location.pathname}:${parsedPreview ? "preview:" : ""}${config.year}:${day}`;
+  }
+
+  function prepareToday(card, day) {
+    const storageKey = revealKey(day);
     if (revealedThisSession.has(storageKey)) return;
     try { if (window.localStorage.getItem(storageKey)) return; } catch { /* Storage privato/non disponibile. */ }
+    card.classList.add("is-ready");
+  }
+
+  function rememberReveal(day) {
+    const storageKey = revealKey(day);
     revealedThisSession.add(storageKey);
-    const reveal = () => {
-      if (rules.dateKey(now(), config.timeZone) !== config.year * 10000 + 1200 + day) return;
-      try { window.localStorage.setItem(storageKey, "1"); } catch { /* Resta valido per questa visita. */ }
-      animateReveal(card);
-    };
-    // Aspetta che la casella entri in vista, anche per i giorni in fondo al calendario.
-    if ("IntersectionObserver" in window) {
-      const observer = new window.IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          observer.disconnect();
-          reveal();
-        }
-      }, { threshold: 0.5 });
-      observer.observe(card);
-    } else reveal();
+    try { window.localStorage.setItem(storageKey, "1"); } catch { /* Resta valido per questa visita. */ }
   }
 
   function updateAudioButton() {
@@ -114,8 +108,9 @@
     if (document.hidden) return;
     const date = now();
     const key = rules.dateKey(date, config.timeZone);
-    if (key === lastDateKey) return;
-    lastDateKey = key;
+    const timeKey = key * 100 + rules.localHour(date, config.timeZone);
+    if (timeKey === lastTimeKey) return;
+    lastTimeKey = timeKey;
     const today = days.find((day) => key === config.year * 10000 + 1200 + day.day);
     byId("replay-reveal").hidden = !today;
     byId("replay-reveal").dataset.day = today ? String(today.day) : "";
@@ -123,13 +118,19 @@
     days.forEach((day) => {
       const card = grid.querySelector(`[data-day="${day.day}"]`);
       const unlocked = rules.isUnlocked(day.day, date, config);
+      const preOpening = !unlocked && rules.isPreOpening(day.day, date, config);
       if (unlocked) unlockedCount += 1;
       card.classList.toggle("is-unlocked", unlocked);
+      card.classList.toggle("is-preopening", preOpening);
       card.classList.toggle("is-today", key === config.year * 10000 + 1200 + day.day);
+      if (key !== config.year * 10000 + 1200 + day.day) {
+        card.classList.remove("is-ready", "is-revealing");
+        card.opening = false;
+      }
       card.setAttribute("aria-label", `${day.day} dicembre: ${unlocked ? "apri la sorpresa" : "ancora da scoprire"}`);
       card.querySelector(".card-state").textContent = unlocked ? "Scopri" : `${day.day} dicembre`;
       setImage(card.querySelector("img"), rules.cardImage(day, date, config), "");
-      if (unlocked && key === config.year * 10000 + 1200 + day.day) revealToday(card, day.day);
+      if (unlocked && key === config.year * 10000 + 1200 + day.day) prepareToday(card, day.day);
     });
     const status = unlockedCount === 0 ? `Si comincia il 1° dicembre ${config.year}`
       : unlockedCount === days.length ? "Tutte le sorprese sono aperte. Buon Natale!"
@@ -150,6 +151,16 @@
       shake(card);
       showSnackbar(config.lockedMessage.replaceAll("{day}", String(day.day)));
       return;
+    }
+    if (card.opening) return;
+    if (card.classList.contains("is-ready")) {
+      card.classList.remove("is-ready");
+      rememberReveal(day.day);
+      if (!reducedMotion.matches) {
+        card.opening = true;
+        animateReveal(card);
+        return;
+      }
     }
     activeDay = day;
     stopAudio();
@@ -214,7 +225,13 @@
     card.append(number, image, state, cover);
     card.addEventListener("click", () => openDay(day, card));
     card.addEventListener("animationend", (event) => {
-      if (event.animationName === "uncover") card.classList.remove("is-revealing");
+      if (event.animationName === "uncover") {
+        card.classList.remove("is-revealing");
+        if (card.opening) {
+          card.opening = false;
+          openDay(day, card);
+        }
+      }
       if (event.animationName === "shake") card.classList.remove("is-shaking");
     });
     grid.append(card);
@@ -260,13 +277,11 @@
     updateCalendar();
     const day = byId("replay-reveal").dataset.day;
     if (!day) return;
-    if (reducedMotion.matches) {
-      showSnackbar("Animazioni disattivate dalle preferenze di movimento ridotto del dispositivo.");
-      return;
-    }
     const card = grid.querySelector(`[data-day="${day}"]`);
     card.scrollIntoView({ behavior: "instant", block: "center" });
-    animateReveal(card);
+    card.opening = false;
+    card.classList.remove("is-revealing");
+    card.classList.add("is-ready");
   });
   dialog.addEventListener("click", (event) => {
     const bounds = dialog.getBoundingClientRect();

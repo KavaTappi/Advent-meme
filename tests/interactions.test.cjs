@@ -121,7 +121,7 @@ test("le gallery mantengono contenuti indipendenti e gestiscono lo stato vuoto",
   app.get("previous-image").click();
   assert.equal(app.get("gallery-image").src, "secondo-a.jpg");
   app.get("close-dialog").click();
-  app.card(3).click();
+  app.card(4).click();
   app.get("open-gallery").click();
   assert.equal(app.get("gallery-empty").hidden, false);
   assert.equal(app.get("gallery-content").hidden, true);
@@ -134,6 +134,29 @@ test("una pagina aperta si aggiorna passando la mezzanotte italiana", () => {
   assert.equal(app.card(2).classList.contains("is-unlocked"), true);
   assert.match(app.card(2).querySelector("img").src, /day-02/);
   app.card(2).click();
+  assert.equal(app.get("day-dialog").open, false);
+  app.card(2).emit("animationend", { animationName: "uncover" });
+  assert.equal(app.get("day-dialog").open, true);
+});
+
+test("alle 21 il pacco di domani si illumina ma non si apre prima di mezzanotte", () => {
+  const storage = new Map();
+  const app = setup({ date: "2026-12-02T19:59:59Z", storage });
+  assert.equal(app.card(3).classList.contains("is-preopening"), false);
+  app.advance("2026-12-02T20:00:00Z");
+  assert.equal(app.card(3).classList.contains("is-preopening"), true);
+  assert.equal(app.card(3).classList.contains("is-unlocked"), false);
+  assert.match(app.card(3).querySelector(".card-cover").src, /box-notOpen/);
+  app.card(3).click();
+  assert.equal(app.get("day-dialog").open, false);
+  assert.match(app.get("snackbar").textContent, /3 dicembre/);
+  assert.equal(storage.size, 0);
+  app.advance("2026-12-02T23:00:00Z");
+  assert.equal(app.card(3).classList.contains("is-preopening"), false);
+  assert.equal(app.card(3).classList.contains("is-ready"), true);
+  app.card(3).click();
+  assert.equal(app.card(3).classList.contains("is-revealing"), true);
+  app.card(3).emit("animationend", { animationName: "uncover" });
   assert.equal(app.get("day-dialog").open, true);
 });
 
@@ -153,25 +176,42 @@ test("un'immagine mancante usa il placeholder e non causa cicli di errore", () =
   assert.equal(image.hidden, true);
 });
 
-test("la scoperta si anima solo oggi, una volta per browser, con anteprima separata", () => {
+test("il pacco resta chiuso fino al click, poi si apre una volta per browser", () => {
   const storage = new Map();
   const options = { date: "2026-12-02T12:00:00Z", storage };
   const first = setup(options);
   assert.equal(first.card(1).classList.contains("is-revealing"), false);
+  assert.equal(first.card(2).classList.contains("is-ready"), true);
+  assert.match(first.card(2).querySelector(".card-cover").src, /box-notOpen/);
+  assert.equal(storage.size, 0);
+  assert.equal(setup(options).card(2).classList.contains("is-ready"), true);
+  first.card(2).click();
   assert.equal(first.card(2).classList.contains("is-revealing"), true);
+  assert.equal(first.get("day-dialog").open, false);
+  first.card(2).click();
+  assert.equal(first.get("day-dialog").open, false);
   first.card(2).emit("animationend", { animationName: "uncover" });
   assert.equal(first.card(2).classList.contains("is-revealing"), false);
+  assert.equal(first.get("day-dialog").open, true);
   assert.equal(setup(options).card(2).classList.contains("is-revealing"), false);
-  assert.equal(setup({ ...options, search: "?date=2026-12-02" }).card(2).classList.contains("is-revealing"), true);
-  assert.equal(setup({ date: "2026-11-30T12:00:00Z" }).card(1).classList.contains("is-revealing"), false);
+  assert.equal(setup(options).card(2).classList.contains("is-ready"), false);
+  assert.equal(setup({ ...options, search: "?date=2026-12-02" }).card(2).classList.contains("is-ready"), true);
+  assert.equal(setup({ date: "2026-11-30T12:00:00Z" }).card(1).classList.contains("is-ready"), false);
 });
 
-test("lo sblocco a mezzanotte anima la nuova casella e rispetta movimento ridotto/storage bloccato", () => {
+test("lo sblocco a mezzanotte prepara il pacco e rispetta movimento ridotto/storage bloccato", () => {
   const app = setup({ date: "2026-12-01T22:59:59Z", storageBlocked: true });
   app.advance("2026-12-01T23:00:00Z");
+  assert.equal(app.card(2).classList.contains("is-ready"), true);
+  app.card(2).click();
   assert.equal(app.card(2).classList.contains("is-revealing"), true);
+  app.advance("2026-12-02T23:00:00Z");
+  assert.equal(app.card(2).classList.contains("is-ready"), false);
   const reduced = setup({ date: "2026-12-02T12:00:00Z", reducedMotion: true });
+  assert.equal(reduced.card(2).classList.contains("is-ready"), true);
+  reduced.card(2).click();
   assert.equal(reduced.card(2).classList.contains("is-revealing"), false);
+  assert.equal(reduced.get("day-dialog").open, true);
 });
 
 test("audio continuo tra card, gallery e foto mobile; pausa e reset alla chiusura", async () => {
@@ -207,7 +247,7 @@ test("audio continuo tra card, gallery e foto mobile; pausa e reset alla chiusur
 });
 
 test("audio mancante o non riproducibile e chiusura durante il caricamento", async () => {
-  const app = setup({ customize: (days) => { days[0].audioSrc = "test.mp3"; } });
+  const app = setup({ customize: (days) => { days[0].audioSrc = "test.mp3"; days[1].audioSrc = ""; } });
   app.card(1).click();
   app.get("day-audio").play = () => Promise.reject(new Error("unsupported"));
   app.get("toggle-audio").click();
@@ -225,6 +265,7 @@ test("audio mancante o non riproducibile e chiusura durante il caricamento", asy
   app.get("close-dialog").click();
   app.advance("2026-12-02T12:00:00Z");
   app.card(2).click();
+  app.card(2).emit("animationend", { animationName: "uncover" });
   assert.equal(app.get("toggle-audio").hidden, true);
 });
 
@@ -246,27 +287,37 @@ test("foto iniziale e gallery ingrandibili su mobile e PC senza cambiare la sorp
   }
 });
 
-test("il replay ripete la casella odierna senza azzerare la memoria della prima visita", () => {
+test("il replay ripristina il pacco illuminato fino al click senza azzerare la memoria", () => {
   const storage = new Map();
   const options = { date: "2026-12-01T12:00:00Z", storage };
-  setup(options);
+  const first = setup(options);
+  first.card(1).click();
+  first.card(1).emit("animationend", { animationName: "uncover" });
   const app = setup(options);
   assert.equal(app.get("replay-reveal").hidden, false);
   assert.equal(app.card(1).classList.contains("is-revealing"), false);
+  assert.equal(app.card(1).classList.contains("is-ready"), false);
   app.get("replay-reveal").click();
-  assert.equal(app.card(1).classList.contains("is-revealing"), true);
+  assert.equal(app.card(1).classList.contains("is-ready"), true);
+  assert.equal(app.card(1).classList.contains("is-revealing"), false);
   assert.equal(app.card(1).scrolledIntoView, true);
   assert.equal(app.get("day-dialog").open, false);
-  app.card(1).emit("animationend", { animationName: "uncover" });
-  app.get("replay-reveal").click();
+  app.card(1).click();
   assert.equal(app.card(1).classList.contains("is-revealing"), true);
-  assert.equal(setup(options).card(1).classList.contains("is-revealing"), false);
+  app.card(1).emit("animationend", { animationName: "uncover" });
+  assert.equal(app.get("day-dialog").open, true);
+  app.get("day-dialog").close();
+  app.get("replay-reveal").click();
+  assert.equal(app.card(1).classList.contains("is-ready"), true);
+  assert.equal(setup(options).card(1).classList.contains("is-ready"), false);
   app.advance("2026-12-01T23:00:00Z");
   assert.equal(app.get("replay-reveal").dataset.day, "2");
   app.advance("2026-12-25T12:00:00Z");
   assert.equal(app.get("replay-reveal").hidden, true);
   const reduced = setup({ ...options, reducedMotion: true });
   reduced.get("replay-reveal").click();
+  assert.equal(reduced.card(1).classList.contains("is-ready"), true);
+  reduced.card(1).click();
   assert.equal(reduced.card(1).classList.contains("is-revealing"), false);
-  assert.match(reduced.get("snackbar").textContent, /movimento ridotto/);
+  assert.equal(reduced.get("day-dialog").open, true);
 });
