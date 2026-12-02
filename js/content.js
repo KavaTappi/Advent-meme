@@ -101,6 +101,39 @@ che il nostro iconico gruppo, unite e inarrestabili,\n\
 
     ],
   },
+
+
+  3: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-03/Aglio e olio.mp3",
+    title: "Ridi Ridi che Kava (NON) ti ha fatto gli gnocchi",
+    description: "Di cene tante ne abbiam fatte\n\
+ma ce ne fu una che vi fece andar proprio matte\n\
+il  tempismo di kava mai fu pregio\n\
+ma del sugo aveste il privilegio.\n\n\
+Tante ore in cucina \n\
+per poi ripiegare su una semplice pastina\n\ ",
+    image: "./Images/day-03/carousel/01.png",
+    imageAlt: "Biscotti e decorazioni di Natale",
+    gallery: [
+      {
+        src: "./Images/day-03/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Senza Gnocchi non si cena!!\n\
+        o almeno fu di agne la cantilena\n\
+        Ma non di certo quelli di patate\n\
+        perhè certe bellezze sicur non passano inosservate\n\
+        La creatività di certo non è mancata\n\
+        e difatti ecco che bella sta mazzata!!",
+      },
+      {
+        src: "./Images/day-03/carousel/03.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Che cena è senza dolce? di kava questo è il suo forte\n",
+      },
+
+    ],
+  },
   // 2: {
   //   title: "Il titolo del secondo giorno",
   //   description: "Il testo della finestra in primo piano.",
