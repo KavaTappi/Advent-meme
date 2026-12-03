@@ -84,6 +84,18 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 .primary-button, .secondary-button { padding: 13px 22px; min-height: 44px; border-radius: 8px; border: 1px solid var(--ink); }
 .primary-button { color: #fff; background: var(--ink); }
 .primary-button:hover { background: var(--page-bg); }
+.primary-button:disabled { opacity: .45; cursor: not-allowed; }
+.primary-button:disabled:hover { background: var(--ink); }
+.detail-actions { display: flex; align-items: center; justify-content: flex-start; gap: 12px; }
+.video-button { flex: 0 0 48px; width: 48px; height: 48px; border: 1px solid var(--ink); border-radius: 8px; background: var(--ink) center / cover no-repeat; color: white; display: grid; place-items: center; }
+.video-button::after { content: ""; width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid currentColor; margin-left: 4px; filter: drop-shadow(0 1px 3px #0008); }
+.video-button.has-icon::after { display: none; }
+.video-button:hover { background-color: var(--page-bg); }
+.video-dialog { position: fixed; width: min(920px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 64px 16px 16px; border: 0; border-radius: 12px; background: #07130f; color: white; text-align: center; }
+.video-dialog::backdrop { background: #07130fe8; }
+.video-dialog .close-button { color: white; top: 8px; right: 8px; }
+.video-dialog video { display: block; width: 100%; max-height: calc(100dvh - 112px); background: black; }
+.video-dialog #video-empty { padding: 32px 0; }
 .secondary-button { color: var(--ink); background: #fff; font-size: .9rem; }
 .secondary-button:disabled { opacity: .4; cursor: default; }
 .text-button { padding: 8px 0; margin-bottom: 16px; border: 0; color: var(--ink); background: transparent; text-decoration: underline; text-underline-offset: 4px; }
@@ -94,7 +106,9 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 .gallery-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 20px; }
 #gallery-counter { white-space: nowrap; font-size: .9rem; }
 .gallery-empty { padding: 48px 12px; text-align: center; line-height: 1.6; }
-.snackbar { position: fixed; z-index: 10; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 24px); width: max-content; max-width: calc(100% - 32px); padding: 16px 24px; background: var(--cream); color: var(--ink); border-radius: 10px; box-shadow: 0 8px 32px #00190c55; opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; line-height: 1.5; text-align: center; pointer-events: none; }
+.snackbar { position: fixed; z-index: 10; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 24px); display: flex; align-items: stretch; gap: 8px; width: max-content; max-width: calc(100% - 32px); color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; line-height: 1.4; pointer-events: none; }
+.snackbar-image { width: 76px; height: 76px; flex: 0 0 76px; object-fit: cover; border-radius: 10px; background: var(--cream); box-shadow: 0 8px 32px #00190c55; }
+.snackbar-caption { display: flex; align-items: center; max-width: min(290px, calc(100vw - 120px)); min-height: 76px; padding: 10px 14px; background: var(--cream); border-radius: 10px; box-shadow: 0 8px 32px #00190c55; }
 .snackbar.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (max-width: 1050px) { .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 700px) {
@@ -106,6 +120,7 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
   .detail-image { display: block; height: auto; max-height: 55dvh; object-fit: contain; }
   .gallery-image { height: auto; max-height: 60dvh; object-fit: contain; }
   .detail-copy { text-align: center; }
+  .detail-actions { justify-content: center; }
   .detail-description { font-size: 1rem; }
 }
 @media (max-width: 460px) {

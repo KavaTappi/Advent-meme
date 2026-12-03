@@ -39,7 +39,10 @@
         <p id="detail-date" class="detail-date"></p>
         <h2 id="dialog-title"></h2>
         <p id="detail-description" class="detail-description"></p>
-        <button id="open-gallery" class="primary-button" type="button">Apri la gallery</button>
+        <div class="detail-actions">
+          <button id="open-gallery" class="primary-button" type="button">Apri la gallery</button>
+          <button id="open-video" class="video-button" type="button" aria-label="Apri il video" aria-haspopup="dialog" hidden></button>
+        </div>
       </div>
     </div>
     <section id="gallery-view" class="gallery-view" aria-label="Gallery del giorno" hidden>
@@ -66,6 +69,12 @@
   <dialog id="image-dialog" class="image-dialog" aria-label="Foto ingrandita">
     <button id="close-image" class="icon-button close-button" type="button" aria-label="Chiudi la foto ingrandita" autofocus>&times;</button>
     <img id="full-image" class="full-image" alt="">
+  </dialog>
+
+  <dialog id="video-dialog" class="video-dialog" aria-label="Video del giorno">
+    <button id="close-video" class="icon-button close-button" type="button" aria-label="Chiudi il video" autofocus>&times;</button>
+    <video id="day-video" controls playsinline preload="none"></video>
+    <p id="video-empty" hidden>Il video arriverà presto!</p>
   </dialog>
 
   <div id="snackbar" class="snackbar" role="status" aria-live="polite" aria-atomic="true"></div>

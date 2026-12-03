@@ -10,23 +10,42 @@
     return part("year") * 10000 + part("month") * 100 + part("day");
   }
 
-  function localHour(date, timeZone) {
+  function localMinutes(date, timeZone) {
     const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone, hour: "2-digit", hourCycle: "h23",
+      timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
     }).formatToParts(date);
-    return Number(parts.find((item) => item.type === "hour").value);
+    const part = (type) => Number(parts.find((item) => item.type === type).value);
+    return part("hour") * 60 + part("minute");
   }
 
+  function localHour(date, timeZone) { return Math.floor(localMinutes(date, timeZone) / 60); }
+
+  function openingMinutes(day, config) {
+    const value = config.days?.find((item) => item.day === day)?.openAt || "00:00";
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return 0;
+    const [hour, minute] = value.split(":").map(Number);
+    return hour * 60 + minute;
+  }
+
+  function openingKey(day, config) { return config.year * 10000 + 1200 + day; }
+
   function isPreOpening(day, date, config) {
+    if (isUnlocked(day, date, config)) return false;
+    const opening = openingMinutes(day, config);
+    const key = dateKey(date, config.timeZone);
     const previous = new Date(Date.UTC(config.year, 11, day - 1));
     const previousKey = previous.getUTCFullYear() * 10000
       + (previous.getUTCMonth() + 1) * 100 + previous.getUTCDate();
-    return dateKey(date, config.timeZone) === previousKey && localHour(date, config.timeZone) >= 21;
+    const minutes = localMinutes(date, config.timeZone);
+    return (key === previousKey && minutes >= 1440 + opening - 180)
+      || (key === openingKey(day, config) && minutes >= Math.max(0, opening - 180) && minutes < opening);
   }
 
   function isUnlocked(day, date, config) {
     if (day === 1 && config.unlockFirstDayForDevelopment === true) return true;
-    return dateKey(date, config.timeZone) >= config.year * 10000 + 1200 + day;
+    const key = dateKey(date, config.timeZone);
+    const opening = openingKey(day, config);
+    return key > opening || (key === opening && localMinutes(date, config.timeZone) >= openingMinutes(day, config));
   }
 
   function cardImage(day, date, config) {
@@ -35,7 +54,7 @@
       : config.lockedImage;
   }
 
-  const rules = { dateKey, localHour, isPreOpening, isUnlocked, cardImage };
+  const rules = { dateKey, localHour, localMinutes, isPreOpening, isUnlocked, cardImage };
   if (typeof module !== "undefined" && module.exports) module.exports = rules;
   else root.AcatoniCalendar = rules;
 })(typeof window !== "undefined" ? window : globalThis);

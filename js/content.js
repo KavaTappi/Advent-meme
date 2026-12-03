@@ -105,7 +105,7 @@ che il nostro iconico gruppo, unite e inarrestabili,\n\
 
   3: {
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "./Music/day-03/Aglio e olio.mp3",
+    audioSrc: "./Music/day-03/Cooking Mama Cookstar OST - Title Theme_128k.mp3",
     title: "Ridi Ridi che Kava (NON) ti ha fatto gli gnocchi",
     description: "Di cene tante ne abbiam fatte\n\
 ma ce ne fu una che vi fece andar proprio matte\n\
@@ -132,6 +132,32 @@ per poi ripiegare su una semplice pastina\n\ ",
         caption: "Che cena è senza dolce? di kava questo è il suo forte\n",
       },
 
+    ],
+  },
+
+
+  4: {
+    // Orario italiano di sblocco. Per altri giorni aggiungi openAt: "HH:MM".
+    openAt: "01:00",
+    // Inserisci qui il percorso del file MP4 (o un URL diretto al video).
+    // Il pulsante video resta visibile anche finché il percorso è vuoto.
+    videoSrc: "./Videos/biscuit.mp4",
+    // Opzionale: videoIcon: "./Images/day-04/video-icon.png",
+    videoMode: true,
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-04/Cooking Mama Cookstar OST - Title Theme_128k.mp3",
+    title: "Cooking Mama",
+    description: "Della cucina è la regina!\n\
+Oggi ricordiamo i piatti di Agnese, la nostra cuochina \n\
+\n\
+Con le sue porzioni Kava resterebbe a stecchetto,\n\
+finchè dal forno non tira fuori il suo vero pezzo perfetto\n\
+\n\
+una teglia di biscotti così spettacolari,\n\
+da salvare nei calendari !\n\ ",
+    image: "./Images/day-04/carousel/01.png",
+    imageAlt: "Biscotti e decorazioni di Natale",
+    gallery: [
     ],
   },
   // 2: {
@@ -162,3 +188,4 @@ window.ACATONI_DAYS = Array.from({ length: 24 }, (_, index) => {
     ...DAY_CONTENT[day],
   };
 });
+window.ACATONI_CONFIG.days = window.ACATONI_DAYS;

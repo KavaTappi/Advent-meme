@@ -10,6 +10,8 @@
   const audio = byId("day-audio");
   const audioButton = byId("toggle-audio");
   const imageDialog = byId("image-dialog");
+  const videoDialog = byId("video-dialog");
+  const video = byId("day-video");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const revealedThisSession = new Set();
   let audioRequest = 0;
@@ -17,7 +19,17 @@
   let activeDay = null;
   let galleryIndex = 0;
   let snackbarTimer;
+  let snackbarSequence = 0;
+  let snackbarItems = [];
+  let audioPausedForVideo = false;
   let lastTimeKey;
+
+  const snackbarReady = fetch("./snackbar/snackbars.json")
+    .then((response) => { if (!response.ok) throw Error("Snackbars unavailable"); return response.json(); })
+    .then((data) => {
+      snackbarItems = Array.isArray(data.immagini) ? data.immagini.filter((item) => item.filename && item.caption) : [];
+    })
+    .catch(() => { /* Il messaggio predefinito resta disponibile anche offline. */ });
 
   // Anteprima date SOLO su localhost: ?date=2026-12-01. Ignorata su GitHub Pages.
   const localPreview = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
@@ -90,12 +102,40 @@
 
   function showSnackbar(message) {
     clearTimeout(snackbarTimer);
-    snackbar.textContent = message;
-    snackbar.classList.add("is-visible");
-    snackbarTimer = setTimeout(() => {
-      snackbar.classList.remove("is-visible");
-      snackbar.textContent = "";
-    }, config.snackbarDuration);
+    const sequence = ++snackbarSequence;
+    const show = () => {
+      renderSnackbar(message);
+      snackbar.classList.add("is-visible");
+      snackbarTimer = setTimeout(() => {
+        snackbar.classList.remove("is-visible");
+        snackbar.replaceChildren();
+      }, config.snackbarDuration);
+    };
+    show();
+    // Se il JSON è ancora in caricamento, sostituisci il testo appena arriva.
+    if (!snackbarItems.length) snackbarReady.then(() => {
+      if (sequence === snackbarSequence && snackbar.classList.contains("is-visible") && snackbarItems.length) renderSnackbar(message);
+    });
+  }
+
+  function renderSnackbar(message) {
+    snackbar.replaceChildren();
+    const item = snackbarItems[Math.floor(Math.random() * snackbarItems.length)];
+    if (item) {
+      const picture = document.createElement("img");
+      picture.className = "snackbar-image";
+      picture.src = `./snackbar/${encodeURIComponent(item.filename)}`;
+      picture.alt = "";
+      const caption = document.createElement("span");
+      caption.className = "snackbar-caption";
+      caption.textContent = item.caption;
+      snackbar.append(picture, caption);
+    } else {
+      const caption = document.createElement("span");
+      caption.className = "snackbar-caption";
+      caption.textContent = message;
+      snackbar.append(caption);
+    }
   }
 
   function shake(card) {
@@ -108,12 +148,13 @@
     if (document.hidden) return;
     const date = now();
     const key = rules.dateKey(date, config.timeZone);
-    const timeKey = key * 100 + rules.localHour(date, config.timeZone);
+    const timeKey = key * 1440 + rules.localMinutes(date, config.timeZone);
     if (timeKey === lastTimeKey) return;
     lastTimeKey = timeKey;
     const today = days.find((day) => key === config.year * 10000 + 1200 + day.day);
-    byId("replay-reveal").hidden = !today;
-    byId("replay-reveal").dataset.day = today ? String(today.day) : "";
+    const replayDay = today && rules.isUnlocked(today.day, date, config) ? today : null;
+    byId("replay-reveal").hidden = !replayDay;
+    byId("replay-reveal").dataset.day = replayDay ? String(replayDay.day) : "";
     let unlockedCount = 0;
     days.forEach((day) => {
       const card = grid.querySelector(`[data-day="${day.day}"]`);
@@ -173,6 +214,10 @@
     byId("dialog-title").textContent = day.title;
     byId("detail-description").textContent = day.description;
     byId("open-gallery").textContent = day.galleryButton || config.galleryButton;
+    byId("open-gallery").disabled = Boolean(day.videoMode);
+    byId("open-video").hidden = !day.videoMode;
+    byId("open-video").classList.toggle("has-icon", Boolean(day.videoIcon));
+    byId("open-video").style.backgroundImage = day.videoIcon ? `url("${encodeURI(day.videoIcon)}")` : "";
     setImage(byId("detail-image"), day.image, day.imageAlt);
     dialog.showModal();
     document.body.classList.add("modal-open");
@@ -238,6 +283,7 @@
   });
 
   byId("open-gallery").addEventListener("click", () => {
+    if (!activeDay || activeDay.videoMode) return;
     galleryIndex = 0;
     byId("day-detail").hidden = true;
     byId("gallery-view").hidden = false;
@@ -254,6 +300,33 @@
   byId("previous-image").addEventListener("click", () => moveGallery(-1));
   byId("next-image").addEventListener("click", () => moveGallery(1));
   byId("close-dialog").addEventListener("click", () => dialog.close());
+  byId("open-video").addEventListener("click", () => {
+    if (!activeDay?.videoMode || !dialog.open) return;
+    const src = activeDay.videoSrc;
+    byId("video-empty").hidden = Boolean(src);
+    video.hidden = !src;
+    if (src) video.src = src;
+    videoDialog.showModal();
+  });
+  video.addEventListener("play", () => {
+    if (!videoDialog.open || audio.paused) return;
+    audioRequest += 1;
+    audio.pause();
+    audioPausedForVideo = true;
+  });
+  byId("close-video").addEventListener("click", () => videoDialog.close());
+  videoDialog.addEventListener("click", (event) => { if (event.target === videoDialog) videoDialog.close(); });
+  videoDialog.addEventListener("close", async () => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    if (audioPausedForVideo && audioWanted && dialog.open) {
+      const request = ++audioRequest;
+      try { await audio.play(); }
+      catch (error) { if (request === audioRequest && dialog.open && error.name !== "AbortError") audioError(); }
+    }
+    audioPausedForVideo = false;
+  });
   audioButton.addEventListener("click", async () => {
     if (!activeDay?.audioSrc) return;
     const request = ++audioRequest;
@@ -268,6 +341,14 @@
     }
   });
   audio.addEventListener("error", () => { if (audioWanted && dialog.open) audioError(); });
+  // Il loop HTML gestisce il caso normale; questo copre anche i browser che emettono "ended".
+  audio.addEventListener("ended", async () => {
+    if (!audioWanted || !dialog.open || videoDialog.open) return;
+    const request = ++audioRequest;
+    audio.currentTime = 0;
+    try { await audio.play(); }
+    catch (error) { if (request === audioRequest && dialog.open && error.name !== "AbortError") audioError(); }
+  });
   byId("detail-preview").addEventListener("click", () => openImage(byId("detail-image")));
   byId("gallery-preview").addEventListener("click", () => openImage(byId("gallery-image")));
   byId("close-image").addEventListener("click", () => imageDialog.close());
@@ -289,6 +370,8 @@
       || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    if (videoDialog.open) videoDialog.close();
+    audioPausedForVideo = false;
     stopAudio();
     if (imageDialog.open) imageDialog.close();
     document.body.classList.remove("modal-open");

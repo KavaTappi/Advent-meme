@@ -20,6 +20,16 @@ test("la preapertura inizia alle 21 italiane della sera precedente", () => {
   assert.equal(isPreOpening(4, new Date("2026-12-02T20:00:00Z"), config), false);
 });
 
+test("orario personalizzato: il 4 si prepara alle 22 e apre alle 01 italiane", () => {
+  const custom = { ...config, days: [{ day: 4, openAt: "01:00" }] };
+  assert.equal(isPreOpening(4, new Date("2026-12-03T20:59:59Z"), custom), false);
+  assert.equal(isPreOpening(4, new Date("2026-12-03T21:00:00Z"), custom), true);
+  assert.equal(isUnlocked(4, new Date("2026-12-03T23:59:59Z"), custom), false);
+  assert.equal(isPreOpening(4, new Date("2026-12-03T23:59:59Z"), custom), true);
+  assert.equal(isUnlocked(4, new Date("2026-12-04T00:00:00Z"), custom), true);
+  assert.equal(isPreOpening(4, new Date("2026-12-04T00:00:00Z"), custom), false);
+});
+
 test("i giorni passati rimangono aperti, quelli futuri rimangono chiusi", () => {
   for (let day = 1; day <= 24; day++) {
     assert.equal(isUnlocked(day, new Date("2026-12-12T12:00:00Z"), config), day <= 12);

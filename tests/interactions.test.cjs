@@ -12,6 +12,7 @@ class Element {
     this.handlers = {};
     this.attributes = {};
     this.dataset = {};
+    this.style = {};
     this.hidden = false;
     this.open = false;
     this.textContent = "";
@@ -24,6 +25,7 @@ class Element {
     };
   }
   append(...items) { this.children.push(...items); }
+  replaceChildren(...items) { this.children = items; this.textContent = ""; }
   setAttribute(name, value) { this.attributes[name] = value; }
   removeAttribute(name) { delete this.attributes[name]; delete this[name]; }
   play() { this.paused = false; return Promise.resolve(); }
@@ -63,6 +65,10 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
     document: { getElementById: get, createElement: () => new Element(), body: new Element(), addEventListener() {} },
     location: { hostname, search, pathname: "/" },
     Date: Clock, Intl, URLSearchParams,
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ immagini: [
+      { filename: "01.png", caption: "Ao un po de pazienza" },
+      { filename: "02.png", caption: "Non sappiamo leggere, devi aspettare" },
+    ] }) }),
     setInterval: (callback) => { tick = callback; },
     setTimeout: () => 1, clearTimeout() {},
   };
@@ -75,15 +81,17 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
   return { get, context, card: (day) => get("calendar-grid").children[day - 1], advance: (date) => { clock = new Date(date); tick(); } };
 }
 
-test("un click anticipato mostra snackbar e vibrazione senza aprire la finestra", () => {
+test("un click anticipato mostra snackbar e vibrazione senza aprire la finestra", async () => {
   const app = setup();
+  await new Promise(setImmediate);
   assert.equal(app.get("calendar-grid").children.length, 24);
   assert.match(app.card(1).querySelector("img").src, /day-01/);
   assert.match(app.card(2).querySelector("img").src, /box-notOpen/);
   app.card(2).click();
   assert.equal(app.get("day-dialog").open, false);
   assert.equal(app.card(2).classList.contains("is-shaking"), true);
-  assert.match(app.get("snackbar").textContent, /2 dicembre/);
+  assert.match(app.get("snackbar").children[0].src, /snackbar\/(01|02)\.png/);
+  assert.ok(["Ao un po de pazienza", "Non sappiamo leggere, devi aspettare"].includes(app.get("snackbar").children[1].textContent));
 });
 
 test("la prima card in sviluppo apre dettagli e gallery anche prima di dicembre", () => {
@@ -121,7 +129,7 @@ test("le gallery mantengono contenuti indipendenti e gestiscono lo stato vuoto",
   app.get("previous-image").click();
   assert.equal(app.get("gallery-image").src, "secondo-a.jpg");
   app.get("close-dialog").click();
-  app.card(4).click();
+  app.card(5).click();
   app.get("open-gallery").click();
   assert.equal(app.get("gallery-empty").hidden, false);
   assert.equal(app.get("gallery-content").hidden, true);
@@ -149,7 +157,7 @@ test("alle 21 il pacco di domani si illumina ma non si apre prima di mezzanotte"
   assert.match(app.card(3).querySelector(".card-cover").src, /box-notOpen/);
   app.card(3).click();
   assert.equal(app.get("day-dialog").open, false);
-  assert.match(app.get("snackbar").textContent, /3 dicembre/);
+  assert.equal(app.get("snackbar").children.length > 0, true);
   assert.equal(storage.size, 0);
   app.advance("2026-12-02T23:00:00Z");
   assert.equal(app.card(3).classList.contains("is-preopening"), false);
@@ -244,6 +252,68 @@ test("audio continuo tra card, gallery e foto mobile; pausa e reset alla chiusur
   app.card(1).click();
   assert.equal(audio.paused, true);
   assert.equal(app.get("toggle-audio").attributes["aria-pressed"], "false");
+});
+
+test("l'audio riparte dall'inizio alla fine, ma non dopo una pausa o la chiusura", async () => {
+  const app = setup({ customize: (days) => { days[0].audioSrc = "test.mp3"; } });
+  app.card(1).click();
+  const audio = app.get("day-audio");
+  app.get("toggle-audio").click();
+  await Promise.resolve();
+  audio.currentTime = 42;
+  audio.pause();
+  audio.emit("ended");
+  await Promise.resolve();
+  assert.equal(audio.currentTime, 0);
+  assert.equal(audio.paused, false);
+  app.get("toggle-audio").click();
+  audio.currentTime = 23;
+  audio.emit("ended");
+  assert.equal(audio.currentTime, 23);
+  app.get("close-dialog").click();
+  audio.emit("ended");
+  assert.equal(audio.paused, true);
+});
+
+test("il giorno 4 apre il video, sospende la musica in play e la riprende alla chiusura", async () => {
+  const app = setup({ date: "2026-12-04T00:00:00Z", customize: (days) => {
+    days[3].videoSrc = "./video/giorno-04.mp4";
+    days[3].audioSrc = "./audio/giorno-04.mp3";
+  } });
+  app.card(4).click();
+  app.card(4).emit("animationend", { animationName: "uncover" });
+  assert.equal(app.get("open-gallery").disabled, true);
+  assert.equal(app.get("open-video").hidden, false);
+  app.get("open-gallery").click();
+  assert.equal(app.get("gallery-view").hidden, true);
+  app.get("toggle-audio").click();
+  await Promise.resolve();
+  const audio = app.get("day-audio");
+  assert.equal(audio.paused, false);
+  app.get("open-video").click();
+  assert.equal(app.get("video-dialog").open, true);
+  assert.equal(app.get("day-video").src, "./video/giorno-04.mp4");
+  app.get("day-video").emit("play");
+  assert.equal(audio.paused, true);
+  app.get("video-dialog").close();
+  await Promise.resolve();
+  assert.equal(audio.paused, false);
+  assert.equal(app.get("day-video").src, undefined);
+  app.get("close-dialog").click();
+  assert.equal(audio.paused, true);
+});
+
+test("il giorno 4 resta bloccato fino alle 01 e il video senza URL mostra un avviso", () => {
+  const app = setup({ date: "2026-12-03T22:00:00Z", customize: (days) => { days[3].videoSrc = ""; } });
+  assert.equal(app.card(4).classList.contains("is-preopening"), true);
+  app.card(4).click();
+  assert.equal(app.get("day-dialog").open, false);
+  app.advance("2026-12-04T00:00:00Z");
+  app.card(4).click();
+  app.card(4).emit("animationend", { animationName: "uncover" });
+  app.get("open-video").click();
+  assert.equal(app.get("video-empty").hidden, false);
+  assert.equal(app.get("day-video").hidden, true);
 });
 
 test("audio mancante o non riproducibile e chiusura durante il caricamento", async () => {
