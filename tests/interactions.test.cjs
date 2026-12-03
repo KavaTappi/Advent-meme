@@ -65,10 +65,9 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
     document: { getElementById: get, createElement: () => new Element(), body: new Element(), addEventListener() {} },
     location: { hostname, search, pathname: "/" },
     Date: Clock, Intl, URLSearchParams,
-    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ immagini: [
-      { filename: "01.png", caption: "Ao un po de pazienza" },
-      { filename: "02.png", caption: "Non sappiamo leggere, devi aspettare" },
-    ] }) }),
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve(JSON.parse(
+      fs.readFileSync(path.join(__dirname, "..", "snackbar", "snackbars.json"), "utf8")
+    )) }),
     setInterval: (callback) => { tick = callback; },
     setTimeout: () => 1, clearTimeout() {},
   };
@@ -90,8 +89,13 @@ test("un click anticipato mostra snackbar e vibrazione senza aprire la finestra"
   app.card(2).click();
   assert.equal(app.get("day-dialog").open, false);
   assert.equal(app.card(2).classList.contains("is-shaking"), true);
-  assert.match(app.get("snackbar").children[0].src, /snackbar\/(01|02)\.png/);
-  assert.ok(["Ao un po de pazienza", "Non sappiamo leggere, devi aspettare"].includes(app.get("snackbar").children[1].textContent));
+  const entries = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "snackbar", "snackbars.json"), "utf8")).immagini;
+  const picture = app.get("snackbar").children[0];
+  const caption = app.get("snackbar").children[1];
+  const entry = entries.find((item) => picture.src.endsWith(`/snackbar/${item.filename}`));
+  assert.ok(entry);
+  assert.equal(caption.textContent, entry.caption);
+  assert.equal(fs.existsSync(path.join(__dirname, "..", "snackbar", entry.filename)), true);
 });
 
 test("la prima card in sviluppo apre dettagli e gallery anche prima di dicembre", () => {
