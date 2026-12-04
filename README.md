@@ -80,7 +80,9 @@ Il pulsante **Ripeti animazione di oggi**, sotto il contatore delle sorprese, ri
 
 Per regolare la velocità, modifica `--reveal-duration: 0.9s;` nel blocco `:root` all'inizio di `styles.css`: `0.5s` è più veloce, `1.5s` più lento. La stessa durata vale per la prima scopertura e per il replay. La curva `ease-in-out` nella regola `.day-card.is-revealing .card-cover` controlla accelerazione e decelerazione.
 
-Per abilitare l'audio di un giorno, aggiungi il file al progetto e imposta `audioSrc` nel relativo oggetto di `DAY_CONTENT`, ad esempio `audioSrc: "./Audio/day-01.mp3"`. Con un percorso vuoto il pulsante resta nascosto. Il pulsante in alto a sinistra avvia/mette in pausa la traccia in loop: la riproduzione continua nella gallery e nella foto ingrandita. Chiudendo la sorpresa (pulsante, Escape o sfondo) si interrompe; alla riapertura attende un nuovo click e riparte dall'inizio. Un file non riproducibile mostra un messaggio nella card.
+Per abilitare l'audio di un giorno, aggiungi il file al progetto e imposta `audioSrc` nel relativo oggetto di `DAY_CONTENT`, ad esempio `audioSrc: "./Audio/day-01.mp3"`. Con un percorso vuoto il pulsante resta nascosto. La traccia parte automaticamente al click sulla casella, anche durante l'animazione di apertura, e continua in loop nella gallery e nella foto ingrandita. Il pulsante in alto a sinistra la mette in pausa o la fa ripartire. Chiudendo la sorpresa (pulsante, Escape o sfondo) si interrompe; alla riapertura riparte dall'inizio. Se il browser blocca la riproduzione o il file non funziona, compare un messaggio e puoi riprovare dal pulsante.
+
+La neve scende solo sulla homepage, non intercetta i click e si disattiva con la preferenza di movimento ridotto. L'immagine della snackbar ha uno sfondo trasparente; la didascalia conserva la propria card.
 
 Su PC e dispositivi mobili, clicca o tocca la foto iniziale o quella della gallery per aprirla su tutto lo schermo mantenendo le proporzioni. Chiudi la foto con il pulsante in alto a destra o Escape per tornare alla stessa card/foto, senza interrompere l'audio.
 

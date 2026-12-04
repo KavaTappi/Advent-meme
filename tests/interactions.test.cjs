@@ -12,7 +12,7 @@ class Element {
     this.handlers = {};
     this.attributes = {};
     this.dataset = {};
-    this.style = {};
+    this.style = { setProperty(name, value) { this[name] = value; } };
     this.hidden = false;
     this.open = false;
     this.textContent = "";
@@ -133,7 +133,7 @@ test("le gallery mantengono contenuti indipendenti e gestiscono lo stato vuoto",
   app.get("previous-image").click();
   assert.equal(app.get("gallery-image").src, "secondo-a.jpg");
   app.get("close-dialog").click();
-  app.card(5).click();
+  app.card(6).click();
   app.get("open-gallery").click();
   assert.equal(app.get("gallery-empty").hidden, false);
   assert.equal(app.get("gallery-content").hidden, true);
@@ -231,8 +231,8 @@ test("audio continuo tra card, gallery e foto mobile; pausa e reset alla chiusur
   app.card(1).click();
   const audio = app.get("day-audio");
   assert.equal(app.get("toggle-audio").hidden, false);
-  assert.equal(audio.paused, true);
-  app.get("toggle-audio").click();
+  assert.equal(audio.paused, false);
+  assert.equal(app.get("toggle-audio").attributes["aria-pressed"], "true");
   await Promise.resolve();
   assert.equal(audio.paused, false);
   audio.currentTime = 15;
@@ -254,15 +254,30 @@ test("audio continuo tra card, gallery e foto mobile; pausa e reset alla chiusur
   assert.equal(audio.paused, true);
   assert.equal(audio.currentTime, 0);
   app.card(1).click();
-  assert.equal(audio.paused, true);
-  assert.equal(app.get("toggle-audio").attributes["aria-pressed"], "false");
+  assert.equal(audio.paused, false);
+  assert.equal(app.get("toggle-audio").attributes["aria-pressed"], "true");
+});
+
+test("la musica parte già dal click anche durante l'apertura animata", () => {
+  const app = setup({ date: "2026-12-02T12:00:00Z", customize: (days) => { days[1].audioSrc = "test.mp3"; } });
+  const audio = app.get("day-audio");
+  app.card(2).click();
+  assert.equal(app.get("day-dialog").open, false);
+  assert.equal(audio.paused, false);
+  app.card(2).emit("animationend", { animationName: "uncover" });
+  assert.equal(app.get("day-dialog").open, true);
+  assert.equal(audio.paused, false);
+});
+
+test("la neve decora il calendario senza movimento ridotto", () => {
+  assert.equal(setup().get("snowfall").children.length, 38);
+  assert.equal(setup({ reducedMotion: true }).get("snowfall").children.length, 0);
 });
 
 test("l'audio riparte dall'inizio alla fine, ma non dopo una pausa o la chiusura", async () => {
   const app = setup({ customize: (days) => { days[0].audioSrc = "test.mp3"; } });
   app.card(1).click();
   const audio = app.get("day-audio");
-  app.get("toggle-audio").click();
   await Promise.resolve();
   audio.currentTime = 42;
   audio.pause();
@@ -290,7 +305,6 @@ test("il giorno 4 apre il video, sospende la musica in play e la riprende alla c
   assert.equal(app.get("open-video").hidden, false);
   app.get("open-gallery").click();
   assert.equal(app.get("gallery-view").hidden, true);
-  app.get("toggle-audio").click();
   await Promise.resolve();
   const audio = app.get("day-audio");
   assert.equal(audio.paused, false);
@@ -322,18 +336,18 @@ test("il giorno 4 resta bloccato fino alle 01 e il video senza URL mostra un avv
 
 test("audio mancante o non riproducibile e chiusura durante il caricamento", async () => {
   const app = setup({ customize: (days) => { days[0].audioSrc = "test.mp3"; days[1].audioSrc = ""; } });
-  app.card(1).click();
   app.get("day-audio").play = () => Promise.reject(new Error("unsupported"));
-  app.get("toggle-audio").click();
+  app.card(1).click();
   await new Promise(setImmediate);
   assert.equal(app.get("audio-status").hidden, false);
   assert.equal(app.get("toggle-audio").attributes["aria-pressed"], "false");
   let rejectPlay;
   app.get("day-audio").play = () => new Promise((resolve, reject) => { rejectPlay = reject; });
   app.get("toggle-audio").click();
+  const rejectOldRequest = rejectPlay;
   app.get("close-dialog").click();
   app.card(1).click();
-  rejectPlay(new Error("old request"));
+  rejectOldRequest(new Error("old request"));
   await new Promise(setImmediate);
   assert.equal(app.get("audio-status").hidden, true);
   app.get("close-dialog").click();

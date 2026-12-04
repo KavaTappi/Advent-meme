@@ -16,6 +16,9 @@
 [hidden] { display: none !important; }
 html { color-scheme: light; scrollbar-gutter: stable; }
 body { margin: 0; background: var(--page-bg); color: var(--cream); font-family: var(--body-font); font-size: 1rem; }
+.snowfall { position: fixed; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; }
+.snowflake { position: absolute; top: -12px; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%; background: #fff; box-shadow: 0 0 5px #fff8; opacity: .8; animation: snowfall var(--duration) linear var(--delay) infinite; }
+@keyframes snowfall { from { transform: translate3d(0, -12px, 0); } to { transform: translate3d(var(--drift), 105vh, 0); } }
 button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
 .calendar { max-width: 1480px; margin: 0 auto; padding: 64px 40px 28px; }
@@ -107,7 +110,7 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 #gallery-counter { white-space: nowrap; font-size: .9rem; }
 .gallery-empty { padding: 48px 12px; text-align: center; line-height: 1.6; }
 .snackbar { position: fixed; z-index: 10; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 24px); display: flex; align-items: stretch; gap: 8px; width: max-content; max-width: calc(100% - 32px); color: var(--ink); opacity: 0; visibility: hidden; transition: opacity .2s, transform .2s, visibility .2s; line-height: 1.4; pointer-events: none; }
-.snackbar-image { width: 76px; height: 76px; flex: 0 0 76px; object-fit: cover; border-radius: 10px; background: var(--cream); box-shadow: 0 8px 32px #00190c55; }
+.snackbar-image { width: 76px; height: 76px; flex: 0 0 76px; object-fit: contain; background: transparent; }
 .snackbar-caption { display: flex; align-items: center; max-width: min(290px, calc(100vw - 120px)); min-height: 76px; padding: 10px 14px; background: var(--cream); border-radius: 10px; box-shadow: 0 8px 32px #00190c55; }
 .snackbar.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media (max-width: 1050px) { .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -132,6 +135,7 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
   .calendar-footer { font-size: .8rem; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .snowfall { display: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .day-card.is-shaking { outline: 3px solid var(--gold); outline-offset: 3px; }
   .day-card.is-ready, .day-card.is-preopening { outline: 3px solid var(--gold); outline-offset: 3px; }

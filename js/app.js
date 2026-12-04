@@ -24,6 +24,20 @@
   let audioPausedForVideo = false;
   let lastTimeKey;
 
+  const snow = byId("snowfall");
+  if (!reducedMotion.matches) {
+    for (let index = 0; index < 38; index += 1) {
+      const flake = document.createElement("span");
+      flake.className = "snowflake";
+      flake.style.setProperty("--x", `${Math.random() * 100}%`);
+      flake.style.setProperty("--size", `${3 + Math.random() * 6}px`);
+      flake.style.setProperty("--duration", `${10 + Math.random() * 14}s`);
+      flake.style.setProperty("--delay", `${-Math.random() * 24}s`);
+      flake.style.setProperty("--drift", `${(Math.random() - .5) * 120}px`);
+      snow.append(flake);
+    }
+  }
+
   const snackbarReady = fetch("./snackbar/snackbars.json")
     .then((response) => { if (!response.ok) throw Error("Snackbars unavailable"); return response.json(); })
     .then((data) => {
@@ -82,6 +96,26 @@
     updateAudioButton();
     byId("audio-status").textContent = "Impossibile riprodurre l'audio. Riprova tra poco.";
     byId("audio-status").hidden = false;
+  }
+
+  function startDayAudio(day) {
+    stopAudio();
+    audioButton.hidden = !day.audioSrc;
+    dialog.classList.toggle("has-audio", Boolean(day.audioSrc));
+    byId("audio-status").hidden = true;
+    if (!day.audioSrc) return;
+    audio.src = day.audioSrc;
+    audioWanted = true;
+    updateAudioButton();
+    const request = ++audioRequest;
+    // Chiamato direttamente dal click sulla casella, anche prima dell'animazione.
+    try {
+      Promise.resolve(audio.play()).catch((error) => {
+        if (request === audioRequest && activeDay === day && error.name !== "AbortError") audioError();
+      });
+    } catch (error) {
+      if (request === audioRequest && activeDay === day && error.name !== "AbortError") audioError();
+    }
   }
 
   function openImage(image) {
@@ -186,7 +220,7 @@
     dialog.classList.remove("is-gallery");
   }
 
-  function openDay(day, card) {
+  function openDay(day, card, fromReveal = false) {
     updateCalendar();
     if (!rules.isUnlocked(day.day, now(), config)) {
       shake(card);
@@ -194,6 +228,10 @@
       return;
     }
     if (card.opening) return;
+    if (!fromReveal) {
+      activeDay = day;
+      startDayAudio(day);
+    }
     if (card.classList.contains("is-ready")) {
       card.classList.remove("is-ready");
       rememberReveal(day.day);
@@ -203,12 +241,6 @@
         return;
       }
     }
-    activeDay = day;
-    stopAudio();
-    audioButton.hidden = !day.audioSrc;
-    dialog.classList.toggle("has-audio", Boolean(day.audioSrc));
-    byId("audio-status").hidden = true;
-    if (day.audioSrc) audio.src = day.audioSrc;
     showDetail();
     byId("detail-date").textContent = `${day.day} dicembre`;
     byId("dialog-title").textContent = day.title;
@@ -274,7 +306,7 @@
         card.classList.remove("is-revealing");
         if (card.opening) {
           card.opening = false;
-          openDay(day, card);
+          openDay(day, card, true);
         }
       }
       if (event.animationName === "shake") card.classList.remove("is-shaking");

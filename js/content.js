@@ -188,7 +188,7 @@ Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai sv
         src: "./Images/day-05/carousel/04.png",
         alt: "Genova",
         caption: "Una gita che non si può dimenticare, non poteva finire se non al mare,\n\
-        tra una chiacchierata ed una farinata concludiano così la nostra giornata\"
+        tra una chiacchierata ed una farinata concludiano così la nostra giornata",
       }
 
     ],
