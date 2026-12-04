@@ -105,7 +105,7 @@ che il nostro iconico gruppo, unite e inarrestabili,\n\
 
   3: {
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "./Music/day-03/Cooking Mama Cookstar OST - Title Theme_128k.mp3",
+    audioSrc: "./Music/day03/Aglio e olio.mp3",
     title: "Ridi Ridi che Kava (NON) ti ha fatto gli gnocchi",
     description: "Di cene tante ne abbiam fatte\n\
 ma ce ne fu una che vi fece andar proprio matte\n\
@@ -160,16 +160,39 @@ da salvare nei calendari !\n\ ",
     gallery: [
     ],
   },
-  // 2: {
-  //   title: "Il titolo del secondo giorno",
-  //   description: "Il testo della finestra in primo piano.",
-  //   image: "./Images/day-02/box-02-background.png",
-  //   imageAlt: "Descrizione della copertina",
-  //   gallery: [
-  //     { src: "./Images/day-02/foto-01.jpg", alt: "Descrizione della foto", caption: "Una didascalia" },
-  //     { src: "./Images/day-02/foto-02.jpg", alt: "Descrizione della seconda foto", caption: "" },
-  //   ],
-  // },
+  5: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-05/Frah Quintale, Giorgio Poi - Missili.mp3",
+    title: "In stazione dovrai stare, finchè il treno non compare",
+    description: "Una compagnia inaspettata per una gita veramente movimentata,\n\n\
+    Tra corse sui binari, imprevisti assultamente rari \n\
+    non poca fu l'agitazione e salire a bordo fu una vera e propria missione!\n\n\
+    La fatica però fu ripagata perchè di focaccia facemmo scorpacciata!!",
+    image: "./Images/day-05/carousel/01.png",
+    imageAlt: "Genova, la città della focaccia",
+    gallery: [
+      {
+        src: "./Images/day-05/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Una passeggiata decisamente sovradimensionata per una giornata così accaldata,\n\
+Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai svanire!",
+      },
+      {
+        src: "./Images/day-05/carousel/03.png",
+        alt: "Genova",
+        caption: "Spostandoci (poche) miglia sotto al mare, il dugongo abbiamo potuto ammirare.\n\
+        Dopo Pesci, polpi, Delfini alcuni di noi tornano bambini\n\
+        Acquario dalle mille meraviglie rare, che pure ilaria in posa si è potuto ammirare!",
+      },
+      {
+        src: "./Images/day-05/carousel/04.png",
+        alt: "Genova",
+        caption: "Una gita che non si può dimenticare, non poteva finire se non al mare,\n\
+        tra una chiacchierata ed una farinata concludiano così la nostra giornata\"
+      }
+
+    ],
+  },
 };
 
 window.ACATONI_DAYS = Array.from({ length: 24 }, (_, index) => {
