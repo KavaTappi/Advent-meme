@@ -66,11 +66,9 @@ pronti ormai per il prossimo pacco!",
 ed il nostro viaggio per il Natale ufficialmente abbiam iniziato!\n\
 È il secondo giorno di questo Avvento speciale,\n\
 dove ogni ricordo diventa un regalo eccezionale.\n\
+\n\
 Dalla grande Milano a quella che è la patria del prosciutto e del formaggio,\n\
-abbiamo fatto tutti insieme un indimenticabile viaggio:\n\
-tra risate, chiacchiere e un po' di sana baldoria fino a Parma,\n\
-che il nostro iconico gruppo, unite e inarrestabili,\n\
-è nato!\n",
+abbiamo fatto tutti insieme un indimenticabile viaggio:\n",
     image: "./Images/day-02/carousel/01.png",
     imageAlt: "Biscotti e decorazioni di Natale",
     gallery: [
@@ -105,7 +103,7 @@ che il nostro iconico gruppo, unite e inarrestabili,\n\
 
   3: {
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "./Music/day03/Aglio e olio.mp3",
+    audioSrc: "./Music/day-03/Aglio e olio.mp3",
     title: "Ridi Ridi che Kava (NON) ti ha fatto gli gnocchi",
     description: "Di cene tante ne abbiam fatte\n\
 ma ce ne fu una che vi fece andar proprio matte\n\
@@ -165,9 +163,9 @@ da salvare nei calendari !\n\ ",
     audioSrc: "./Music/day-05/Frah Quintale, Giorgio Poi - Missili.mp3",
     title: "In stazione dovrai stare, finchè il treno non compare",
     description: "Una compagnia inaspettata per una gita veramente movimentata,\n\n\
-    Tra corse sui binari, imprevisti assultamente rari \n\
-    non poca fu l'agitazione e salire a bordo fu una vera e propria missione!\n\n\
-    La fatica però fu ripagata perchè di focaccia facemmo scorpacciata!!",
+    mille corse per i binari, a causa di imprevisti assultamente rari \n\n\
+    Non poca fu l'agitazione e salire a bordo divenne una vera missione!\n\
+    una fatica decisamente ripagata dalla focaccia di cui facemmo scorpacciata!!",
     image: "./Images/day-05/carousel/01.png",
     imageAlt: "Genova, la città della focaccia",
     gallery: [
@@ -182,7 +180,7 @@ Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai sv
         alt: "Genova",
         caption: "Spostandoci (poche) miglia sotto al mare, il dugongo abbiamo potuto ammirare.\n\
         Dopo Pesci, polpi, Delfini alcuni di noi tornano bambini\n\
-        Acquario dalle mille meraviglie rare, che pure ilaria in posa si è potuto ammirare!",
+        Acquario dalle meraviglie rare, dove ilaria in posa si è potuta ammirare!",
       },
       {
         src: "./Images/day-05/carousel/04.png",
