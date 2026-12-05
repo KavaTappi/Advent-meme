@@ -191,7 +191,44 @@ Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai sv
 
     ],
   },
+    6: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-05/Frah Quintale, Giorgio Poi - Missili.mp3",
+    title: "Il broncio non puoi tenere se Da Akim Sei a sedere",
+    openAt: "00:15",
+    description: "Una compagnia inaspettata per una gita veramente movimentata,\n\n\
+    mille corse per i binari, a causa di imprevisti assultamente rari \n\n\
+    Non poca fu l'agitazione e salire a bordo divenne una vera missione!\n\
+    una fatica decisamente ripagata dalla focaccia di cui facemmo scorpacciata!!",
+    image: "./Images/day-05/carousel/01.png",
+    imageAlt: "Genova, la città della focaccia",
+    gallery: [
+      {
+        src: "./Images/day-05/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Una passeggiata decisamente sovradimensionata per una giornata così accaldata,\n\
+Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai svanire!",
+      },
+      {
+        src: "./Images/day-05/carousel/03.png",
+        alt: "Genova",
+        caption: "Spostandoci (poche) miglia sotto al mare, il dugongo abbiamo potuto ammirare.\n\
+        Dopo Pesci, polpi, Delfini alcuni di noi tornano bambini\n\
+        Acquario dalle meraviglie rare, dove ilaria in posa si è potuta ammirare!",
+      },
+      {
+        src: "./Images/day-05/carousel/04.png",
+        alt: "Genova",
+        caption: "Una gita che non si può dimenticare, non poteva finire se non al mare,\n\
+        tra una chiacchierata ed una farinata concludiano così la nostra giornata",
+      }
+
+    ],
+  },
 };
+
+
+
 
 window.ACATONI_DAYS = Array.from({ length: 24 }, (_, index) => {
   const day = index + 1;
