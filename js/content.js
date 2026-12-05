@@ -197,9 +197,9 @@ Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai sv
     title: "Il broncio non puoi tenere se Da Akim Sei a sedere",
     openAt: "00:25",
     description: "Un posto ad oggi dimenticato, che resta molto sottovalutatio\n\
-    d'estate è stato spesso il nosto covo, la pizzeria Akim uogo di ristoro\n\n\
-    Erano i primi giorni del nostro gruppo ed agnese l'abbiamo fatta arrabbiar di brutto\n\
-    Mentre tutti con dolce per chiudere in bellezza,\n\
+    d'estate è stato spesso il nosto covo, la pizzeria Akim il luogo di ristoro\n\n\
+    Erano i primi giorni del nostro gruppo \n ed agnese l'abbiamo fatta arrabbiar di brutto\n\
+    Mentre tutti con un dolce a chiudere in bellezza,\n\
     Arriva Kava a sfoggiar un'altra pizza con fierezza ",
     image: "./Images/day-06/carousel/01.png",
     imageAlt: "Genova, la città della focaccia",
