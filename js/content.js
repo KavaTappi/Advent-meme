@@ -193,7 +193,7 @@ Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai sv
   },
     6: {
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "./Music/day-06/Tutenstein opening.mp3",
+    audioSrc: "./Music/day-06/Vallanzaska - Cheope - Cheope [RxmemhH20NI].mp3",
     title: "Il broncio non puoi tenere se Da Akim Sei a sedere",
     openAt: "00:25",
     description: "Un posto ad oggi dimenticato, che resta molto sottovalutatio\n\
