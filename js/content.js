@@ -259,8 +259,8 @@ stonati e felici, ma guai a stare zitti!\n",
         src: "./Images/day-08/carousel/02.png",
         alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
         caption: "Una cosa il nostro gruppo non può smettere di fare,\ne la parola d’ordine è una sola, categorica,\n MANGIARE!\n\n\
-                  E si sa, Roma non è per chi si accontenta,\n ed ogni tavolata un gran banchetto diventa!\n\n\
-                  Il kava dopo una pizza che ha assaggiato,\n\
+                  Si sa, Roma non è per chi si accontenta,\n ed ogni tavolata un gran banchetto diventa!\n\
+                  kava dopo il primo supplì che ha assaggiato,\n\
                   si chiese **FIN ORA DOVE CAZZO SON STATO?**",
       },
       {
