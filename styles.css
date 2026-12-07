@@ -97,7 +97,9 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 .video-dialog { position: fixed; width: min(920px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 64px 16px 16px; border: 0; border-radius: 12px; background: #07130f; color: white; text-align: center; }
 .video-dialog::backdrop { background: #07130fe8; }
 .video-dialog .close-button { color: white; top: 8px; right: 8px; }
-.video-dialog video { display: block; width: 100%; max-height: calc(100dvh - 112px); background: black; }
+.video-dialog video { display: block; width: 100%; max-height: min(60dvh, 560px); background: black; }
+.video-caption { margin: 14px 0 0; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+#video-counter { white-space: nowrap; font-size: .9rem; }
 .video-dialog #video-empty { padding: 32px 0; }
 .secondary-button { color: var(--ink); background: #fff; font-size: .9rem; }
 .secondary-button:disabled { opacity: .4; cursor: default; }

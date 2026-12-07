@@ -75,6 +75,13 @@
   <dialog id="video-dialog" class="video-dialog" aria-label="Video del giorno">
     <button id="close-video" class="icon-button close-button" type="button" aria-label="Chiudi il video" autofocus>&times;</button>
     <video id="day-video" controls playsinline preload="none"></video>
+    <p id="video-caption" class="video-caption" hidden></p>
+    <p id="video-error" role="status" hidden>Impossibile caricare questo video. Puoi provare un altro filmato.</p>
+    <div id="video-controls" class="gallery-controls" hidden>
+      <button id="previous-video" class="secondary-button" type="button" aria-label="Video precedente">Precedente</button>
+      <span id="video-counter" role="status" aria-live="polite" aria-atomic="true"></span>
+      <button id="next-video" class="secondary-button" type="button" aria-label="Video successivo">Successivo</button>
+    </div>
     <p id="video-empty" hidden>Il video arriverà presto!</p>
   </dialog>
 

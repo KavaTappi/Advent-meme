@@ -207,6 +207,33 @@ Col fiatone ancora da smaltire,abbiamo catturato ricordi che non potranno mai sv
 
     ],
   },
+      7: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-07/sorso-IP.mp3",
+    title: "Come un sorso di IPA ma a Milano",
+    openAt: "00:15",
+    description: "Tra i monnezzari i talenti sicuro non son rari\n\
+    e le risate con i romani non hanno pari\n\n\
+    In una Milano illuminata che sembrava quasi incantata,\n\
+    proprio sotto la torre Unicredit s'è accesa la serata\n\
+    Tra brindisi, risate e tanta allegria,\n\
+    nessuno aveva voglia di andare via.\n\
+    E così, nel cuore della nottata,\n\
+    è partita una memorabile serenata!\n\n\
+    Tutti a squarciagola sulle note di Venditti,\n\
+stonati e felici, ma guai a stare zitti!\n",
+    image: "./Images/day-07/carousel/01.png",
+    imageAlt: "Venditti",
+    videoMode: true,
+    videoGallery: [
+      { src: "./Videos/venditti1.mp4" },
+      { src: "./Videos/venditti2.mp4" },
+    ],
+
+    gallery: [
+
+    ],
+  },
 };
 
 

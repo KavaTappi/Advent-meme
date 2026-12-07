@@ -123,6 +123,7 @@ test("la prima card in sviluppo apre dettagli e gallery anche prima di dicembre"
 test("le gallery mantengono contenuti indipendenti e gestiscono lo stato vuoto", () => {
   const app = setup({ date: "2026-12-24T12:00:00Z", customize: (days) => {
     days[1].gallery = [{ src: "secondo-a.jpg" }, { src: "secondo-b.jpg" }];
+    days[5].gallery = [];
   } });
   app.card(2).click();
   app.get("open-gallery").click();
@@ -134,9 +135,13 @@ test("le gallery mantengono contenuti indipendenti e gestiscono lo stato vuoto",
   assert.equal(app.get("gallery-image").src, "secondo-a.jpg");
   app.get("close-dialog").click();
   app.card(6).click();
+  assert.equal(app.get("open-gallery").disabled, true);
   app.get("open-gallery").click();
-  assert.equal(app.get("gallery-empty").hidden, false);
-  assert.equal(app.get("gallery-content").hidden, true);
+  assert.equal(app.get("gallery-view").hidden, true);
+  assert.equal(app.get("day-detail").hidden, false);
+  app.get("close-dialog").click();
+  app.card(2).click();
+  assert.equal(app.get("open-gallery").disabled, false);
 });
 
 test("una pagina aperta si aggiorna passando la mezzanotte italiana", () => {
@@ -332,6 +337,86 @@ test("il giorno 4 resta bloccato fino alle 01 e il video senza URL mostra un avv
   app.get("open-video").click();
   assert.equal(app.get("video-empty").hidden, false);
   assert.equal(app.get("day-video").hidden, true);
+});
+
+test("gallery video: navigazione, limiti, reset e musica sospesa fino alla chiusura", async () => {
+  const app = setup({ date: "2026-12-24T12:00:00Z", customize: (days) => {
+    days[3].videoGallery = [
+      { src: "uno.mp4", caption: "Prima riga\nSeconda riga", poster: "poster.jpg" },
+      "due.mp4",
+    ];
+    days[3].videoSrc = "legacy.mp4";
+    days[3].audioSrc = "musica.mp3";
+  } });
+  app.card(4).click();
+  app.get("open-video").click();
+  const video = app.get("day-video");
+  const audio = app.get("day-audio");
+  assert.equal(video.src, "uno.mp4");
+  assert.equal(video.poster, "poster.jpg");
+  assert.equal(app.get("video-caption").textContent, "Prima riga\nSeconda riga");
+  assert.equal(app.get("video-counter").textContent, "1 / 2");
+  assert.equal(app.get("video-controls").hidden, false);
+  assert.equal(app.get("previous-video").disabled, true);
+  assert.equal(app.get("next-video").disabled, false);
+  video.play();
+  video.emit("play");
+  assert.equal(audio.paused, true);
+  video.currentTime = 12;
+  app.get("next-video").click();
+  assert.equal(video.src, "due.mp4");
+  assert.equal(video.currentTime, 0);
+  assert.equal(video.paused, true);
+  assert.equal(video.poster, undefined);
+  assert.equal(app.get("video-caption").hidden, true);
+  assert.equal(app.get("video-counter").textContent, "2 / 2");
+  assert.equal(app.get("next-video").disabled, true);
+  assert.equal(audio.paused, true);
+  app.get("next-video").click();
+  assert.equal(video.src, "due.mp4");
+  video.error = { code: 4 };
+  video.emit("error");
+  assert.equal(app.get("video-error").hidden, false);
+  app.get("previous-video").click();
+  assert.equal(video.src, "uno.mp4");
+  assert.equal(app.get("video-error").hidden, true);
+  app.get("next-video").click();
+  app.get("close-video").click();
+  await Promise.resolve();
+  assert.equal(audio.paused, false);
+  assert.equal(video.src, undefined);
+  app.get("open-video").click();
+  assert.equal(video.src, "uno.mp4");
+  assert.equal(app.get("video-counter").textContent, "1 / 2");
+  video.emit("play");
+  app.get("close-dialog").click();
+  assert.equal(app.get("video-dialog").open, false);
+  assert.equal(audio.paused, true);
+  assert.equal(video.src, undefined);
+});
+
+test("videoGallery vuota prevale sul vecchio videoSrc; un solo video non mostra navigazione", () => {
+  const app = setup({ date: "2026-12-24T12:00:00Z", customize: (days) => {
+    days[3].videoGallery = [];
+    days[3].videoSrc = "legacy.mp4";
+    days[6].videoGallery = [{ src: "singolo.mp4" }];
+    days[5].gallery = undefined;
+  } });
+  app.card(4).click();
+  app.get("open-video").click();
+  assert.equal(app.get("video-empty").hidden, false);
+  assert.equal(app.get("video-controls").hidden, true);
+  assert.equal(app.get("day-video").src, undefined);
+  app.get("close-dialog").click();
+  app.card(7).click();
+  app.get("open-video").click();
+  assert.equal(app.get("day-video").src, "singolo.mp4");
+  assert.equal(app.get("video-controls").hidden, true);
+  app.get("close-dialog").click();
+  app.card(6).click();
+  assert.equal(app.get("open-gallery").disabled, true);
+  app.get("open-gallery").click();
+  assert.equal(app.get("gallery-view").hidden, true);
 });
 
 test("audio mancante o non riproducibile e chiusura durante il caricamento", async () => {

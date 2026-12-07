@@ -17,6 +17,7 @@ Le modifiche locali diventano pubbliche solo dopo commit e push sulla branch con
 | Immagini e didascalie delle snackbar | `snackbar/snackbars.json` e immagini nella cartella `snackbar/` |
 | Titoli, descrizioni, immagini della finestra | `js/content.js`, oggetto `DAY_CONTENT` |
 | Foto e didascalie di ogni gallery | `js/content.js`, array `gallery` del giorno |
+| Video di ogni giornata | `js/content.js`, `videoMode` e array `videoGallery` del giorno |
 | Copertina di una casella sbloccata | `Images/day-NN/box-NN-background.png` |
 | Immagine dei pacchi chiusi | `Images/box-notOpen.png` |
 | Immagine sostitutiva per file mancanti | `Images/placeholder.png`, oppure `fallbackImage` in configurazione |
@@ -46,11 +47,25 @@ Le modifiche locali diventano pubbliche solo dopo commit e push sulla branch con
 
 Le 24 caselle esistono già: non occorre modificare HTML o logica. I testi sono testo semplice (non HTML); `\n` inserisce un a capo nella descrizione. Per cambiare solo il pulsante di un giorno, aggiungi `galleryButton: "Guarda le foto"`. Puoi anche sovrascrivere `cardImage` per una copertina con un percorso diverso.
 
-La gallery del giorno 1 contiene inizialmente l'illustrazione fornita, come esempio sostituibile. Le altre sono vuote e mostrano un messaggio dedicato finché non aggiungi le foto. Le immagini dei giorni 2–24 non sono ancora presenti: dopo lo sblocco viene usata `placeholder.png` finché non carichi le copertine.
+Se `gallery` è vuota o non definita, il pulsante **Apri la gallery** è automaticamente disabilitato. Torna disponibile quando aggiungi delle foto, salvo nei giorni con `videoMode: true`, dove resta disabilitato. Le copertine mancanti vengono sostituite da `placeholder.png`.
 
 ## Video, orari e snackbar
 
-Nel giorno desiderato, dentro `DAY_CONTENT` in `js/content.js`, aggiungi `videoMode: true` e `videoSrc: "./Video/giorno-04.mp4"` (un file MP4 presente nella repository o un URL diretto al video). Il pulsante della gallery resta visibile ma disabilitato; accanto compare un pulsante quadrato con l'icona play. Per cambiare l'immagine del pulsante, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Finché `videoSrc` è vuoto, il pulsante apre un avviso. Quando il video parte, la musica eventualmente in play si mette in pausa e riprende alla chiusura del video.
+Nel giorno desiderato, dentro `DAY_CONTENT` in `js/content.js`, aggiungi `videoMode: true` e una lista `videoGallery` (file MP4 presenti nella repository o URL diretti ai video):
+
+```js
+videoMode: true,
+videoGallery: [
+  { src: "./Videos/venditti1.mp4", caption: "Il primo video\nUna seconda riga" },
+  { src: "./Videos/venditti2.mp4" },
+],
+```
+
+`caption` è opzionale e rispetta gli a capo; puoi aggiungere `poster: "./Images/anteprima.jpg"` per la copertina del video. Sono accettati anche semplici percorsi: `videoGallery: ["./Videos/uno.mp4", "./Videos/due.mp4"]`.
+
+Il pulsante della gallery fotografica resta visibile ma disabilitato; accanto compare il pulsante quadrato play. Per cambiarne l'immagine, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Il lettore mostra **Precedente**, **Successivo** e il contatore quando ci sono più video. Ogni cambio ferma il filmato precedente e prepara quello scelto dall'inizio; usa i controlli del lettore per avviarlo. Riaprendo la finestra si torna al primo video. Se un file non funziona, puoi comunque passare agli altri.
+
+Il vecchio `videoSrc: "./Videos/biscuit.mp4"` continua a funzionare per un video singolo quando `videoGallery` non è definita. La nuova lista ha precedenza: `videoGallery: []` mostra l'avviso di video in arrivo. Quando un video parte, la musica della giornata si mette in pausa e resta sospesa durante la navigazione; riprende solo chiudendo la finestra video, se era attiva. Chiudendo tutta la sorpresa si fermano entrambi.
 
 Aggiungi `openAt: "01:00"` per scegliere l'ora di sblocco italiana (`HH:MM`, 24 ore); senza questa proprietà la casella apre a mezzanotte. La preapertura luminosa inizia tre ore prima: per il giorno 4, configurato alle 01:00, inizia il 3 dicembre alle 22:00.
 

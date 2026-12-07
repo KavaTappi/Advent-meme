@@ -18,6 +18,8 @@
   let audioWanted = false;
   let activeDay = null;
   let galleryIndex = 0;
+  let videoIndex = 0;
+  let videoItems = [];
   let snackbarTimer;
   let snackbarSequence = 0;
   let snackbarItems = [];
@@ -246,7 +248,7 @@
     byId("dialog-title").textContent = day.title;
     byId("detail-description").textContent = day.description;
     byId("open-gallery").textContent = day.galleryButton || config.galleryButton;
-    byId("open-gallery").disabled = Boolean(day.videoMode);
+    byId("open-gallery").disabled = Boolean(day.videoMode) || !day.gallery?.length;
     byId("open-video").hidden = !day.videoMode;
     byId("open-video").classList.toggle("has-icon", Boolean(day.videoIcon));
     byId("open-video").style.backgroundImage = day.videoIcon ? `url("${encodeURI(day.videoIcon)}")` : "";
@@ -273,6 +275,45 @@
     if (!activeDay?.gallery.length) return;
     galleryIndex = Math.max(0, Math.min(activeDay.gallery.length - 1, galleryIndex + offset));
     renderGallery();
+  }
+
+  function getVideoItems(day) {
+    // La nuova lista, anche vuota, ha precedenza sul vecchio video singolo.
+    const items = day.videoGallery ?? (day.videoSrc ? [{ src: day.videoSrc }] : []);
+    if (!Array.isArray(items)) return [];
+    return items.map((item) => typeof item === "string" ? { src: item } : item)
+      .filter((item) => typeof item?.src === "string" && item.src.trim());
+  }
+
+  function renderVideo() {
+    // Ferma e scarica il filmato precedente prima di cambiare sorgente.
+    video.pause();
+    video.removeAttribute("src");
+    video.removeAttribute("poster");
+    const item = videoItems[videoIndex];
+    video.hidden = !item;
+    byId("video-empty").hidden = Boolean(item);
+    byId("video-error").hidden = true;
+    byId("video-caption").textContent = item?.caption || "";
+    byId("video-caption").hidden = !item?.caption;
+    byId("video-controls").hidden = videoItems.length <= 1;
+    byId("video-counter").textContent = item ? `${videoIndex + 1} / ${videoItems.length}` : "";
+    byId("previous-video").disabled = videoIndex === 0;
+    byId("next-video").disabled = videoIndex >= videoItems.length - 1;
+    if (item) {
+      video.src = item.src;
+      if (item.poster) video.poster = item.poster;
+      video.setAttribute("aria-label", `Video ${videoIndex + 1} del ${activeDay.day} dicembre`);
+    }
+    video.load();
+  }
+
+  function moveVideo(offset) {
+    if (!videoDialog.open || !videoItems.length) return;
+    const next = Math.max(0, Math.min(videoItems.length - 1, videoIndex + offset));
+    if (next === videoIndex) return;
+    videoIndex = next;
+    renderVideo();
   }
 
   byId("site-title").textContent = config.title;
@@ -315,7 +356,7 @@
   });
 
   byId("open-gallery").addEventListener("click", () => {
-    if (!activeDay || activeDay.videoMode) return;
+    if (!activeDay || activeDay.videoMode || !activeDay.gallery?.length) return;
     galleryIndex = 0;
     byId("day-detail").hidden = true;
     byId("gallery-view").hidden = false;
@@ -333,12 +374,16 @@
   byId("next-image").addEventListener("click", () => moveGallery(1));
   byId("close-dialog").addEventListener("click", () => dialog.close());
   byId("open-video").addEventListener("click", () => {
-    if (!activeDay?.videoMode || !dialog.open) return;
-    const src = activeDay.videoSrc;
-    byId("video-empty").hidden = Boolean(src);
-    video.hidden = !src;
-    if (src) video.src = src;
+    if (!activeDay?.videoMode || !dialog.open || videoDialog.open) return;
+    videoItems = getVideoItems(activeDay);
+    videoIndex = 0;
+    renderVideo();
     videoDialog.showModal();
+  });
+  byId("previous-video").addEventListener("click", () => moveVideo(-1));
+  byId("next-video").addEventListener("click", () => moveVideo(1));
+  video.addEventListener("error", () => {
+    if (videoDialog.open && video.error) byId("video-error").hidden = false;
   });
   video.addEventListener("play", () => {
     if (!videoDialog.open || audio.paused) return;
@@ -351,13 +396,17 @@
   videoDialog.addEventListener("close", async () => {
     video.pause();
     video.removeAttribute("src");
+    video.removeAttribute("poster");
     video.load();
-    if (audioPausedForVideo && audioWanted && dialog.open) {
+    videoItems = [];
+    videoIndex = 0;
+    const resumeAudio = audioPausedForVideo && audioWanted && dialog.open;
+    audioPausedForVideo = false;
+    if (resumeAudio) {
       const request = ++audioRequest;
       try { await audio.play(); }
       catch (error) { if (request === audioRequest && dialog.open && error.name !== "AbortError") audioError(); }
     }
-    audioPausedForVideo = false;
   });
   audioButton.addEventListener("click", async () => {
     if (!activeDay?.audioSrc) return;
