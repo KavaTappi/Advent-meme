@@ -234,6 +234,48 @@ stonati e felici, ma guai a stare zitti!\n",
 
     ],
   },
+
+    8: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-08/sorso-IP.mp3",
+    title: "La Magikka",
+    openAt: "00:15",
+    description: "Milano sarà pur bella\n\
+    ma la capitale d'Italia è la vera stella\n\
+    Con la scusa di una improbabile laurea di matteo\n\
+    siamo riusciti a fare un giro sotto ar Colosseo\n\n\
+    Pure bea si aggiunse al trio e chiaramente andò tutto da dio\n\
+    Bella bella roma Tre ma il telescopio la prossima volta lo porti te!!",
+    image: "./Images/day-08/carousel/01.png",
+    imageAlt: "Roma",
+    videoMode: false,
+    videoGallery: [
+      { src: "./Videos/venditti1.mp4" },
+      { src: "./Videos/venditti2.mp4" },
+    ],
+
+    gallery: [
+      {
+        src: "./Images/day-08/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Una cosa il nostro gruppo non può smettere di fare,\ne la parola d’ordine è una sola, categorica,\n MANGIARE!\n\n\
+                  E si sa, Roma non è per chi si accontenta,\n ed ogni tavolata un gran banchetto diventa!\n\n\
+                  Il kava dopo una pizza che ha assaggiato,\n\
+                  si chiese **FIN ORA DOVE CAZZO SON STATO?**",
+      },
+      {
+        src: "./Images/day-08/carousel/03.png",
+        alt: "Genova",
+        caption: "Roma è immensa ed è impossibile da girare\n\
+        e in ogni angolo c'è qualcosa da ammirare\n\n\
+        tra il pincio e di spagna piazza\n\
+        ci sono chiesti come fanno a volare i gabbiani di quella stazza!!\n\n\
+        Troppe foto da ci sono fare e sicuramente in un solo carosello non possono stare\n\
+        quindi per ora vi dovete ACCONTENTARE!!",
+      }
+
+    ],
+  },
 };
 
 
