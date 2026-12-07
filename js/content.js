@@ -237,9 +237,9 @@ stonati e felici, ma guai a stare zitti!\n",
 
     8: {
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "./Music/day-08/sorso-IP.mp3",
+    audioSrc: "./Music/day-08/viito-bella-come-roma_8vxFe3Tn.mp3",
     title: "La Magikka",
-    openAt: "00:15",
+    openAt: "00:05",
     description: "Milano sarà pur bella\n\
     ma la capitale d'Italia è la vera stella\n\
     Con la scusa di una improbabile laurea di matteo\n\
