@@ -272,7 +272,30 @@ stonati e felici, ma guai a stare zitti!\n",
         ci sono chiesti come fanno a volare i gabbiani di quella stazza!!\n\n\
         Troppe foto da ci sono fare e sicuramente in un solo carosello non possono stare\n\
         quindi per ora vi dovete ACCONTENTARE!!",
-      }
+      },]
+    },
+    9: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-09/Umbrella.mp3",
+    title: "-3",
+    openAt: "00:05",
+    description: "Una festa che doveva essere tranquilla e normale,\n\
+si è conclusa invece con un gran temporale.\n\n\
+Tra gli invitati, una nuova arrivata,\n\
+la fan numero uno di Lara finalmente sbloccata!\n\n\
+E tra gli eventi più unici che rari,\n\
+pure la ragazza di Michele si è unita ai commensali!\n\n\
+A concludere la festa in modo originale,\n\
+ci ha pensato Daniel con un tacco speciale!!..",
+    image: "./Images/day-09/carousel/01.png",
+    imageAlt: "Pioggia",
+    videoMode: false,
+    videoGallery: [
+      { src: "./Videos/venditti1.mp4" },
+      { src: "./Videos/venditti2.mp4" },
+    ],
+
+    gallery: [
 
     ],
   },
