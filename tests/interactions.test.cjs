@@ -395,6 +395,41 @@ test("gallery video: navigazione, limiti, reset e musica sospesa fino alla chius
   assert.equal(video.src, undefined);
 });
 
+test("foto e video restano accessibili insieme con videoMode false o assente", () => {
+  for (const mode of [false, undefined]) {
+    const app = setup({ date: "2026-12-24T12:00:00Z", customize: (days) => {
+      days[8].videoMode = mode;
+      days[8].gallery = [{ src: "foto.jpg" }];
+      days[8].videoGallery = [{ src: "primo.mp4" }, { src: "secondo.mp4" }];
+      days[9].videoMode = false;
+      days[9].videoGallery = [];
+    } });
+    app.card(9).click();
+    assert.equal(app.get("open-gallery").disabled, false);
+    assert.equal(app.get("open-video").hidden, false);
+    app.get("open-gallery").click();
+    assert.equal(app.get("gallery-view").hidden, false);
+    assert.equal(app.get("gallery-image").src, "foto.jpg");
+    app.get("back-to-day").click();
+    app.get("open-video").click();
+    assert.equal(app.get("video-dialog").open, true);
+    assert.equal(app.get("day-video").src, "primo.mp4");
+    app.get("next-video").click();
+    assert.equal(app.get("day-video").src, "secondo.mp4");
+    app.get("previous-video").click();
+    assert.equal(app.get("day-video").src, "primo.mp4");
+    app.get("close-video").click();
+    assert.equal(app.get("day-dialog").open, true);
+    app.get("open-gallery").click();
+    assert.equal(app.get("gallery-view").hidden, false);
+    app.get("close-dialog").click();
+    app.card(10).click();
+    assert.equal(app.get("open-video").hidden, true);
+    app.get("open-video").click();
+    assert.equal(app.get("video-dialog").open, false);
+  }
+});
+
 test("videoGallery vuota prevale sul vecchio videoSrc; un solo video non mostra navigazione", () => {
   const app = setup({ date: "2026-12-24T12:00:00Z", customize: (days) => {
     days[3].videoGallery = [];

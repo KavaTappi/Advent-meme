@@ -291,8 +291,7 @@ ci ha pensato Daniel con un tacco speciale!!..",
     imageAlt: "Pioggia",
     videoMode: false,
     videoGallery: [
-      { src: "./Videos/venditti1.mp4" },
-      { src: "./Videos/venditti2.mp4" },
+      { src: "./Videos/video-compleanno.mp4" },
     ],
 
     gallery: [

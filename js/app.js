@@ -249,7 +249,7 @@
     byId("detail-description").textContent = day.description;
     byId("open-gallery").textContent = day.galleryButton || config.galleryButton;
     byId("open-gallery").disabled = Boolean(day.videoMode) || !day.gallery?.length;
-    byId("open-video").hidden = !day.videoMode;
+    byId("open-video").hidden = !canOpenVideo(day);
     byId("open-video").classList.toggle("has-icon", Boolean(day.videoIcon));
     byId("open-video").style.backgroundImage = day.videoIcon ? `url("${encodeURI(day.videoIcon)}")` : "";
     setImage(byId("detail-image"), day.image, day.imageAlt);
@@ -283,6 +283,10 @@
     if (!Array.isArray(items)) return [];
     return items.map((item) => typeof item === "string" ? { src: item } : item)
       .filter((item) => typeof item?.src === "string" && item.src.trim());
+  }
+
+  function canOpenVideo(day) {
+    return Boolean(day && (day.videoMode || getVideoItems(day).length > 0));
   }
 
   function renderVideo() {
@@ -374,7 +378,7 @@
   byId("next-image").addEventListener("click", () => moveGallery(1));
   byId("close-dialog").addEventListener("click", () => dialog.close());
   byId("open-video").addEventListener("click", () => {
-    if (!activeDay?.videoMode || !dialog.open || videoDialog.open) return;
+    if (!canOpenVideo(activeDay) || !dialog.open || videoDialog.open) return;
     videoItems = getVideoItems(activeDay);
     videoIndex = 0;
     renderVideo();

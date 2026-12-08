@@ -51,10 +51,10 @@ Se `gallery` è vuota o non definita, il pulsante **Apri la gallery** è automat
 
 ## Video, orari e snackbar
 
-Nel giorno desiderato, dentro `DAY_CONTENT` in `js/content.js`, aggiungi `videoMode: true` e una lista `videoGallery` (file MP4 presenti nella repository o URL diretti ai video):
+Nel giorno desiderato, dentro `DAY_CONTENT` in `js/content.js`, aggiungi una lista `videoGallery` (file MP4 presenti nella repository o URL diretti ai video). Il pulsante play compare quando ci sono video validi, anche con `videoMode: false` o senza specificare `videoMode`:
 
 ```js
-videoMode: true,
+videoMode: false,
 videoGallery: [
   { src: "./Videos/venditti1.mp4", caption: "Il primo video\nUna seconda riga" },
   { src: "./Videos/venditti2.mp4" },
@@ -63,7 +63,7 @@ videoGallery: [
 
 `caption` è opzionale e rispetta gli a capo; puoi aggiungere `poster: "./Images/anteprima.jpg"` per la copertina del video. Sono accettati anche semplici percorsi: `videoGallery: ["./Videos/uno.mp4", "./Videos/due.mp4"]`.
 
-Il pulsante della gallery fotografica resta visibile ma disabilitato; accanto compare il pulsante quadrato play. Per cambiarne l'immagine, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Il lettore mostra **Precedente**, **Successivo** e il contatore quando ci sono più video. Ogni cambio ferma il filmato precedente e prepara quello scelto dall'inizio; usa i controlli del lettore per avviarlo. Riaprendo la finestra si torna al primo video. Se un file non funziona, puoi comunque passare agli altri.
+Con `videoMode: false` (o assente), foto e video sono disponibili insieme: la gallery fotografica si disabilita solo se è vuota. Con `videoMode: true`, la gallery fotografica resta disabilitata e il pulsante play compare anche senza video, mostrando l'avviso di contenuti in arrivo. Per cambiare l'immagine del pulsante play, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Il lettore mostra **Precedente**, **Successivo** e il contatore quando ci sono più video. Ogni cambio ferma il filmato precedente e prepara quello scelto dall'inizio; usa i controlli del lettore per avviarlo. Riaprendo la finestra si torna al primo video. Se un file non funziona, puoi comunque passare agli altri.
 
 Il vecchio `videoSrc: "./Videos/biscuit.mp4"` continua a funzionare per un video singolo quando `videoGallery` non è definita. La nuova lista ha precedenza: `videoGallery: []` mostra l'avviso di video in arrivo. Quando un video parte, la musica della giornata si mette in pausa e resta sospesa durante la navigazione; riprende solo chiudendo la finestra video, se era attiva. Chiudendo tutta la sorpresa si fermano entrambi.
 
