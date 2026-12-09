@@ -298,6 +298,28 @@ ci ha pensato Daniel con un tacco speciale!!..",
 
     ],
   },
+      10: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-10/Mozart - Lacrimosa.mp3",
+    title: "Se in vacanza vuoi andare, meccanica devi passare",
+    openAt: "00:05",
+    description: "A Milano d’estate è micidiale,\n\
+ma studiar meccanica direi infernale!\n\n\
+Tra notti insonni passate in patio a studiare,\n\
+e chiamate interminabili per ripassare,\n\
+due appelli ci servirono per passare.\n\n\
+Nella lavagna cercammo speranza,\n\
+segnando voti altissimi con estrema baldanza;\n\
+Ma quando arrivò l'email della verità,\n\
+i nostri sogni si infransero contro la realtà!\n",
+    image: "./Images/day-10/carousel/01.png",
+    imageAlt: "Meccanica",
+
+    gallery: [
+
+    ],
+  },
+
 };
 
 
