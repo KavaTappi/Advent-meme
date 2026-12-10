@@ -305,9 +305,9 @@ ci ha pensato Daniel con un tacco speciale!!..",
     openAt: "00:00",
     description: "Milano d’estate è sicuramente micidiale,\n\
 ma studiar meccanica direi infernale!\n\n\
-Tra notti insonni passate in patio a studiare,\n\
+Tra notti insonni in patio a studiare,\n\
 e chiamate interminabili per ripassare,\n\
-due appelli ci servirono per passare.\n\n\
+due appelli ci servirono per farcelo verbalizzare :'( \n\n\
 Nella lavagna cercammo speranza,\n\
 segnando voti altissimi con estrema baldanza;\n\
 Ma quando arrivò l'email della verità,\n\
