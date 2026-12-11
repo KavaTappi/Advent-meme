@@ -319,6 +319,23 @@ i nostri sogni si infransero contro la realtà!\n",
 
     ],
   },
+        11: {
+    // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
+    audioSrc: "./Music/day-11/Green Day - Holiday (Official Audio).mp3",
+    title: "Preferireste...",
+    openAt: "00:00",
+    description: "Di pietro tante se ne sono dette\n\
+ma le sue costine rimangono perfette\n\n\
+Un pulled pork impossibile da dimenticare\n\
+che primo ai nostri preferiresti lo fa andare\n\n\
+Una clamorosa giornata, che pur eleonora si è palesata",
+    image: "./Images/day-11/carousel/01.png",
+    imageAlt: "Grigliatone",
+
+    gallery: [
+
+    ],
+  },
 
 };
 
