@@ -51,6 +51,10 @@ Se `gallery` è vuota o non definita, il pulsante **Apri la gallery** è automat
 
 ## Video, orari e snackbar
 
+La casella **12–13** è un'unica card larga due colonne, anche su telefono. È definita nel record `12` di `js/content.js`: `unlockDay: 13`, `label: "12–13"`, `span: 2`, `openAt: "09:00"`. Resta chiusa fino alle 09:00 italiane del 13 dicembre e il pulsante di replay la considera la sorpresa del 13. Personalizza nello stesso record titolo, testo, immagine del divano, audio e gallery. Il giorno 13 non ha una seconda card.
+
+I record dal **14 al 25** sono già predisposti in `DAY_CONTENT`. Trovi le cartelle `Images/day-NN/carousel/` e `Music/day-NN/` per ciascuno: carica le copertine `Images/day-NN/box-NN-background.png`, le foto in `carousel/` e gli MP3 in `Music/day-NN/`, poi aggiorna i percorsi nel record del giorno. Finché mancano le immagini viene mostrato il placeholder.
+
 Nel giorno desiderato, dentro `DAY_CONTENT` in `js/content.js`, aggiungi una lista `videoGallery` (file MP4 presenti nella repository o URL diretti ai video). Il pulsante play compare quando ci sono video validi, anche con `videoMode: false` o senza specificare `videoMode`:
 
 ```js

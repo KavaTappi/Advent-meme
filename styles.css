@@ -31,6 +31,8 @@ h1 { margin: 0; font-family: var(--title-font); font-weight: 400; font-size: cla
 .replay-button:hover { background: #ffffff10; }
 .calendar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
 .day-card { position: relative; display: grid; place-items: center; isolation: isolate; width: 100%; aspect-ratio: 1; border: 0; padding: 20px 14px 25px; background: var(--card-bg); color: var(--cream); transition: transform .2s, box-shadow .2s; }
+.day-card-wide { grid-column: span 2; aspect-ratio: auto; min-height: 180px; }
+.day-card-wide .card-image, .day-card-wide .card-cover { object-fit: contain; }
 /* Piccoli ritagli sui quattro bordi, come i francobolli del modello Canva. */
 .day-card::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: radial-gradient(circle at 50% 0, var(--page-bg) 4px, transparent 4.7px) top left / 28px 8px repeat-x, radial-gradient(circle at 50% 100%, var(--page-bg) 4px, transparent 4.7px) bottom left / 28px 8px repeat-x, radial-gradient(circle at 0 50%, var(--page-bg) 4px, transparent 4.7px) top left / 8px 28px repeat-y, radial-gradient(circle at 100% 50%, var(--page-bg) 4px, transparent 4.7px) top right / 8px 28px repeat-y; }
 .day-card:nth-child(3n + 2) { background-color: #972717; }

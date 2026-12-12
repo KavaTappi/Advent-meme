@@ -337,30 +337,42 @@ Una clamorosa giornata, che pur eleonora si è palesata",
     ],
   },
           12: {
+    // Unica casella larga due colonne per il 12–13; apre il 13 alle 09:00 italiane.
+    unlockDay: 13,
+    label: "12–13",
+    span: 2,
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "./Music/day-11/Green Day - Holiday (Official Audio).mp3",
-    title: "Preferireste...",
-    openAt: "23:59",
-    description: "Di pietro tante se ne sono dette\n\
-ma le sue costine rimangono perfette\n\n\
-Un pulled pork impossibile da dimenticare\n\
-che primo ai nostri preferiresti lo fa andare\n\n\
-Una clamorosa giornata, che pur eleonora si è palesata",
-    image: "./Images/day-11/carousel/01.png",
-    imageAlt: "Grigliatone",
+    audioSrc: "",
+    title: "Il divano",
+    openAt: "09:00",
+    description: "La sorpresa del divano arriverà presto.",
+    image: "./Images/placeholder.png",
+    imageAlt: "Anteprima della sorpresa del divano",
 
     gallery: [
 
     ],
   },
 
+  // Schede pronte da riempire: sostituisci testi, immagini e audio di ciascun giorno.
+  14: { title: "La sorpresa del 14 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-14/carousel/01.png", imageAlt: "Sorpresa del 14 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  15: { title: "La sorpresa del 15 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-15/carousel/01.png", imageAlt: "Sorpresa del 15 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  16: { title: "La sorpresa del 16 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-16/carousel/01.png", imageAlt: "Sorpresa del 16 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  17: { title: "La sorpresa del 17 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  18: { title: "La sorpresa del 18 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  19: { title: "La sorpresa del 19 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-19/carousel/01.png", imageAlt: "Sorpresa del 19 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  20: { title: "La sorpresa del 20 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-20/carousel/01.png", imageAlt: "Sorpresa del 20 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  21: { title: "La sorpresa del 21 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-21/carousel/01.png", imageAlt: "Sorpresa del 21 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  22: { title: "La sorpresa del 22 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-22/carousel/01.png", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  23: { title: "La sorpresa del 23 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  25: { title: "La sorpresa del 25 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-25/carousel/01.png", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
 };
 
 
 
 
-window.ACATONI_DAYS = Array.from({ length: 24 }, (_, index) => {
-  const day = index + 1;
+window.ACATONI_DAYS = Array.from({ length: 25 }, (_, index) => index + 1).filter((day) => day !== 13).map((day) => {
   const number = String(day).padStart(2, "0");
   const cardImage = `./Images/day-${number}/box-${number}-background.png`;
   return {

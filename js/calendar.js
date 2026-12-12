@@ -27,13 +27,17 @@
     return hour * 60 + minute;
   }
 
-  function openingKey(day, config) { return config.year * 10000 + 1200 + day; }
+  function openingDay(day, config) {
+    return config.days?.find((item) => item.day === day)?.unlockDay || day;
+  }
+
+  function openingKey(day, config) { return config.year * 10000 + 1200 + openingDay(day, config); }
 
   function isPreOpening(day, date, config) {
     if (isUnlocked(day, date, config)) return false;
     const opening = openingMinutes(day, config);
     const key = dateKey(date, config.timeZone);
-    const previous = new Date(Date.UTC(config.year, 11, day - 1));
+    const previous = new Date(Date.UTC(config.year, 11, openingDay(day, config) - 1));
     const previousKey = previous.getUTCFullYear() * 10000
       + (previous.getUTCMonth() + 1) * 100 + previous.getUTCDate();
     const minutes = localMinutes(date, config.timeZone);
@@ -54,7 +58,7 @@
       : config.lockedImage;
   }
 
-  const rules = { dateKey, localHour, localMinutes, isPreOpening, isUnlocked, cardImage };
+  const rules = { dateKey, localHour, localMinutes, openingDay, isPreOpening, isUnlocked, cardImage };
   if (typeof module !== "undefined" && module.exports) module.exports = rules;
   else root.AcatoniCalendar = rules;
 })(typeof window !== "undefined" ? window : globalThis);

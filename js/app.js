@@ -187,7 +187,7 @@
     const timeKey = key * 1440 + rules.localMinutes(date, config.timeZone);
     if (timeKey === lastTimeKey) return;
     lastTimeKey = timeKey;
-    const today = days.find((day) => key === config.year * 10000 + 1200 + day.day);
+    const today = days.find((day) => key === config.year * 10000 + 1200 + rules.openingDay(day.day, config));
     const replayDay = today && rules.isUnlocked(today.day, date, config) ? today : null;
     byId("replay-reveal").hidden = !replayDay;
     byId("replay-reveal").dataset.day = replayDay ? String(replayDay.day) : "";
@@ -199,15 +199,15 @@
       if (unlocked) unlockedCount += 1;
       card.classList.toggle("is-unlocked", unlocked);
       card.classList.toggle("is-preopening", preOpening);
-      card.classList.toggle("is-today", key === config.year * 10000 + 1200 + day.day);
-      if (key !== config.year * 10000 + 1200 + day.day) {
+      card.classList.toggle("is-today", key === config.year * 10000 + 1200 + rules.openingDay(day.day, config));
+      if (key !== config.year * 10000 + 1200 + rules.openingDay(day.day, config)) {
         card.classList.remove("is-ready", "is-revealing");
         card.opening = false;
       }
-      card.setAttribute("aria-label", `${day.day} dicembre: ${unlocked ? "apri la sorpresa" : "ancora da scoprire"}`);
-      card.querySelector(".card-state").textContent = unlocked ? "Scopri" : `${day.day} dicembre`;
+      card.setAttribute("aria-label", `${day.label || day.day} dicembre: ${unlocked ? "apri la sorpresa" : "ancora da scoprire"}`);
+      card.querySelector(".card-state").textContent = unlocked ? "Scopri" : `${day.label || day.day} dicembre`;
       setImage(card.querySelector("img"), rules.cardImage(day, date, config), "");
-      if (unlocked && key === config.year * 10000 + 1200 + day.day) prepareToday(card, day.day);
+      if (unlocked && key === config.year * 10000 + 1200 + rules.openingDay(day.day, config)) prepareToday(card, day.day);
     });
     const status = unlockedCount === 0 ? `Si comincia il 1° dicembre ${config.year}`
       : unlockedCount === days.length ? "Tutte le sorprese sono aperte. Buon Natale!"
@@ -244,7 +244,7 @@
       }
     }
     showDetail();
-    byId("detail-date").textContent = `${day.day} dicembre`;
+    byId("detail-date").textContent = `${day.label || day.day} dicembre`;
     byId("dialog-title").textContent = day.title;
     byId("detail-description").textContent = day.description;
     byId("open-gallery").textContent = day.galleryButton || config.galleryButton;
@@ -332,7 +332,8 @@
     card.setAttribute("aria-haspopup", "dialog");
     const number = document.createElement("span");
     number.className = "day-number";
-    number.textContent = day.day;
+    number.textContent = day.label || day.day;
+    if (day.span === 2) card.classList.add("day-card-wide");
     const image = document.createElement("img");
     image.className = "card-image";
     image.loading = day.day <= 6 ? "eager" : "lazy";

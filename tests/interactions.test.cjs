@@ -77,7 +77,7 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
   run("calendar.js");
   if (customize) customize(context.window.ACATONI_DAYS);
   run("app.js");
-  return { get, context, card: (day) => get("calendar-grid").children[day - 1], advance: (date) => { clock = new Date(date); tick(); } };
+  return { get, context, card: (day) => get("calendar-grid").children.find((card) => card.dataset.day === day), advance: (date) => { clock = new Date(date); tick(); } };
 }
 
 test("un click anticipato mostra snackbar e vibrazione senza aprire la finestra", async () => {
@@ -521,11 +521,32 @@ test("il replay ripristina il pacco illuminato fino al click senza azzerare la m
   app.advance("2026-12-01T23:00:00Z");
   assert.equal(app.get("replay-reveal").dataset.day, "2");
   app.advance("2026-12-25T12:00:00Z");
-  assert.equal(app.get("replay-reveal").hidden, true);
+  assert.equal(app.get("replay-reveal").hidden, false);
   const reduced = setup({ ...options, reducedMotion: true });
   reduced.get("replay-reveal").click();
   assert.equal(reduced.card(1).classList.contains("is-ready"), true);
   reduced.card(1).click();
   assert.equal(reduced.card(1).classList.contains("is-revealing"), false);
   assert.equal(reduced.get("day-dialog").open, true);
+});
+
+test("12–13 è un'unica casella larga, apre alle 09 del 13 e il 25 rimane presente", () => {
+  const app = setup({ date: "2026-12-13T07:59:59Z" });
+  assert.equal(app.get("calendar-grid").children.length, 24);
+  assert.equal(app.card(13), undefined);
+  assert.equal(app.card(12).classList.contains("day-card-wide"), true);
+  assert.equal(app.card(12).children[0].textContent, "12–13");
+  assert.equal(app.card(25).dataset.day, 25);
+  app.card(12).click();
+  assert.equal(app.get("day-dialog").open, false);
+  app.advance("2026-12-13T08:00:00Z");
+  assert.equal(app.card(12).classList.contains("is-ready"), true);
+  assert.equal(app.get("replay-reveal").dataset.day, "12");
+  app.card(12).click();
+  app.card(12).emit("animationend", { animationName: "uncover" });
+  assert.equal(app.get("day-dialog").open, true);
+  assert.equal(app.get("detail-date").textContent, "12–13 dicembre");
+  app.get("close-dialog").click();
+  app.advance("2026-12-25T12:00:00Z");
+  assert.equal(app.card(25).classList.contains("is-unlocked"), true);
 });

@@ -54,3 +54,10 @@ test("il primo giorno mostra la sua icona anche quando è bloccato", () => {
 test("l'anno è configurabile", () => {
   assert.equal(isUnlocked(1, new Date("2026-12-25T12:00:00Z"), { ...config, year: 2027 }), false);
 });
+
+test("casella 12–13 apre il 13 alle 09:00 italiane", () => {
+  const merged = { ...config, days: [{ day: 12, unlockDay: 13, openAt: "09:00" }] };
+  assert.equal(isUnlocked(12, new Date("2026-12-13T07:59:59Z"), merged), false);
+  assert.equal(isUnlocked(12, new Date("2026-12-13T08:00:00Z"), merged), true);
+  assert.equal(isUnlocked(12, new Date("2026-12-12T12:00:00Z"), merged), false);
+});
