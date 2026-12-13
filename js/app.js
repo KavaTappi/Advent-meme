@@ -342,7 +342,7 @@
     state.className = "card-state";
     const cover = document.createElement("img");
     cover.className = "card-cover";
-    cover.src = config.lockedImage;
+    cover.src = day.lockedImage || config.lockedImage;
     cover.alt = "";
     cover.setAttribute("aria-hidden", "true");
     card.append(number, image, state, cover);

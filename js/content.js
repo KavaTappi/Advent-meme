@@ -341,16 +341,33 @@ Una clamorosa giornata, che pur eleonora si è palesata",
     unlockDay: 13,
     label: "12–13",
     span: 2,
+    // Sostituisci questo percorso con la PNG orizzontale del pacco chiuso.
+    lockedImage: "./Images/box-notOpen-wide.png",
+    cardImage: "./Images/day-13/box-12-13-background.png",
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "",
-    title: "Il divano",
+    audioSrc: "/Music/day-12-13/HOW I MET YOUR MOTHER - ALL 6 INTROS (HD).mp3",
+    title: "Prego sedetevi comodi",
     openAt: "10:30",
-    description: "La sorpresa del divano arriverà presto.",
-    image: "./Images/placeholder.png",
+    description: "Tra i protagonisti di questa stagione,\n\
+il divano è il vero campione!\n\n\
+Di mille cene e serate è stato testimone,\n\
+accogliendo chiunque senza distinzione.\n\
+In tanti su quei cuscini han riposato,\n\
+e altrettanti beatamente russato!\n\n\
+Ma c’è un mistero davvero singolare:\n\
+Kava sul suo divano non si vuole mai stare?...\n\n\
+Eppure gli è sempre rimasto vicino,\n\
+meritandosi il titolo di vero coinquilino!",
+    image: "./Images/day-13/carousel/01.png",
     imageAlt: "Anteprima della sorpresa del divano",
 
     gallery: [
 
+    ],
+    videoGallery: [
+      { src: "./Videos/day-12/01-web.mp4" },
+      { src: "./Videos/day-12/02-web.mp4" },
+      { src: "./Videos/day-12/03-web.mp4" }
     ],
   },
 

@@ -21,7 +21,7 @@ body { margin: 0; background: var(--page-bg); color: var(--cream); font-family: 
 @keyframes snowfall { from { transform: translate3d(0, -12px, 0); } to { transform: translate3d(var(--drift), 105vh, 0); } }
 button { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 button:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; }
-.calendar { max-width: 1480px; margin: 0 auto; padding: 64px 40px 28px; }
+.calendar { max-width: 1480px; margin: 0 auto; padding: 64px 40px 28px; container-type: inline-size; }
 .calendar-header { text-align: center; margin-bottom: 48px; }
 .eyebrow { margin: 0 0 14px; font-size: .8rem; letter-spacing: .23em; }
 h1 { margin: 0; font-family: var(--title-font); font-weight: 400; font-size: clamp(3.8rem, 8vw, 7rem); letter-spacing: .035em; line-height: 1.15; }
@@ -29,9 +29,9 @@ h1 { margin: 0; font-family: var(--title-font); font-weight: 400; font-size: cla
 .calendar-status { margin: 0; color: var(--gold); font-size: .9rem; }
 .replay-button { margin-top: 12px; min-height: 44px; padding: 8px 14px; border: 1px solid #eed99c66; border-radius: 22px; background: transparent; color: var(--gold); font-size: .85rem; }
 .replay-button:hover { background: #ffffff10; }
-.calendar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.calendar-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc((100cqw - 90px) / 6); gap: 18px; }
 .day-card { position: relative; display: grid; place-items: center; isolation: isolate; width: 100%; aspect-ratio: 1; border: 0; padding: 20px 14px 25px; background: var(--card-bg); color: var(--cream); transition: transform .2s, box-shadow .2s; }
-.day-card-wide { grid-column: span 2; aspect-ratio: auto; min-height: 180px; }
+.day-card-wide { grid-column: span 2; aspect-ratio: auto; min-height: 0; height: 100%; }
 .day-card-wide .card-image, .day-card-wide .card-cover { object-fit: contain; }
 /* Piccoli ritagli sui quattro bordi, come i francobolli del modello Canva. */
 .day-card::after { content: ""; position: absolute; inset: -1px; pointer-events: none; background: radial-gradient(circle at 50% 0, var(--page-bg) 4px, transparent 4.7px) top left / 28px 8px repeat-x, radial-gradient(circle at 50% 100%, var(--page-bg) 4px, transparent 4.7px) bottom left / 28px 8px repeat-x, radial-gradient(circle at 0 50%, var(--page-bg) 4px, transparent 4.7px) top left / 8px 28px repeat-y, radial-gradient(circle at 100% 50%, var(--page-bg) 4px, transparent 4.7px) top right / 8px 28px repeat-y; }
@@ -117,11 +117,11 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 .snackbar-image { width: 76px; height: 76px; flex: 0 0 76px; object-fit: contain; background: transparent; }
 .snackbar-caption { display: flex; align-items: center; max-width: min(290px, calc(100vw - 120px)); min-height: 76px; padding: 10px 14px; background: var(--cream); border-radius: 10px; box-shadow: 0 8px 32px #00190c55; }
 .snackbar.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-@media (max-width: 1050px) { .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1050px) { .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: calc((100cqw - 54px) / 4); } }
 @media (max-width: 700px) {
   .calendar { padding: 40px 20px 24px; }
   .calendar-header { margin-bottom: 32px; }
-  .calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc((100cqw - 28px) / 3); gap: 14px; }
   .day-dialog { padding: 40px 24px 24px; }
   .day-detail { grid-template-columns: 1fr; gap: 20px; }
   .detail-image { display: block; height: auto; max-height: 55dvh; object-fit: contain; }
@@ -132,7 +132,7 @@ h2 { margin: 0 0 20px; font-family: var(--title-font); font-size: clamp(2rem, 4v
 }
 @media (max-width: 460px) {
   .calendar { padding-inline: 16px; }
-  .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .calendar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc((100cqw - 14px) / 2); gap: 14px; }
   .eyebrow { letter-spacing: .15em; font-size: .75rem; }
   .intro { font-size: 1rem; }
   .gallery-controls .secondary-button { padding: 12px 10px; }

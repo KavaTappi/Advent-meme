@@ -539,7 +539,8 @@ test("12–13 è un'unica casella larga, apre alle 09 del 13 e il 25 rimane pres
   assert.equal(app.card(25).dataset.day, 25);
   app.card(12).click();
   assert.equal(app.get("day-dialog").open, false);
-  app.advance("2026-12-13T08:00:00Z");
+  const [hour, minute] = app.context.window.ACATONI_DAYS.find((day) => day.day === 12).openAt.split(":").map(Number);
+  app.advance(new Date(Date.UTC(2026, 11, 13, hour - 1, minute)).toISOString());
   assert.equal(app.card(12).classList.contains("is-ready"), true);
   assert.equal(app.get("replay-reveal").dataset.day, "12");
   app.card(12).click();

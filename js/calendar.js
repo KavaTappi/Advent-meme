@@ -55,7 +55,7 @@
   function cardImage(day, date, config) {
     return day.day === 1 || isUnlocked(day.day, date, config)
       ? day.cardImage
-      : config.lockedImage;
+      : day.lockedImage || config.lockedImage;
   }
 
   const rules = { dateKey, localHour, localMinutes, openingDay, isPreOpening, isUnlocked, cardImage };

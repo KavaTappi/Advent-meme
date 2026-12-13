@@ -51,7 +51,7 @@ Se `gallery` è vuota o non definita, il pulsante **Apri la gallery** è automat
 
 ## Video, orari e snackbar
 
-La casella **12–13** è un'unica card larga due colonne, anche su telefono. È definita nel record `12` di `js/content.js`: `unlockDay: 13`, `label: "12–13"`, `span: 2`, `openAt: "09:00"`. Resta chiusa fino alle 09:00 italiane del 13 dicembre e il pulsante di replay la considera la sorpresa del 13. Personalizza nello stesso record titolo, testo, immagine del divano, audio e gallery. Il giorno 13 non ha una seconda card.
+La casella **12-13** è un'unica card larga due colonne ma alta quanto le altre della stessa riga, anche su telefono. È definita nel record `12` di `js/content.js`: `unlockDay: 13`, `label: "12-13"`, `span: 2`. Si sblocca il 13 dicembre all'ora italiana indicata dal suo campo `openAt` (attualmente `10:30`); il pulsante di replay la considera la sorpresa del 13. Per il pacco chiuso orizzontale, carica la PNG nel progetto e modifica il campo `lockedImage` del record 12, per esempio `"./Images/day-12/box-12-closed-wide.png"`. Per l'immagine dopo l'apertura cambia `cardImage` nello stesso record. Personalizza anche titolo, testo, immagine del divano, audio e gallery. Il giorno 13 non ha una seconda card.
 
 I record dal **14 al 25** sono già predisposti in `DAY_CONTENT`. Trovi le cartelle `Images/day-NN/carousel/` e `Music/day-NN/` per ciascuno: carica le copertine `Images/day-NN/box-NN-background.png`, le foto in `carousel/` e gli MP3 in `Music/day-NN/`, poi aggiorna i percorsi nel record del giorno. Finché mancano le immagini viene mostrato il placeholder.
 
