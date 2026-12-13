@@ -336,7 +336,7 @@ Una clamorosa giornata, che pur eleonora si è palesata",
 
     ],
   },
-          12: {
+    12: {
     // Unica casella larga due colonne per il 12–13; apre il 13 alle 09:00 italiane.
     unlockDay: 13,
     label: "12–13",
@@ -344,7 +344,7 @@ Una clamorosa giornata, che pur eleonora si è palesata",
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
     audioSrc: "",
     title: "Il divano",
-    openAt: "09:00",
+    openAt: "10:30",
     description: "La sorpresa del divano arriverà presto.",
     image: "./Images/placeholder.png",
     imageAlt: "Anteprima della sorpresa del divano",
