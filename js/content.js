@@ -391,7 +391,7 @@ anche questo luogo sarà da ricordare! :')",
     gallery: [],
      videoGallery: ["./Videos/day-14/PXL_20250607_123504904.TS-web.mp4"] 
     },
-  15: { title: "La sorpresa del 15 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-15/carousel/01.png", imageAlt: "Sorpresa del 15 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  15: { title: "La sorpresa del 15 dicembre", openAt: "09:00", description: "Contenuto in arrivo.", image: "./Images/day-15/carousel/01.png", imageAlt: "Sorpresa del 15 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   16: { title: "La sorpresa del 16 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-16/carousel/01.png", imageAlt: "Sorpresa del 16 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   17: { title: "La sorpresa del 17 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   18: { title: "La sorpresa del 18 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
