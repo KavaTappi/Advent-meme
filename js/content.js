@@ -345,7 +345,7 @@ Una clamorosa giornata, che pur eleonora si è palesata",
     lockedImage: "./Images/box-notOpen-wide.png",
     cardImage: "./Images/day-13/box-12-13-background.png",
     // Carica qui l'MP3 oppure sostituisci questo percorso con quello della tua traccia.
-    audioSrc: "/Music/day-12-13/HOW I MET YOUR MOTHER - ALL 6 INTROS (HD).mp3",
+    audioSrc: "./Music/day-12-13/HOW I MET YOUR MOTHER - ALL 6 INTROS (HD).mp3",
     title: "Prego sedetevi comodi",
     openAt: "10:30",
     description: "Tra i protagonisti di questa stagione,\n\
@@ -387,7 +387,7 @@ Tra mille risate e poco da studiare,\n\
 anche questo luogo sarà da ricordare! :')", 
     image: "./Images/day-14/carousel/01.png", 
     imageAlt: "Sorpresa del 14 dicembre", 
-    audioSrc: "/Music/day-14/Brutte compagnie.mp3", 
+    audioSrc: "./Music/day-14/Brutte compagnie.mp3", 
     gallery: [],
      videoGallery: ["./Videos/day-14/PXL_20250607_123504904.TS-web.mp4"] 
     },
