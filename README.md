@@ -67,6 +67,14 @@ videoGallery: [
 
 `caption` è opzionale e rispetta gli a capo; puoi aggiungere `poster: "./Images/anteprima.jpg"` per la copertina del video. Sono accettati anche semplici percorsi: `videoGallery: ["./Videos/uno.mp4", "./Videos/due.mp4"]`.
 
+Per controllare un nuovo video prima di inserirlo nella gallery, installa FFmpeg (i comandi `ffmpeg` e `ffprobe` devono essere disponibili in PowerShell) e, dalla root del progetto, esegui:
+
+```powershell
+& .\scripts\prepara-video.ps1 ".\Videos\day-12\nuovo video.mp4"
+```
+
+Se il file è già un MP4 con video H.264 (`yuv420p`) e audio AAC, lo script lo segnala senza modificarlo. Altrimenti crea `nuovo video-web.mp4` nella **stessa cartella**, verifica il risultato e lascia intatto l'originale. Inserisci il percorso del file `-web.mp4` in `videoGallery`. Se l'output esiste già, lo script si ferma senza sovrascriverlo. I nomi con spazi vanno tra virgolette.
+
 Con `videoMode: false` (o assente), foto e video sono disponibili insieme: la gallery fotografica si disabilita solo se è vuota. Con `videoMode: true`, la gallery fotografica resta disabilitata e il pulsante play compare anche senza video, mostrando l'avviso di contenuti in arrivo. Per cambiare l'immagine del pulsante play, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Il lettore mostra **Precedente**, **Successivo** e il contatore quando ci sono più video. Ogni cambio ferma il filmato precedente e prepara quello scelto dall'inizio; usa i controlli del lettore per avviarlo. Riaprendo la finestra si torna al primo video. Se un file non funziona, puoi comunque passare agli altri.
 
 Il vecchio `videoSrc: "./Videos/biscuit.mp4"` continua a funzionare per un video singolo quando `videoGallery` non è definita. La nuova lista ha precedenza: `videoGallery: []` mostra l'avviso di video in arrivo. Quando un video parte, la musica della giornata si mette in pausa e resta sospesa durante la navigazione; riprende solo chiudendo la finestra video, se era attiva. Chiudendo tutta la sorpresa si fermano entrambi.
@@ -76,6 +84,8 @@ Aggiungi `openAt: "01:00"` per scegliere l'ora di sblocco italiana (`HH:MM`, 24 
 Ogni click anticipato sceglie casualmente una coppia `filename` e `caption` dall'array `immagini` in `snackbar/snackbars.json`. Il nome del file si riferisce alla cartella `snackbar/`.
 
 ## Comportamento del calendario
+
+Nella finestra della sorpresa, data e titolo occupano tutta la larghezza. Su schermi larghi immagine e descrizione stanno affiancate quando le loro altezze sono simili; se la descrizione supera sensibilmente l'altezza della foto, l'immagine va a tutta larghezza e il testo compare sotto. Il layout si aggiorna al caricamento dell'immagine e quando cambia la larghezza della finestra. Su telefono resta a colonna singola.
 
 **Sblocco temporaneo per lo sviluppo:** `unlockFirstDayForDevelopment: true` in `js/content.js` rende subito accessibili la card del 1° dicembre e la sua gallery, anche su GitHub Pages dopo la pubblicazione. Le altre caselle rispettano le date. Imposta il valore a `false` per ripristinare lo sblocco normale del primo giorno. Le regole qui sotto descrivono il comportamento senza questa eccezione.
 

@@ -372,7 +372,25 @@ meritandosi il titolo di vero coinquilino!",
   },
 
   // Schede pronte da riempire: sostituisci testi, immagini e audio di ciascun giorno.
-  14: { title: "La sorpresa del 14 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-14/carousel/01.png", imageAlt: "Sorpresa del 14 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  14: { title: "Dobbiamo studiare che miky sta per arrivare", 
+    description: "Un luogo assai singolare,\n\
+dove fecimo tutto tranne che studiare!\n\n\
+Tra meccanica e Lucia,\n\
+la voglia di studiare non può che andare via!\n\
+E con Michele, mai in orario,\n\
+il ritardo è ormai parte del calendario!\n\n\
+Ma tra una pausa e un momento di distrazione,\n\
+Kava diede sfogo alla sua vena di ispirazione.\n\
+E fu così che, tra risate e grande ingegno,\n\
+prese vita il suo celebre disegno!\n\n\
+Tra mille risate e poco da studiare,\n\
+anche questo luogo sarà da ricordare! :')", 
+    image: "./Images/day-14/carousel/01.png", 
+    imageAlt: "Sorpresa del 14 dicembre", 
+    audioSrc: "/Music/day-14/Brutte compagnie.mp3", 
+    gallery: [],
+     videoGallery: ["./Videos/day-14/PXL_20250607_123504904.TS-web.mp4"] 
+    },
   15: { title: "La sorpresa del 15 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-15/carousel/01.png", imageAlt: "Sorpresa del 15 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   16: { title: "La sorpresa del 16 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-16/carousel/01.png", imageAlt: "Sorpresa del 16 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   17: { title: "La sorpresa del 17 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },

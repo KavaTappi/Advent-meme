@@ -35,6 +35,7 @@ class Element {
   emit(name, event = {}) { (this.handlers[name] || []).forEach((handler) => handler(event)); }
   click() { this.emit("click"); }
   focus() { this.focused = true; }
+  getBoundingClientRect() { return { width: this.testWidth ?? 260, height: this.testHeight ?? 0 }; }
   scrollIntoView() { this.scrolledIntoView = true; }
   showModal() { this.open = true; }
   close() { this.open = false; this.emit("close"); }
@@ -550,4 +551,21 @@ test("12–13 è un'unica casella larga, apre alle 09 del 13 e il 25 rimane pres
   app.get("close-dialog").click();
   app.advance("2026-12-25T12:00:00Z");
   assert.equal(app.card(25).classList.contains("is-unlocked"), true);
+});
+
+test("il dettaglio impila immagine e descrizione quando il testo supera l'altezza della foto", () => {
+  const app = setup();
+  app.card(1).click();
+  const detail = app.get("day-detail");
+  const image = app.get("detail-image");
+  const description = app.get("detail-description");
+  image.naturalWidth = 1200;
+  image.naturalHeight = 600;
+  image.testHeight = 130;
+  description.testHeight = 250;
+  image.emit("load");
+  assert.equal(detail.classList.contains("is-stacked"), true);
+  description.testHeight = 120;
+  image.emit("load");
+  assert.equal(detail.classList.contains("is-stacked"), false);
 });

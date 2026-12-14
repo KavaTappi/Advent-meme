@@ -220,6 +220,20 @@
     byId("day-detail").hidden = false;
     dialog.setAttribute("aria-labelledby", "dialog-title");
     dialog.classList.remove("is-gallery");
+    updateDetailLayout();
+  }
+
+  function updateDetailLayout() {
+    if (!dialog.open || byId("day-detail").hidden) return;
+    const detail = byId("day-detail");
+    const image = byId("detail-image");
+    detail.classList.remove("is-stacked");
+    if (image.hidden || !image.naturalWidth || !image.naturalHeight) return;
+    const imageHeight = image.getBoundingClientRect().height;
+    if (!imageHeight) return;
+    const textHeight = byId("detail-description").getBoundingClientRect().height;
+    // Un testo molto più alto costringerebbe la foto ad apparire troppo piccola accanto.
+    detail.classList.toggle("is-stacked", textHeight > imageHeight * 1.2);
   }
 
   function openDay(day, card, fromReveal = false) {
@@ -255,6 +269,7 @@
     setImage(byId("detail-image"), day.image, day.imageAlt);
     dialog.showModal();
     document.body.classList.add("modal-open");
+    updateDetailLayout();
   }
 
   function renderGallery() {
@@ -436,6 +451,8 @@
     catch (error) { if (request === audioRequest && dialog.open && error.name !== "AbortError") audioError(); }
   });
   byId("detail-preview").addEventListener("click", () => openImage(byId("detail-image")));
+  byId("detail-image").addEventListener("load", updateDetailLayout);
+  window.addEventListener("resize", updateDetailLayout);
   byId("gallery-preview").addEventListener("click", () => openImage(byId("gallery-image")));
   byId("close-image").addEventListener("click", () => imageDialog.close());
   imageDialog.addEventListener("click", (event) => { if (event.target === imageDialog) imageDialog.close(); });
