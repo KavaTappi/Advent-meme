@@ -391,7 +391,30 @@ anche questo luogo sarà da ricordare! :')",
     gallery: [],
      videoGallery: ["./Videos/day-14/PXL_20250607_123504904.TS-web.mp4"] 
     },
-  15: { title: "La sorpresa del 15 dicembre", openAt: "09:00", description: "Contenuto in arrivo.", image: "./Images/day-15/carousel/01.png", imageAlt: "Sorpresa del 15 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  15: { title: "Forza roma", 
+    openAt: "09:00",
+     description: "Fu la carbonara la prima abbuffata,\n\
+ad inaugurare la Lambrate 10 appena sbloccata!\n\n\
+E mentre tutti pensavano a mangiare,\n\
+Cava aveva ben altro da contemplare:\n\
+con la cara Lara sempre al suo fianco,\n\
+perché di prendere pali non era mai stanco!\n\n\
+Tra i bergamaschi e il mitico Arturo,\n\
+una compagnia che non ti aspetti di sicuro!\n\
+Comunque assortimento davvero originale,\n\
+che rese quella tavolata assai speciale!\n\n\
+Una gruppo che non si vede più,\n\
+ma lo ricordiamo senza taboo.\n\
+Anche se il tempo ha cambiato la formazione,\n\
+ripensiamo a quei momenti con grande emozione!\n", 
+     image: "./Images/day-15/carousel/01.png", 
+     imageAlt: "./Music/day-15/Sorpresa del 15 dicembre", 
+     audioSrc: "./Music/day-15/Roma roma roma - Antonello Venditti - Con testo.mp3",
+      gallery: [], 
+    videoGallery: ["./Videos/day-15/01.mp4",
+      "./Videos/day-15/02.mp4",
+      "./Videos/day-15/03.mp4"
+    ] },
   16: { title: "La sorpresa del 16 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-16/carousel/01.png", imageAlt: "Sorpresa del 16 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   17: { title: "La sorpresa del 17 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   18: { title: "La sorpresa del 18 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
