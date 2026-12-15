@@ -415,7 +415,27 @@ ripensiamo a quei momenti con grande emozione!\n",
       "./Videos/day-15/02.mp4",
       "./Videos/day-15/03.mp4"
     ] },
-  16: { title: "La sorpresa del 16 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-16/carousel/01.png", imageAlt: "Sorpresa del 16 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  16: 
+  { title: "Se una cena vuoi fare sul gruppone il messaggio NON devi mandare", 
+    description: "La più classica kavata, una tortellata improvvisata\n\
+      Di kava la cucina è la passione, ma forse dovrebbe rivedere l'organizzazione!!\n\n\
+      Quello che per scherzo era partito,\n\
+      si trasformò ben presto in un affollato invito!\n\
+      Con tredici persone in casa da sfamare,\n\
+      che persino gli ospiti si ritrovarono a cucinare!! (e meno male)\n\n\
+      Convinti di trovare la cena già preparata,\n\
+      si ritrovarono con le mani in pasta e la serata movimentata!\n\
+      Per fortuna Miky, con la sua pizza bianca provvidenziale,\n\
+riuscì a placare quella fame bestiale!\n\n\
+Tra tortelli, risate e tanta confusione,\n\
+anche questa kavata entrò nella nostra tradizione!\n",
+     image: "./Images/day-16/carousel/01.png", 
+     imageAlt: "Sorpresa del 16 dicembre", 
+     audioSrc: "./Music/day-16/Dean Martin - That Amore (Lyric Video).mp3",
+      gallery: [], 
+         videoGallery: ["./Videos/day-16/01.mp4",
+    ] }, 
+
   17: { title: "La sorpresa del 17 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   18: { title: "La sorpresa del 18 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   19: { title: "La sorpresa del 19 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-19/carousel/01.png", imageAlt: "Sorpresa del 19 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
