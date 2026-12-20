@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#285d3c">
   <meta name="description" content="Il calendario dell'Avvento ACATONI. Una casella, una sorpresa, ogni giorno fino a Natale.">
   <title>ACATONI — Calendario dell'Avvento</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./js/content.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=20261220-gallery">
+  <script src="./js/content.js?v=20261220-gallery" defer></script>
   <script src="./js/calendar.js" defer></script>
-  <script src="./js/app.js" defer></script>
+  <script src="./js/app.js?v=20261220-gallery" defer></script>
 </head>
 <body>
   <div id="snowfall" class="snowfall" aria-hidden="true"></div>
@@ -31,42 +31,28 @@
     <audio id="day-audio" loop preload="none"></audio>
     <p id="audio-status" class="audio-status" role="status" hidden></p>
     <button id="close-dialog" class="icon-button close-button" type="button" aria-label="Chiudi la finestra" autofocus>×</button>
-    <div id="day-detail" class="day-detail">
+    <div id="day-content" class="day-content">
       <div class="detail-heading">
         <p id="detail-date" class="detail-date"></p>
         <h2 id="dialog-title"></h2>
       </div>
-      <button id="detail-preview" class="image-preview-button" type="button" aria-label="Ingrandisci la foto della sorpresa" aria-haspopup="dialog">
-        <img id="detail-image" class="detail-image" alt="">
-        <span class="image-hint">Ingrandisci la foto</span>
-      </button>
-      <div class="detail-copy">
-        <p id="detail-description" class="detail-description"></p>
-        <div class="detail-actions">
-          <button id="open-gallery" class="primary-button" type="button">Apri la gallery</button>
-          <button id="open-video" class="video-button" type="button" aria-label="Apri il video" aria-haspopup="dialog" hidden></button>
+      <div id="day-pages" class="day-pages">
+        <div id="day-detail" class="day-detail is-active">
+          <button id="detail-preview" class="image-preview-button" type="button" aria-label="Ingrandisci la foto della sorpresa" aria-haspopup="dialog">
+            <img id="detail-image" class="detail-image" alt="">
+            <span class="image-hint">Ingrandisci la foto</span>
+          </button>
+          <div class="detail-copy">
+            <p id="detail-description" class="detail-description"></p>
+          </div>
         </div>
       </div>
     </div>
-    <section id="gallery-view" class="gallery-view" aria-label="Gallery del giorno" hidden>
-      <button id="back-to-day" class="text-button" type="button">Torna alla sorpresa</button>
-      <h2 id="gallery-title"></h2>
-      <div id="gallery-content">
-        <figure class="gallery-figure">
-          <button id="gallery-preview" class="image-preview-button" type="button" aria-label="Ingrandisci la foto della gallery" aria-haspopup="dialog">
-            <img id="gallery-image" class="gallery-image" alt="">
-            <span class="image-hint">Ingrandisci la foto</span>
-          </button>
-          <figcaption id="gallery-caption"></figcaption>
-        </figure>
-        <div class="gallery-controls">
-          <button id="previous-image" class="secondary-button" type="button" aria-label="Immagine precedente">Precedente</button>
-          <span id="gallery-counter" role="status" aria-live="polite" aria-atomic="true"></span>
-          <button id="next-image" class="secondary-button" type="button" aria-label="Immagine successiva">Successiva</button>
-        </div>
-      </div>
-      <p id="gallery-empty" class="gallery-empty" hidden></p>
-    </section>
+    <div id="day-footer" class="day-footer">
+      <nav id="gallery-pagination" class="gallery-pagination" aria-label="Scegli una card" hidden></nav>
+      <button id="open-video" class="video-button" type="button" aria-label="Apri il video" aria-haspopup="dialog" hidden></button>
+    </div>
+    <span id="gallery-counter" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></span>
   </dialog>
 
   <dialog id="image-dialog" class="image-dialog" aria-label="Foto ingrandita">

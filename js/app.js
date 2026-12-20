@@ -18,6 +18,8 @@
   let audioWanted = false;
   let activeDay = null;
   let galleryIndex = 0;
+  let photoPanels = [];
+  let cancelPhotoPreparation = () => {};
   let videoIndex = 0;
   let videoItems = [];
   let snackbarTimer;
@@ -215,25 +217,16 @@
     byId("calendar-status").textContent = status + (parsedPreview ? " · Anteprima locale" : "");
   }
 
-  function showDetail() {
-    byId("gallery-view").hidden = true;
-    byId("day-detail").hidden = false;
-    dialog.setAttribute("aria-labelledby", "dialog-title");
-    dialog.classList.remove("is-gallery");
-    updateDetailLayout();
-  }
-
   function updateDetailLayout() {
-    if (!dialog.open || byId("day-detail").hidden) return;
-    const detail = byId("day-detail");
-    const image = byId("detail-image");
-    detail.classList.remove("is-stacked");
-    if (image.hidden || !image.naturalWidth || !image.naturalHeight) return;
-    const imageHeight = image.getBoundingClientRect().height;
-    if (!imageHeight) return;
-    const textHeight = byId("detail-description").getBoundingClientRect().height;
-    // Un testo molto più alto costringerebbe la foto ad apparire troppo piccola accanto.
-    detail.classList.toggle("is-stacked", textHeight > imageHeight * 1.2);
+    if (!dialog.open) return;
+    photoPanels.forEach(({ panel, image, description }) => {
+      panel.classList.remove("is-stacked");
+      if (image.hidden || !image.naturalWidth || !image.naturalHeight) return;
+      const imageHeight = image.getBoundingClientRect().height;
+      if (!imageHeight) return;
+      const textHeight = description.getBoundingClientRect().height;
+      panel.classList.toggle("is-stacked", textHeight > imageHeight * 1.2);
+    });
   }
 
   function openDay(day, card, fromReveal = false) {
@@ -245,6 +238,7 @@
     }
     if (card.opening) return;
     if (!fromReveal) {
+      cancelPhotoPreparation();
       activeDay = day;
       startDayAudio(day);
     }
@@ -257,39 +251,115 @@
         return;
       }
     }
-    showDetail();
     byId("detail-date").textContent = `${day.label || day.day} dicembre`;
     byId("dialog-title").textContent = day.title;
     byId("detail-description").textContent = day.description;
-    byId("open-gallery").textContent = day.galleryButton || config.galleryButton;
-    byId("open-gallery").disabled = Boolean(day.videoMode) || !day.gallery?.length;
     byId("open-video").hidden = !canOpenVideo(day);
     byId("open-video").classList.toggle("has-icon", Boolean(day.videoIcon));
     byId("open-video").style.backgroundImage = day.videoIcon ? `url("${encodeURI(day.videoIcon)}")` : "";
     setImage(byId("detail-image"), day.image, day.imageAlt);
-    dialog.showModal();
-    document.body.classList.add("modal-open");
-    updateDetailLayout();
+    buildPhotoPanels(day);
+    openPreparedPhotos(day, card);
   }
 
-  function renderGallery() {
-    const items = activeDay.gallery;
-    byId("gallery-empty").hidden = items.length !== 0;
-    byId("gallery-content").hidden = items.length === 0;
-    byId("gallery-empty").textContent = config.emptyGalleryMessage;
-    if (!items.length) return;
-    const item = items[galleryIndex];
-    setImage(byId("gallery-image"), item.src, item.alt || `Foto ${galleryIndex + 1} del ${activeDay.day} dicembre`);
-    byId("gallery-caption").textContent = item.caption || "";
-    byId("gallery-counter").textContent = `${galleryIndex + 1} / ${items.length}`;
-    byId("previous-image").disabled = galleryIndex === 0;
-    byId("next-image").disabled = galleryIndex === items.length - 1;
+  function buildPhotoPanels(day) {
+    const pages = byId("day-pages");
+    const pagination = byId("gallery-pagination");
+    photoPanels = [{ panel: byId("day-detail"), image: byId("detail-image"), description: byId("detail-description") }];
+    pages.replaceChildren(photoPanels[0].panel);
+    pagination.replaceChildren();
+    const items = Array.isArray(day.gallery) ? day.gallery : [];
+    items.map((item) => typeof item === "string" ? { src: item } : item)
+      .filter((item) => typeof item?.src === "string" && item.src.trim())
+      .forEach((item, index) => {
+        const panel = document.createElement("div");
+        panel.className = "day-detail";
+        panel.id = `photo-card-${index + 2}`;
+        const preview = document.createElement("button");
+        preview.type = "button";
+        preview.className = "image-preview-button";
+        preview.setAttribute("aria-label", `Ingrandisci la foto della card ${index + 2}`);
+        preview.setAttribute("aria-haspopup", "dialog");
+        const image = document.createElement("img");
+        image.className = "detail-image";
+        image.addEventListener("load", updateDetailLayout);
+        setImage(image, item.src, item.alt || `Foto ${index + 2} del ${day.day} dicembre`);
+        const hint = document.createElement("span");
+        hint.className = "image-hint";
+        hint.textContent = "Ingrandisci la foto";
+        preview.append(image, hint);
+        preview.addEventListener("click", () => openImage(image));
+        const copy = document.createElement("div");
+        copy.className = "detail-copy";
+        const description = document.createElement("p");
+        description.className = "detail-description";
+        description.textContent = item.caption || "";
+        copy.append(description);
+        panel.append(preview, copy);
+        pages.append(panel);
+        photoPanels.push({ panel, image, description });
+      });
+    photoPanels.forEach(({ panel }, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-dot";
+      button.textContent = String(index + 1);
+      button.setAttribute("aria-label", `Card ${index + 1} di ${photoPanels.length}`);
+      button.setAttribute("aria-controls", panel.id);
+      button.addEventListener("click", () => selectPhoto(index));
+      pagination.append(button);
+    });
+    pagination.hidden = photoPanels.length < 2;
+    byId("day-footer").hidden = pagination.hidden && byId("open-video").hidden;
+    selectPhoto(0);
   }
 
-  function moveGallery(offset) {
-    if (!activeDay?.gallery.length) return;
-    galleryIndex = Math.max(0, Math.min(activeDay.gallery.length - 1, galleryIndex + offset));
-    renderGallery();
+  function selectPhoto(index) {
+    galleryIndex = Math.max(0, Math.min(photoPanels.length - 1, index));
+    photoPanels.forEach(({ panel }, position) => {
+      const selected = position === galleryIndex;
+      panel.classList.toggle("is-active", selected);
+      panel.setAttribute("aria-hidden", String(!selected));
+      if (selected) panel.removeAttribute("inert");
+      else panel.setAttribute("inert", "");
+      const button = byId("gallery-pagination").children[position];
+      if (selected) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    });
+    byId("gallery-counter").textContent = photoPanels.length > 1 ? `Card ${galleryIndex + 1} di ${photoPanels.length}` : "";
+    byId("day-content").scrollTop = 0;
+  }
+
+  function openPreparedPhotos(day, card) {
+    // Tutte le card occupano la stessa cella CSS: la più alta determina lo spazio.
+    // Attendi le foto prima di mostrare la finestra, evitando salti al primo cambio.
+    const images = photoPanels.map(({ image }) => image);
+    let cancelled = false;
+    const cleanup = () => {
+      cancelled = true;
+      images.forEach((image) => {
+        image.removeEventListener("load", ready);
+        image.removeEventListener("error", ready);
+      });
+      card.removeAttribute("aria-busy");
+      card.classList.remove("is-loading");
+    };
+    const ready = () => {
+      if (cancelled || activeDay !== day) return;
+      if (photoPanels.length > 1 && images.some((image) => !image.complete && !image.hidden)) return;
+      cleanup();
+      dialog.showModal();
+      document.body.classList.add("modal-open");
+      updateDetailLayout();
+    };
+    cancelPhotoPreparation = cleanup;
+    card.setAttribute("aria-busy", "true");
+    card.classList.add("is-loading");
+    images.forEach((image) => {
+      image.addEventListener("load", ready);
+      image.addEventListener("error", ready);
+    });
+    ready();
   }
 
   function getVideoItems(day) {
@@ -375,23 +445,6 @@
     grid.append(card);
   });
 
-  byId("open-gallery").addEventListener("click", () => {
-    if (!activeDay || activeDay.videoMode || !activeDay.gallery?.length) return;
-    galleryIndex = 0;
-    byId("day-detail").hidden = true;
-    byId("gallery-view").hidden = false;
-    byId("gallery-title").textContent = `Gallery · ${activeDay.day} dicembre`;
-    dialog.setAttribute("aria-labelledby", "gallery-title");
-    dialog.classList.add("is-gallery");
-    renderGallery();
-    byId("back-to-day").focus();
-  });
-  byId("back-to-day").addEventListener("click", () => {
-    showDetail();
-    byId("open-gallery").focus();
-  });
-  byId("previous-image").addEventListener("click", () => moveGallery(-1));
-  byId("next-image").addEventListener("click", () => moveGallery(1));
   byId("close-dialog").addEventListener("click", () => dialog.close());
   byId("open-video").addEventListener("click", () => {
     if (!canOpenVideo(activeDay) || !dialog.open || videoDialog.open) return;
@@ -453,7 +506,6 @@
   byId("detail-preview").addEventListener("click", () => openImage(byId("detail-image")));
   byId("detail-image").addEventListener("load", updateDetailLayout);
   window.addEventListener("resize", updateDetailLayout);
-  byId("gallery-preview").addEventListener("click", () => openImage(byId("gallery-image")));
   byId("close-image").addEventListener("click", () => imageDialog.close());
   imageDialog.addEventListener("click", (event) => { if (event.target === imageDialog) imageDialog.close(); });
   imageDialog.addEventListener("close", () => byId("full-image").removeAttribute("src"));
@@ -473,6 +525,7 @@
       || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
   });
   dialog.addEventListener("close", () => {
+    cancelPhotoPreparation();
     if (videoDialog.open) videoDialog.close();
     audioPausedForVideo = false;
     stopAudio();
@@ -481,10 +534,11 @@
     activeDay = null;
   });
   dialog.addEventListener("keydown", (event) => {
-    if (byId("gallery-view").hidden) return;
+    if (photoPanels.length < 2 || imageDialog.open || videoDialog.open) return;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      moveGallery(event.key === "ArrowLeft" ? -1 : 1);
+      selectPhoto(galleryIndex + (event.key === "ArrowLeft" ? -1 : 1));
+      byId("gallery-pagination").children[galleryIndex].focus();
     }
   });
 

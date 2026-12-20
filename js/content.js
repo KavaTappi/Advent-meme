@@ -440,7 +440,29 @@ anche questa kavata entrò nella nostra tradizione!\n",
   18: { title: "La sorpresa del 18 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   19: { title: "La sorpresa del 19 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-19/carousel/01.png", imageAlt: "Sorpresa del 19 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   20: { title: "La sorpresa del 20 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-20/carousel/01.png", imageAlt: "Sorpresa del 20 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  21: { title: "La sorpresa del 21 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-21/carousel/01.png", imageAlt: "Sorpresa del 21 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  21: { 
+    title: "Il kava ed agne dovrai chiamare se Casa devi cambiare", 
+    description: "Quest'anno tanti hanno visto casa cambiare\n ed un sacco di scatole abbiamo dovuto spostare\n\n Michele che finalmente lascia la stanza,\n\
+    per trovare una casa che di spazio ne ha in abbondanza.\n\n\
+    Quella che si prospettava una lunga giornata,\n\
+    tra amici, in poche ore, completata!\n\n\
+    In quel periodo fece la sua apparizione,\n\
+    un'altra fiamma che per kava divenne La missione\n\
+    E come sempre per concludere in bellezza la giornata\n\n Sul divano una bella riposata!!", 
+    image: "./Images/day-21/carousel/01.png", 
+    imageAlt: "Sorpresa del 21 dicembre",
+    audioSrc: "./Music/day-21/Zero Assoluto.mp3", 
+    gallery: [
+            {
+        src: "./Images/day-21/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Un trasloco veloce ma non indolore\n Casa Vallazze passa il testimone in tutto il suo splendore\n\n\
+        Tante borse che sembravano pesanti\n Ma non quanto i giorni che si prospettano da qui in avanti.\n\n\
+        Tante lascrime sono state spese, \n ma ora per sempre, buona fortuna, agnese",
+      },
+      ], 
+    videoGallery: ["./Videos/day-21/VID-20261024-WA0021.mp4"] 
+  },
   22: { title: "La sorpresa del 22 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-22/carousel/01.png", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   23: { title: "La sorpresa del 23 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },

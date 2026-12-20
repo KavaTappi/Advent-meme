@@ -14,6 +14,7 @@ class Element {
     this.dataset = {};
     this.style = { setProperty(name, value) { this[name] = value; } };
     this.hidden = false;
+    this.complete = true;
     this.open = false;
     this.textContent = "";
     const classes = new Set();
@@ -32,6 +33,7 @@ class Element {
   pause() { this.paused = true; }
   load() { this.currentTime = 0; }
   addEventListener(name, handler) { (this.handlers[name] ||= []).push(handler); }
+  removeEventListener(name, handler) { this.handlers[name] = (this.handlers[name] || []).filter((item) => item !== handler); }
   emit(name, event = {}) { (this.handlers[name] || []).forEach((handler) => handler(event)); }
   click() { this.emit("click"); }
   focus() { this.focused = true; }
@@ -50,7 +52,7 @@ class Element {
 function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search = "", customize,
   storage = new Map(), mobile = false, reducedMotion = false, storageBlocked = false } = {}) {
   const elements = {};
-  const get = (id) => elements[id] ||= new Element();
+  const get = (id) => { const element = elements[id] ||= new Element(); element.id = id; return element; };
   let clock = new Date(date);
   let tick;
   class Clock extends Date { constructor(...args) { super(...(args.length ? args : [clock])); } }
@@ -78,7 +80,14 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
   run("calendar.js");
   if (customize) customize(context.window.ACATONI_DAYS);
   run("app.js");
-  return { get, context, card: (day) => get("calendar-grid").children.find((card) => card.dataset.day === day), advance: (date) => { clock = new Date(date); tick(); } };
+  return { get, context,
+    select: (number) => get("gallery-pagination").children[number - 1].click(),
+    photo: () => {
+      const panel = get("day-pages").children.find((item) => item.classList.contains("is-active"));
+      return panel === get("day-detail")
+        ? { panel, image: get("detail-image"), preview: get("detail-preview") }
+        : { panel, image: panel.children[0].children[0], preview: panel.children[0] };
+    }, card: (day) => get("calendar-grid").children.find((card) => card.dataset.day === day), advance: (date) => { clock = new Date(date); tick(); } };
 }
 
 test("un click anticipato mostra snackbar e vibrazione senza aprire la finestra", async () => {
@@ -105,15 +114,14 @@ test("la prima card in sviluppo apre dettagli e gallery anche prima di dicembre"
   assert.equal(app.get("day-dialog").open, true);
   const firstDay = app.context.window.ACATONI_DAYS[0];
   assert.equal(app.get("dialog-title").textContent, firstDay.title);
-  app.get("open-gallery").click();
-  assert.equal(app.get("gallery-view").hidden, false);
-  assert.equal(app.get("day-detail").hidden, true);
-  assert.match(app.get("gallery-image").src, /day-01/);
-  assert.equal(app.get("gallery-counter").textContent, `1 / ${firstDay.gallery.length}`);
-  assert.equal(app.get("previous-image").disabled, true);
-  assert.equal(app.get("next-image").disabled, firstDay.gallery.length === 1);
-  app.get("back-to-day").click();
-  assert.equal(app.get("day-detail").hidden, false);
+  app.select(2);
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "true");
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "true");
+  assert.match(app.photo().image.src, /day-01/);
+  assert.equal(app.get("gallery-counter").textContent, `Card 2 di ${firstDay.gallery.length + 1}`);
+  assert.equal(app.get("gallery-pagination").children.length, firstDay.gallery.length + 1);
+  app.select(1);
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "false");
   app.get("close-dialog").click();
   assert.equal(app.get("day-dialog").open, false);
   assert.equal(app.context.document.body.classList.contains("modal-open"), false);
@@ -127,22 +135,21 @@ test("le gallery mantengono contenuti indipendenti e gestiscono lo stato vuoto",
     days[5].gallery = [];
   } });
   app.card(2).click();
-  app.get("open-gallery").click();
-  assert.equal(app.get("gallery-image").src, "secondo-a.jpg");
-  app.get("next-image").click();
-  assert.equal(app.get("gallery-image").src, "secondo-b.jpg");
-  assert.equal(app.get("gallery-counter").textContent, "2 / 2");
-  app.get("previous-image").click();
-  assert.equal(app.get("gallery-image").src, "secondo-a.jpg");
+  app.select(2);
+  assert.equal(app.photo().image.src, "secondo-a.jpg");
+  app.select(3);
+  assert.equal(app.photo().image.src, "secondo-b.jpg");
+  assert.equal(app.get("gallery-counter").textContent, "Card 3 di 3");
+  app.select(2);
+  assert.equal(app.photo().image.src, "secondo-a.jpg");
   app.get("close-dialog").click();
   app.card(6).click();
-  assert.equal(app.get("open-gallery").disabled, true);
-  app.get("open-gallery").click();
-  assert.equal(app.get("gallery-view").hidden, true);
-  assert.equal(app.get("day-detail").hidden, false);
+  assert.equal(app.get("gallery-pagination").hidden, true);
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "false");
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "false");
   app.get("close-dialog").click();
   app.card(2).click();
-  assert.equal(app.get("open-gallery").disabled, false);
+  assert.equal(app.get("gallery-pagination").hidden, false);
 });
 
 test("una pagina aperta si aggiorna passando la mezzanotte italiana", () => {
@@ -242,17 +249,17 @@ test("audio continuo tra card, gallery e foto mobile; pausa e reset alla chiusur
   await Promise.resolve();
   assert.equal(audio.paused, false);
   audio.currentTime = 15;
-  app.get("open-gallery").click();
-  app.get("next-image").click();
-  const src = app.get("gallery-image").src;
-  app.get("gallery-preview").click();
+  app.select(2);
+  app.select(3);
+  const src = app.photo().image.src;
+  app.photo().preview.click();
   assert.equal(app.get("image-dialog").open, true);
   assert.equal(app.get("full-image").src, src);
   app.get("close-image").click();
   assert.equal(app.get("day-dialog").open, true);
   assert.equal(audio.currentTime, 15);
   assert.equal(audio.paused, false);
-  assert.equal(app.get("gallery-image").src, src);
+  assert.equal(app.photo().image.src, src);
   app.get("toggle-audio").click();
   assert.equal(audio.paused, true);
   app.get("toggle-audio").click();
@@ -307,10 +314,9 @@ test("il giorno 4 apre il video, sospende la musica in play e la riprende alla c
   } });
   app.card(4).click();
   app.card(4).emit("animationend", { animationName: "uncover" });
-  assert.equal(app.get("open-gallery").disabled, true);
+  assert.equal(app.get("gallery-pagination").hidden, true);
   assert.equal(app.get("open-video").hidden, false);
-  app.get("open-gallery").click();
-  assert.equal(app.get("gallery-view").hidden, true);
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "false");
   await Promise.resolve();
   const audio = app.get("day-audio");
   assert.equal(audio.paused, false);
@@ -396,8 +402,8 @@ test("gallery video: navigazione, limiti, reset e musica sospesa fino alla chius
   assert.equal(video.src, undefined);
 });
 
-test("foto e video restano accessibili insieme con videoMode false o assente", () => {
-  for (const mode of [false, undefined]) {
+test("foto e video restano accessibili insieme con qualsiasi videoMode", () => {
+  for (const mode of [true, false, undefined]) {
     const app = setup({ date: "2026-12-24T12:00:00Z", customize: (days) => {
       days[8].videoMode = mode;
       days[8].gallery = [{ src: "foto.jpg" }];
@@ -406,12 +412,12 @@ test("foto e video restano accessibili insieme con videoMode false o assente", (
       days[9].videoGallery = [];
     } });
     app.card(9).click();
-    assert.equal(app.get("open-gallery").disabled, false);
+    assert.equal(app.get("gallery-pagination").hidden, false);
     assert.equal(app.get("open-video").hidden, false);
-    app.get("open-gallery").click();
-    assert.equal(app.get("gallery-view").hidden, false);
-    assert.equal(app.get("gallery-image").src, "foto.jpg");
-    app.get("back-to-day").click();
+    app.select(2);
+    assert.equal(app.get("day-detail").attributes["aria-hidden"], "true");
+    assert.equal(app.photo().image.src, "foto.jpg");
+    app.select(1);
     app.get("open-video").click();
     assert.equal(app.get("video-dialog").open, true);
     assert.equal(app.get("day-video").src, "primo.mp4");
@@ -421,8 +427,8 @@ test("foto e video restano accessibili insieme con videoMode false o assente", (
     assert.equal(app.get("day-video").src, "primo.mp4");
     app.get("close-video").click();
     assert.equal(app.get("day-dialog").open, true);
-    app.get("open-gallery").click();
-    assert.equal(app.get("gallery-view").hidden, false);
+    app.select(2);
+    assert.equal(app.get("day-detail").attributes["aria-hidden"], "true");
     app.get("close-dialog").click();
     app.card(10).click();
     assert.equal(app.get("open-video").hidden, true);
@@ -450,9 +456,8 @@ test("videoGallery vuota prevale sul vecchio videoSrc; un solo video non mostra 
   assert.equal(app.get("video-controls").hidden, true);
   app.get("close-dialog").click();
   app.card(6).click();
-  assert.equal(app.get("open-gallery").disabled, true);
-  app.get("open-gallery").click();
-  assert.equal(app.get("gallery-view").hidden, true);
+  assert.equal(app.get("gallery-pagination").hidden, true);
+  assert.equal(app.get("day-detail").attributes["aria-hidden"], "false");
 });
 
 test("audio mancante o non riproducibile e chiusura durante il caricamento", async () => {
@@ -487,12 +492,12 @@ test("foto iniziale e gallery ingrandibili su mobile e PC senza cambiare la sorp
     assert.equal(app.get("image-dialog").open, true);
     app.get("image-dialog").close();
     assert.equal(app.get("day-dialog").open, true);
-    app.get("open-gallery").click();
-    app.get("gallery-preview").click();
-    assert.equal(app.get("full-image").src, app.get("gallery-image").src);
+    app.select(2);
+    app.photo().preview.click();
+    assert.equal(app.get("full-image").src, app.photo().image.src);
     assert.equal(app.get("image-dialog").open, true);
     app.get("close-image").click();
-    assert.equal(app.get("gallery-view").hidden, false);
+    assert.equal(app.get("day-detail").attributes["aria-hidden"], "true");
   }
 });
 
@@ -568,4 +573,68 @@ test("il dettaglio impila immagine e descrizione quando il testo supera l'altezz
   description.testHeight = 120;
   image.emit("load");
   assert.equal(detail.classList.contains("is-stacked"), false);
+});
+
+
+test("i numeri includono la card iniziale e mantengono caption, selezione e accessibilità", () => {
+  const app = setup({ customize: (days) => {
+    days[0].gallery = [{ src: "seconda.png", caption: "Prima riga\nSeconda riga" }, null, { src: "" }];
+  } });
+  app.card(1).click();
+  const dots = app.get("gallery-pagination").children;
+  assert.equal(dots.length, 2);
+  assert.equal(dots[0].textContent, "1");
+  assert.equal(dots[0].attributes["aria-current"], "true");
+  assert.equal(app.get("day-pages").children[1].attributes.inert, "");
+  app.select(2);
+  assert.equal(app.photo().image.src, "seconda.png");
+  assert.equal(app.photo().panel.children[1].children[0].textContent, "Prima riga\nSeconda riga");
+  assert.equal(dots[1].attributes["aria-current"], "true");
+  assert.equal(dots[0].attributes["aria-current"], undefined);
+  assert.equal(app.get("day-detail").attributes.inert, "");
+  app.get("day-dialog").emit("keydown", { key: "ArrowLeft", preventDefault() {} });
+  assert.equal(app.photo().image.src, app.context.window.ACATONI_DAYS[0].image);
+  assert.equal(dots[0].focused, true);
+  app.select(2);
+  app.get("close-dialog").click();
+  app.card(1).click();
+  assert.equal(app.get("gallery-pagination").children[0].attributes["aria-current"], "true");
+});
+
+test("la gallery attende tutte le immagini prima di aprirsi, anche con fallback fallito", () => {
+  const app = setup({ customize: (days) => { days[0].gallery = [{ src: "seconda.png" }]; } });
+  const first = app.get("detail-image");
+  first.complete = false;
+  app.card(1).click();
+  assert.equal(app.get("day-dialog").open, false);
+  assert.equal(app.card(1).attributes["aria-busy"], "true");
+  const second = app.get("day-pages").children[1].children[0].children[0];
+  second.complete = false;
+  first.complete = true;
+  first.emit("load");
+  assert.equal(app.get("day-dialog").open, false);
+  second.onerror();
+  second.emit("error");
+  assert.equal(app.get("day-dialog").open, false);
+  second.onerror();
+  second.emit("error");
+  assert.equal(app.get("day-dialog").open, true);
+  assert.equal(second.hidden, true);
+  assert.equal(app.card(1).attributes["aria-busy"], undefined);
+});
+
+test("cambiare giornata annulla l'apertura ancora in caricamento", () => {
+  const app = setup({ date: "2026-12-24T12:00:00Z" });
+  const first = app.get("detail-image");
+  first.complete = false;
+  app.card(1).click();
+  assert.equal(app.get("day-dialog").open, false);
+  app.card(4).click();
+  const title = app.get("dialog-title").textContent;
+  assert.equal(app.get("day-dialog").open, true);
+  assert.equal(app.card(1).attributes["aria-busy"], undefined);
+  first.complete = true;
+  first.emit("load");
+  assert.equal(app.get("dialog-title").textContent, title);
+  assert.equal(app.get("day-pages").children.length, 1);
 });

@@ -45,9 +45,11 @@ Le modifiche locali diventano pubbliche solo dopo commit e push sulla branch con
 },
 ```
 
-Le 24 caselle esistono già: non occorre modificare HTML o logica. I testi sono testo semplice (non HTML); `\n` inserisce un a capo nella descrizione. Per cambiare solo il pulsante di un giorno, aggiungi `galleryButton: "Guarda le foto"`. Puoi anche sovrascrivere `cardImage` per una copertina con un percorso diverso.
+Le 24 caselle esistono già: non occorre modificare HTML o logica. I testi sono testo semplice (non HTML); `\n` inserisce un a capo nella descrizione. Puoi anche sovrascrivere `cardImage` per una copertina con un percorso diverso.
 
-Se `gallery` è vuota o non definita, il pulsante **Apri la gallery** è automaticamente disabilitato. Torna disponibile quando aggiungi delle foto, salvo nei giorni con `videoMode: true`, dove resta disabilitato. Le copertine mancanti vengono sostituite da `placeholder.png`.
+La navigazione fotografica usa cerchi numerati in basso: **1** mostra `image` e `description` del giorno, **2** mostra `gallery[0]`, **3** mostra `gallery[1]`, e così via. Non duplicare l'immagine iniziale nell'array. Le didascalie (`caption`) rispettano gli a capo `\n`. Se `gallery` è vuota o non contiene foto valide, i cerchi non compaiono. Il pulsante video resta disponibile accanto ai numeri, su tutte le card.
+
+Prima di aprire una giornata con gallery vengono caricate tutte le sue foto; durante l'attesa compare «Caricamento…» sulla casella. Le card condividono la stessa cella della griglia CSS, quindi la finestra riserva da subito lo spazio della più alta. Entro i limiti dello schermo, il contenuto scorre mentre numeri e pulsante video restano visibili in basso. Puoi cambiare card anche con le frecce della tastiera. Alla riapertura si torna alla card 1. Le copertine mancanti vengono sostituite da `placeholder.png`.
 
 ## Video, orari e snackbar
 
@@ -75,7 +77,7 @@ Per controllare un nuovo video prima di inserirlo nella gallery, installa FFmpeg
 
 Se il file è già un MP4 con video H.264 (`yuv420p`) e audio AAC, lo script lo segnala senza modificarlo. Altrimenti crea `nuovo video-web.mp4` nella **stessa cartella**, verifica il risultato e lascia intatto l'originale. Inserisci il percorso del file `-web.mp4` in `videoGallery`. Se l'output esiste già, lo script si ferma senza sovrascriverlo. I nomi con spazi vanno tra virgolette.
 
-Con `videoMode: false` (o assente), foto e video sono disponibili insieme: la gallery fotografica si disabilita solo se è vuota. Con `videoMode: true`, la gallery fotografica resta disabilitata e il pulsante play compare anche senza video, mostrando l'avviso di contenuti in arrivo. Per cambiare l'immagine del pulsante play, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Il lettore mostra **Precedente**, **Successivo** e il contatore quando ci sono più video. Ogni cambio ferma il filmato precedente e prepara quello scelto dall'inizio; usa i controlli del lettore per avviarlo. Riaprendo la finestra si torna al primo video. Se un file non funziona, puoi comunque passare agli altri.
+Foto e video sono disponibili insieme quando sono presenti i rispettivi contenuti. `videoMode: true` fa comparire il pulsante play anche senza video, mostrando l'avviso di contenuti in arrivo; non nasconde i cerchi se ci sono foto. Per cambiare l'immagine del pulsante play, aggiungi `videoIcon: "./Images/day-04/video-icon.png"`. Il lettore mostra **Precedente**, **Successivo** e il contatore quando ci sono più video. Ogni cambio ferma il filmato precedente e prepara quello scelto dall'inizio; usa i controlli del lettore per avviarlo. Riaprendo la finestra si torna al primo video. Se un file non funziona, puoi comunque passare agli altri.
 
 Il vecchio `videoSrc: "./Videos/biscuit.mp4"` continua a funzionare per un video singolo quando `videoGallery` non è definita. La nuova lista ha precedenza: `videoGallery: []` mostra l'avviso di video in arrivo. Quando un video parte, la musica della giornata si mette in pausa e resta sospesa durante la navigazione; riprende solo chiudendo la finestra video, se era attiva. Chiudendo tutta la sorpresa si fermano entrambi.
 
@@ -94,7 +96,7 @@ Nella finestra della sorpresa, data e titolo occupano tutta la larghezza. Su sch
 - I giorni passati restano aperti anche dopo Natale e negli anni successivi. Per una nuova edizione cambia `year`.
 - Prima della data corretta si vede il pacco chiuso; il giorno 1 mostra sempre la propria copertina, ma non si può aprire in anticipo.
 - Il click anticipato fa tremare la casella e mostra la snackbar. Chi preferisce movimento ridotto vede un contorno al posto della vibrazione.
-- Il click su una casella aperta mostra immagine, titolo, descrizione e pulsante gallery. La gallery è dedicata a quel giorno, con navigazione precedente/successiva e tasti freccia.
+- Il click su una casella aperta mostra titolo, immagine e descrizione. I cerchi numerati in basso permettono di passare direttamente alle altre card del giorno, anche con i tasti freccia.
 - La finestra si chiude con ×, Escape o click sullo sfondo. Il focus torna alla casella; mentre è aperta, la navigazione da tastiera resta nella finestra.
 
 Lo sblocco è una regola dell'interfaccia basata sull'orologio del dispositivo. In un sito statico pubblico i file non sono segreti: chi conosce gli URL o cambia l'orologio può accedere in anticipo. Per uno sblocco protetto servirebbe un backend.
