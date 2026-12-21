@@ -463,7 +463,7 @@ anche questa kavata entrò nella nostra tradizione!\n",
       ], 
     videoGallery: ["./Videos/day-21/VID-20261024-WA0021.mp4"] 
   },
-  22: { title: "La sorpresa del 22 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-22/carousel/01.png", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  22: { title: "La sorpresa del 22 dicembre", description: "Contenuto in arrivo.", openAt: "09:00",image: "./Images/day-22/carousel/01.png", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   23: { title: "La sorpresa del 23 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   25: { title: "La sorpresa del 25 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-25/carousel/01.png", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
