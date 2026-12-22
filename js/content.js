@@ -482,7 +482,7 @@ anche questa kavata entrò nella nostra tradizione!\n",
         src: "./Images/day-22/carousel/02.png",
         alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
         caption: "Un'altra sidequest agne decise di sbloccare\n E fu un ballo sensuale\n\n\
-        Le serate in piazza leo a ballare la bachata perfette per chiudere di lunedì la giornata",
+        Le serate in piazza leo a ballare la bachata\n perfette per chiudere di lunedì la giornata",
       }],
     videoGallery: ["./Videos/day-22/01-web.mp4", "./Videos/day-22/02-web.mp4"]
    },
