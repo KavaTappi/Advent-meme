@@ -476,7 +476,7 @@ anche questa kavata entrò nella nostra tradizione!\n",
     Spiox, Agraria, Patio Gipsy, tutte le abbiamo provate\n ma sempre ci siamo persi in bighellonate\n\n\
     Di tutte le nostre serate una non si può dimenticare\n\
     talmente infinita che solo l'alba ci riuscì a fermare\n\
-    Giornate oramai andate ma sicuramente mai dimenticate :')", openAt: "09:00",image: "./Images/day-22/carousel/01.jpg", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "./Music/day-22/estate.mp3", 
+    Giornate oramai andate ma sicuramente mai dimenticate :')", openAt: "00:00",image: "./Images/day-22/carousel/01.jpg", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "./Music/day-22/estate.mp3", 
     gallery: [
             {
         src: "./Images/day-22/carousel/02.png",
