@@ -24,6 +24,7 @@
   let videoItems = [];
   let snackbarTimer;
   let snackbarSequence = 0;
+  let pendingSnackbarActive = false;
   let snackbarItems = [];
   let audioPausedForVideo = false;
   let lastTimeKey;
@@ -139,6 +140,7 @@
   }
 
   function showSnackbar(message) {
+    if (pendingSnackbarActive) return;
     clearTimeout(snackbarTimer);
     const sequence = ++snackbarSequence;
     const show = () => {
@@ -154,6 +156,53 @@
     if (!snackbarItems.length) snackbarReady.then(() => {
       if (sequence === snackbarSequence && snackbar.classList.contains("is-visible") && snackbarItems.length) renderSnackbar(message);
     });
+  }
+
+  function showPendingSnackbar() {
+    if (pendingSnackbarActive) return;
+    pendingSnackbarActive = true;
+    clearTimeout(snackbarTimer);
+    const sequence = ++snackbarSequence; // Invalida anche un caricamento del JSON delle snackbar casuali.
+    const configuredDuration = Number(config.pendingGifDuration);
+    const duration = Number.isFinite(configuredDuration) && configuredDuration > 0 ? configuredDuration : 5000;
+    snackbar.replaceChildren();
+    const caption = document.createElement("span");
+    caption.className = "snackbar-caption";
+    caption.textContent = config.pendingMessage;
+    snackbar.classList.add("is-visible");
+    let started = false;
+    const startDuration = () => {
+      if (started || sequence !== snackbarSequence) return;
+      started = true;
+      clearTimeout(snackbarTimer);
+      snackbarTimer = setTimeout(() => {
+        if (sequence !== snackbarSequence) return;
+        snackbar.classList.remove("is-visible");
+        snackbar.replaceChildren();
+        pendingSnackbarActive = false;
+      }, duration);
+    };
+    if (!config.pendingGif) {
+      snackbar.append(caption);
+      startDuration();
+      return;
+    }
+    const picture = document.createElement("img");
+    picture.className = "snackbar-image";
+    picture.alt = "";
+    picture.hidden = true;
+    picture.onload = () => {
+      if (started || sequence !== snackbarSequence) return;
+      picture.hidden = false;
+      startDuration();
+    };
+    picture.onerror = startDuration; // La GIF non caricata non impedisce di leggere il messaggio.
+    snackbar.append(picture, caption);
+    // URL distinto per riavviare la GIF solo su un nuovo click accettato.
+    picture.src = `${config.pendingGif}${config.pendingGif.includes("?") ? "&" : "?"}play=${sequence}`;
+    // Una connessione ferma non deve bloccare indefinitamente i click.
+    snackbarTimer = setTimeout(startDuration, 10000);
+    if (picture.complete && picture.naturalWidth) picture.onload();
   }
 
   function renderSnackbar(message) {
@@ -196,18 +245,21 @@
     let unlockedCount = 0;
     days.forEach((day) => {
       const card = grid.querySelector(`[data-day="${day.day}"]`);
+      const pending = rules.isPending(day);
       const unlocked = rules.isUnlocked(day.day, date, config);
       const preOpening = !unlocked && rules.isPreOpening(day.day, date, config);
       if (unlocked) unlockedCount += 1;
       card.classList.toggle("is-unlocked", unlocked);
       card.classList.toggle("is-preopening", preOpening);
-      card.classList.toggle("is-today", key === config.year * 10000 + 1200 + rules.openingDay(day.day, config));
-      if (key !== config.year * 10000 + 1200 + rules.openingDay(day.day, config)) {
+      card.classList.toggle("is-today", !pending && key === config.year * 10000 + 1200 + rules.openingDay(day.day, config));
+      if (pending || key !== config.year * 10000 + 1200 + rules.openingDay(day.day, config)) {
         card.classList.remove("is-ready", "is-revealing");
         card.opening = false;
       }
-      card.setAttribute("aria-label", `${day.label || day.day} dicembre: ${unlocked ? "apri la sorpresa" : "ancora da scoprire"}`);
-      card.querySelector(".card-state").textContent = unlocked ? "Scopri" : `${day.label || day.day} dicembre`;
+      card.setAttribute("aria-label", `${day.label || day.day} dicembre: ${pending ? "contenuto in arrivo" : unlocked ? "apri la sorpresa" : "ancora da scoprire"}`);
+      if (pending) card.removeAttribute("aria-haspopup");
+      else card.setAttribute("aria-haspopup", "dialog");
+      card.querySelector(".card-state").textContent = pending ? "Prossimamente" : unlocked ? "Scopri" : `${day.label || day.day} dicembre`;
       setImage(card.querySelector("img"), rules.cardImage(day, date, config), "");
       if (unlocked && key === config.year * 10000 + 1200 + rules.openingDay(day.day, config)) prepareToday(card, day.day);
     });
@@ -230,7 +282,15 @@
   }
 
   function openDay(day, card, fromReveal = false) {
+    if (pendingSnackbarActive || (fromReveal && activeDay !== day)) return;
     updateCalendar();
+    if (rules.isPending(day)) {
+      cancelPhotoPreparation();
+      activeDay = null;
+      stopAudio();
+      showPendingSnackbar();
+      return;
+    }
     if (!rules.isUnlocked(day.day, now(), config)) {
       shake(card);
       showSnackbar(config.lockedMessage.replaceAll("{day}", String(day.day)));

@@ -61,3 +61,19 @@ test("casella 12–13 apre il 13 alle 09:00 italiane", () => {
   assert.equal(isUnlocked(12, new Date("2026-12-13T08:00:00Z"), merged), true);
   assert.equal(isUnlocked(12, new Date("2026-12-12T12:00:00Z"), merged), false);
 });
+
+
+test("UNDEFINED resta bloccato prima e dopo la data, anche per il primo giorno in sviluppo", () => {
+  for (const title of ["UNDEFINED", " **UNDEFINED** "]) {
+    const pending = { day: 1, title, cardImage: "normale.png" };
+    const settings = { ...config, days: [pending], unlockFirstDayForDevelopment: true, pendingImage: "locker.png" };
+    for (const value of ["2026-11-30T21:00:00Z", "2026-12-01T12:00:00Z", "2027-01-01T12:00:00Z"]) {
+      const date = new Date(value);
+      assert.equal(isUnlocked(1, date, settings), false);
+      assert.equal(isPreOpening(1, date, settings), false);
+      assert.equal(cardImage(pending, date, settings), "locker.png");
+    }
+    pending.title = "Finalmente pronto";
+    assert.equal(isUnlocked(1, new Date("2026-12-01T12:00:00Z"), settings), true);
+  }
+});

@@ -15,6 +15,11 @@ window.ACATONI_CONFIG = {
   // {day} viene sostituito dal numero del giorno.
   lockedMessage: "Non sbirciare! Questa sorpresa si apre il {day} dicembre. 🎁",
   snackbarDuration: 3800,
+  // Giorni con titolo UNDEFINED: restano chiusi anche dopo la data di apertura.
+  pendingImage: "./Images/locker.png",
+  pendingMessage: "Kava si è dimenticato, arriverà prossimamente",
+  pendingGif: "./snackbar/gif-cava.gif", // Carica qui la GIF, oppure cambia il percorso.
+  pendingGifDuration: 5000, // Millisecondi di visibilità e blocco click, dal caricamento della GIF.
 };
 
 /* Le immagini delle caselle seguono automaticamente questa convenzione:
@@ -436,10 +441,10 @@ anche questa kavata entrò nella nostra tradizione!\n",
          videoGallery: ["./Videos/day-16/01.mp4",
     ] }, 
 
-  17: { title: "La sorpresa del 17 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  18: { title: "La sorpresa del 18 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  19: { title: "La sorpresa del 19 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-19/carousel/01.png", imageAlt: "Sorpresa del 19 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  20: { title: "La sorpresa del 20 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-20/carousel/01.png", imageAlt: "Sorpresa del 20 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  17: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  18: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  19: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-19/carousel/01.png", imageAlt: "Sorpresa del 19 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  20: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-20/carousel/01.png", imageAlt: "Sorpresa del 20 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   21: { 
     title: "Il kava ed agne dovrai chiamare se Casa devi cambiare", 
     description: "Quest'anno tanti hanno visto casa cambiare\n ed un sacco di scatole abbiamo dovuto spostare\n\n Michele che finalmente lascia la stanza,\n\
@@ -463,7 +468,24 @@ anche questa kavata entrò nella nostra tradizione!\n",
       ], 
     videoGallery: ["./Videos/day-21/VID-20261024-WA0021.mp4"] 
   },
-  22: { title: "La sorpresa del 22 dicembre", description: "Contenuto in arrivo.", openAt: "09:00",image: "./Images/day-22/carousel/01.png", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  22: { title: "Estate", 
+    description: "Il 2025 è stato un anno speciale\n e sul calendario uno spazio deve trovare\n\n\
+    Nè il caldo infernale nè la pioggia torrenziale ci hanno potuto fermare\n\
+    ed ogni giorno una nuova avventura a pianificare\n\n\
+    Tanti impegni e tante cose da fare ma una non riuscivamo mai a fare, STUDIARE\n\
+    Spiox, Agraria, Patio Gipsy, tutte le abbiamo provate\n ma sempre ci siamo persi in bighellonate\n\n\
+    Di tutte le nostre serate una non si può dimenticare\n\
+    talmente infinita che solo l'alba ci riuscì a fermare\n\
+    Giornate oramai andate ma sicuramente mai dimenticate :')", openAt: "09:00",image: "./Images/day-22/carousel/01.jpg", imageAlt: "Sorpresa del 22 dicembre", audioSrc: "./Music/day-22/estate.mp3", 
+    gallery: [
+            {
+        src: "./Images/day-22/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Un'altra sidequest agne decise di sbloccare\n E fu un ballo sensuale\n\n\
+        Le serate in piazza leo a ballare la bachata perfette per chiudere di lunedì la giornata",
+      }],
+    videoGallery: ["./Videos/day-22/01-web.mp4", "./Videos/day-22/02-web.mp4"]
+   },
   23: { title: "La sorpresa del 23 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   25: { title: "La sorpresa del 25 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-25/carousel/01.png", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: [] },

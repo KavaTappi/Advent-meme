@@ -87,6 +87,10 @@ Ogni click anticipato sceglie casualmente una coppia `filename` e `caption` dall
 
 ## Comportamento del calendario
 
+I giorni con `title: "UNDEFINED"` restano chiusi anche dopo la data prevista (anche `"**UNDEFINED**"` viene riconosciuto). Mostrano `Images/locker.png` e «Prossimamente»; al click compare sempre «Kava si è dimenticato, arriverà prossimamente». Per renderli disponibili basta sostituire il titolo con quello definitivo: tornano a seguire le normali date di sblocco.
+
+La snackbar dedicata si configura in `ACATONI_CONFIG`, all'inizio di `js/content.js`: `pendingImage` è la copertina, `pendingMessage` il testo, `pendingGif` il percorso della GIF e `pendingGifDuration` la durata in **millisecondi**. Il percorso predisposto è `./snackbar/kava-dimenticato.gif`; finché il file manca viene mostrato solo il messaggio. La durata provvisoria è **5000 ms**: impostala alla durata di un ciclo della GIF (ad esempio `3200` per 3,2 secondi). Il conteggio parte quando la GIF è caricata. Nel frattempo i click sulle caselle vengono ignorati, senza riavviare o prolungare l'animazione. Dopo la scadenza, un nuovo click può mostrarla di nuovo. Se il caricamento non risponde per 10 secondi, si procede con il solo testo per evitare un blocco permanente.
+
 Nella finestra della sorpresa, data e titolo occupano tutta la larghezza. Su schermi larghi immagine e descrizione stanno affiancate quando le loro altezze sono simili; se la descrizione supera sensibilmente l'altezza della foto, l'immagine va a tutta larghezza e il testo compare sotto. Il layout si aggiorna al caricamento dell'immagine e quando cambia la larghezza della finestra. Su telefono resta a colonna singola.
 
 **Sblocco temporaneo per lo sviluppo:** `unlockFirstDayForDevelopment: true` in `js/content.js` rende subito accessibili la card del 1° dicembre e la sua gallery, anche su GitHub Pages dopo la pubblicazione. Le altre caselle rispettano le date. Imposta il valore a `false` per ripristinare lo sblocco normale del primo giorno. Le regole qui sotto descrivono il comportamento senza questa eccezione.

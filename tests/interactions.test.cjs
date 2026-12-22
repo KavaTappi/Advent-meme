@@ -55,6 +55,20 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
   const get = (id) => { const element = elements[id] ||= new Element(); element.id = id; return element; };
   let clock = new Date(date);
   let tick;
+  let timerNow = 0;
+  let timerId = 0;
+  const timers = new Map();
+  const elapse = (milliseconds) => {
+    const target = timerNow + milliseconds;
+    while (true) {
+      const next = [...timers.entries()].filter(([, timer]) => timer.at <= target).sort((a, b) => a[1].at - b[1].at)[0];
+      if (!next) break;
+      timerNow = next[1].at;
+      timers.delete(next[0]);
+      next[1].callback();
+    }
+    timerNow = target;
+  };
   class Clock extends Date { constructor(...args) { super(...(args.length ? args : [clock])); } }
   const context = {
     window: {
@@ -72,7 +86,8 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
       fs.readFileSync(path.join(__dirname, "..", "snackbar", "snackbars.json"), "utf8")
     )) }),
     setInterval: (callback) => { tick = callback; },
-    setTimeout: () => 1, clearTimeout() {},
+    setTimeout: (callback, delay) => { timers.set(++timerId, { callback, at: timerNow + delay }); return timerId; },
+    clearTimeout: (id) => timers.delete(id),
   };
   vm.createContext(context);
   const run = (file) => vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "js", file), "utf8"), context);
@@ -80,7 +95,7 @@ function setup({ date = "2026-11-30T12:00:00Z", hostname = "127.0.0.1", search =
   run("calendar.js");
   if (customize) customize(context.window.ACATONI_DAYS);
   run("app.js");
-  return { get, context,
+  return { get, context, elapse,
     select: (number) => get("gallery-pagination").children[number - 1].click(),
     photo: () => {
       const panel = get("day-pages").children.find((item) => item.classList.contains("is-active"));
@@ -637,4 +652,72 @@ test("cambiare giornata annulla l'apertura ancora in caricamento", () => {
   first.emit("load");
   assert.equal(app.get("dialog-title").textContent, title);
   assert.equal(app.get("day-pages").children.length, 1);
+});
+
+
+test("UNDEFINED mostra sempre locker e snackbar dedicata, senza aprire audio o finestre", async () => {
+  const app = setup({ date: "2026-12-17T12:00:00Z" });
+  const card = app.card(17);
+  assert.equal(card.querySelector("img").src, "./Images/locker.png");
+  assert.equal(card.querySelector(".card-state").textContent, "Prossimamente");
+  assert.equal(card.classList.contains("is-ready"), false);
+  assert.equal(card.classList.contains("is-unlocked"), false);
+  assert.equal(app.get("replay-reveal").hidden, true);
+  card.click();
+  const snackbar = app.get("snackbar");
+  const picture = snackbar.children[0];
+  assert.match(picture.src, /kava-dimenticato\.gif\?play=/);
+  assert.equal(snackbar.children[1].textContent, "Kava si è dimenticato, arriverà prossimamente");
+  assert.equal(app.get("day-dialog").open, false);
+  assert.equal(app.get("day-audio").paused, true);
+  assert.equal(card.classList.contains("is-revealing"), false);
+  await new Promise(setImmediate); // Il JSON casuale non deve sostituire la snackbar dedicata.
+  assert.equal(snackbar.children[0], picture);
+  picture.onerror(); // La GIF non è ancora stata caricata nel progetto.
+  assert.equal(picture.hidden, true);
+  app.elapse(5000);
+  assert.equal(snackbar.classList.contains("is-visible"), false);
+});
+
+test("i click durante la GIF sono scartati e non ne prolungano la durata", () => {
+  const app = setup({ date: "2026-12-22T12:00:00Z" });
+  app.context.window.ACATONI_CONFIG.pendingGifDuration = 2400;
+  app.card(17).click();
+  const snackbar = app.get("snackbar");
+  const picture = snackbar.children[0];
+  app.elapse(1000); // Attesa del caricamento: non consuma la durata dell'animazione.
+  picture.onload();
+  assert.equal(picture.hidden, false);
+  app.elapse(2399);
+  app.card(18).click();
+  app.card(25).click();
+  app.card(1).click();
+  assert.equal(snackbar.children[0], picture);
+  assert.equal(app.get("day-dialog").open, false);
+  app.elapse(1);
+  assert.equal(snackbar.classList.contains("is-visible"), false);
+  app.card(18).click();
+  const next = snackbar.children[0];
+  assert.notEqual(next, picture);
+  assert.notEqual(next.src, picture.src);
+  picture.onload(); // Eventi vecchi non riavviano il timer.
+  next.onerror();
+  app.elapse(2400);
+  app.card(1).click();
+  assert.equal(app.get("day-dialog").open, true);
+});
+
+test("la GIF non rispondente non blocca il calendario e la snackbar casuale non sovrascrive quella dedicata", async () => {
+  const app = setup({ date: "2026-12-22T12:00:00Z" });
+  app.card(25).click(); // JSON ancora in caricamento.
+  app.card(17).click();
+  const picture = app.get("snackbar").children[0];
+  await new Promise(setImmediate);
+  assert.equal(app.get("snackbar").children[0], picture);
+  app.elapse(15000); // Timeout caricamento (10 s) + durata provvisoria (5 s).
+  assert.equal(app.get("snackbar").classList.contains("is-visible"), false);
+  picture.onload();
+  assert.equal(picture.hidden, true);
+  app.card(1).click();
+  assert.equal(app.get("day-dialog").open, true);
 });

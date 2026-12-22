@@ -33,7 +33,13 @@
 
   function openingKey(day, config) { return config.year * 10000 + 1200 + openingDay(day, config); }
 
+  function isPending(day) {
+    return typeof day?.title === "string"
+      && day.title.trim().replace(/^\*+|\*+$/g, "").trim().toUpperCase() === "UNDEFINED";
+  }
+
   function isPreOpening(day, date, config) {
+    if (isPending(config.days?.find((item) => item.day === day))) return false;
     if (isUnlocked(day, date, config)) return false;
     const opening = openingMinutes(day, config);
     const key = dateKey(date, config.timeZone);
@@ -46,6 +52,7 @@
   }
 
   function isUnlocked(day, date, config) {
+    if (isPending(config.days?.find((item) => item.day === day))) return false;
     if (day === 1 && config.unlockFirstDayForDevelopment === true) return true;
     const key = dateKey(date, config.timeZone);
     const opening = openingKey(day, config);
@@ -53,12 +60,13 @@
   }
 
   function cardImage(day, date, config) {
+    if (isPending(day)) return config.pendingImage || "./Images/locker.png";
     return day.day === 1 || isUnlocked(day.day, date, config)
       ? day.cardImage
       : day.lockedImage || config.lockedImage;
   }
 
-  const rules = { dateKey, localHour, localMinutes, openingDay, isPreOpening, isUnlocked, cardImage };
+  const rules = { dateKey, localHour, localMinutes, openingDay, isPending, isPreOpening, isUnlocked, cardImage };
   if (typeof module !== "undefined" && module.exports) module.exports = rules;
   else root.AcatoniCalendar = rules;
 })(typeof window !== "undefined" ? window : globalThis);
