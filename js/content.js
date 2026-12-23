@@ -486,7 +486,18 @@ anche questa kavata entrò nella nostra tradizione!\n",
       }],
     videoGallery: ["./Videos/day-22/01-web.mp4", "./Videos/day-22/02-web.mp4"]
    },
-  23: { title: "Se vuoi sgrassare Da aloha devi andare", openAt: "14:00", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  23: { title: "Se vuoi sgrassare Da aloha devi andare", 
+    openAt: "15:00", 
+    description: "Ci sono due piatti che non possiamo dimenticare:\n\
+il Guzzo per godere, il gelatino d’Aloha per sgrassare!\n\n\
+Dopo una giornata infinita,\n\
+quanto era buona quella granita!\n\
+Sopravvalutata? Forse, ma va ammesso:\n\
+un posto nei ricordi se l’è preso lo stesso.\n\n\
+Il Guzzo, per il trio, è sempre stato tradizione,\n\
+ma Agnese l’ha preso da sola, rompendo la convenzione!\n\n\
+Però è così buono, con quel gusto sopraffino,\n\
+che caderci in tentazione è quasi un destino!\n", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "./Music/day-23/cono-gelato.mp3", gallery: [], videoGallery: [] },
   24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   25: { title: "La sorpresa del 25 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-25/carousel/01.png", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
 };
