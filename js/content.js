@@ -486,7 +486,7 @@ anche questa kavata entrò nella nostra tradizione!\n",
       }],
     videoGallery: ["./Videos/day-22/01-web.mp4", "./Videos/day-22/02-web.mp4"]
    },
-  23: { title: "La sorpresa del 23 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  23: { title: "Se vuoi sgrassare Da aloha devi andare", openAt: "14:00", description: "Contenuto in arrivo.", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   25: { title: "La sorpresa del 25 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-25/carousel/01.png", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
 };
