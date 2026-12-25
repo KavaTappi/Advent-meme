@@ -2,6 +2,8 @@
 window.ACATONI_CONFIG = {
   year: 2026,
   timeZone: "Europe/Rome",
+  // Recupero straordinario: queste caselle si aprono insieme a quella di Natale, solo nel 2026.
+  catchUpOpening: { year: 2026, day: 25, days: [19, 20, 14] },
   // Sblocco temporaneo della prima card, anche su GitHub Pages. Imposta false a sviluppo finito.
   unlockFirstDayForDevelopment: true,
   title: "Er monnezzari",
@@ -443,8 +445,43 @@ anche questa kavata entrò nella nostra tradizione!\n",
 
   17: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
   18: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  19: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-19/carousel/01.png", imageAlt: "Sorpresa del 19 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  20: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-20/carousel/01.png", imageAlt: "Sorpresa del 20 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  19: { title: "Se a colpo sicuro vuoi andare un beauty non devi regalare",
+     description: "Un’altra acatona si è laureata,\n e come da tradizione, grande festeggiata!\n\n\
+Il locale era davvero carino,\n\
+anche se il buffet era più che altro uno spuntino!\n\n\
+Alessia il nostro regalo ha disdegnato,\n\
+e il nostro buon gusto non ha apprezzato!\n\n\
+Vittoria, invece, assai passionale,\n\
+ha dato alla serata un tocco particolare!\n\n\
+Tra brindisi, risate e puro divertimento,\n\
+ci siamo goduti ogni singolo momento!", 
+     image: "./Images/day-19/carousel/01.png", 
+     imageAlt: "Sorpresa del 19 dicembre", 
+     audioSrc: "./Music/day-19/mio-paese.mp3", gallery: [],
+      videoGallery: [] 
+    },
+  20: { title: "Di paura e di Sghei mai avuti", openAt: "09:00", 
+    description: "Viaggio difficile da organizzare,\n\
+    perchè di mattina ci dovettimo svegliare.\n\n\
+    Tutti in ritardo, pure prendere il caffè poteva essere un azzardo.\n\
+    tra bancarelle sovrapprezzate, ed acrobazie spericolate\n\
+    abbiamo deciso di fare una delle nostre camminate.\n\n\
+    Tanti scalini abbiamo percorso\n\
+    ma il tramonto ha tolto ogni rimorso\n\n\
+    Dopo un ultima passeggiata cena sgravata da agne\n per chiudere la giornata.", 
+    image: "./Images/day-20/01.png", imageAlt: "Sorpresa del 24 dicembre", 
+    audioSrc: "./Music/day-20/wham.mp3", 
+    gallery: [
+        {
+        src: "./Images/day-20/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Sara premium sbloccata\n\
+        dai capelli che merita una sfilata\n\n\
+        Dalla spilla elegante, tira fuori un fascino strabiliante",
+      }
+    ], 
+    videoGallery: [] },
+  
   21: { 
     title: "Il kava ed agne dovrai chiamare se Casa devi cambiare", 
     description: "Quest'anno tanti hanno visto casa cambiare\n ed un sacco di scatole abbiamo dovuto spostare\n\n Michele che finalmente lascia la stanza,\n\
@@ -497,9 +534,40 @@ un posto nei ricordi se l’è preso lo stesso.\n\n\
 Il Guzzo, per il trio, è sempre stato tradizione,\n\
 ma Agnese l’ha preso da sola, rompendo la convenzione!\n\n\
 Però è così buono, con quel gusto sopraffino,\n\
-che caderci in tentazione è quasi un destino!\n", image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre", audioSrc: "./Music/day-23/cono-gelato.mp3", gallery: [], videoGallery: [] },
-  24: { title: "La sorpresa del 24 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-24/carousel/01.png", imageAlt: "Sorpresa del 24 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  25: { title: "La sorpresa del 25 dicembre", description: "Contenuto in arrivo.", image: "./Images/day-25/carousel/01.png", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+che caderci in tentazione è quasi un destino!\n",
+ image: "./Images/day-23/carousel/01.png", imageAlt: "Sorpresa del 23 dicembre",
+ audioSrc: "./Music/day-23/cono-gelato.mp3", 
+    gallery: [], 
+videoGallery: [
+
+
+] 
+},
+  24: { title: "Last Christmas", openAt: "09:00", 
+    description: "Che gruppo è senza cenone?\n è arrivato il momento scherzone.\n\n\
+        Volevamo cucinare ma come sempre siamo finiti ad ordinare\n\
+        Regali improbabili sono stati fatti,\n ma per uno ridettimo come dei matti\n\n\
+        Sara dalle risate si è contorta\n\
+        finchè il kava non rischiò di uscire dalla porta!\n\
+        Dopo un piccolo broncio iniziale, con un abbraccio si fece perdonare (forse)", 
+        image: "./Images/day-24/carousel/01.png", 
+        imageAlt: "Sorpresa del 24 dicembre",
+     audioSrc: "./Music/day-24/Strappati.mp3", 
+    gallery: [
+        {
+        src: "./Images/day-24/carousel/02.png",
+        alt: "Una ciotola di gnocchi con il cappello di Babbo Natale",
+        caption: "Un opera da ammirare, nata da una collaborazione magistrale\n\
+        Michele la mente che rese questo lavoro veramente divertente!",
+      }
+    ], 
+    videoGallery: ["./Videos/day-24/01.mp4" , "./Videos/day-24/02.mp4","./Videos/day-24/03.mp4","./Videos/day-24/04.mp4"] },
+  25: { title: "The End (for now)",
+     description: "Se ti tocca questa casella scartare\n vuol dire che il natale ha fatto in fretta ad arrivare\n\n\
+     Tutti voi siete da ringraziare, per aver creato un anno veramente speciale\n\
+     anche se qualche tonta ha scelto Roma per svernare\n deve sapere che a milano ci sarà sempre qualcuno che la vorrà ospitare\n\n\
+     Grazie mille ragazzi, pronti per un 2027 da pazzi!!", 
+     image: "./Images/day-25/carousel/01.jpg", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: ['./Videos/end.mp4'] },
 };
 
 

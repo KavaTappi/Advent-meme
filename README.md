@@ -96,6 +96,7 @@ Nella finestra della sorpresa, data e titolo occupano tutta la larghezza. Su sch
 **Sblocco temporaneo per lo sviluppo:** `unlockFirstDayForDevelopment: true` in `js/content.js` rende subito accessibili la card del 1° dicembre e la sua gallery, anche su GitHub Pages dopo la pubblicazione. Le altre caselle rispettano le date. Imposta il valore a `false` per ripristinare lo sblocco normale del primo giorno. Le regole qui sotto descrivono il comportamento senza questa eccezione.
 
 - Edizione iniziale: **dicembre 2026**, fuso **Europe/Rome**, modificabili nella configurazione.
+- **Recupero straordinario 2026:** in `js/content.js`, `catchUpOpening: { year: 2026, day: 25, days: [19, 20, 14] }` sposta le caselle elencate al 25 dicembre, a mezzanotte italiana, con l'animazione di apertura. Dopo Natale restano accessibili normalmente. Cambiando `year` nella configurazione per una nuova edizione, il recupero del 2026 viene ignorato. Per aggiungere una casella basta inserire il suo numero nell'array `days`; per disattivare il recupero usa `days: []`. I contenuti `UNDEFINED` restano bloccati.
 - Ogni giorno si sblocca a mezzanotte italiana; il controllo si aggiorna anche lasciando aperta la pagina.
 - I giorni passati restano aperti anche dopo Natale e negli anni successivi. Per una nuova edizione cambia `year`.
 - Prima della data corretta si vede il pacco chiuso; il giorno 1 mostra sempre la propria copertina, ma non si può aprire in anticipo.

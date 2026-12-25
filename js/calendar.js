@@ -20,7 +20,13 @@
 
   function localHour(date, timeZone) { return Math.floor(localMinutes(date, timeZone) / 60); }
 
+  function isCatchUpDay(day, config) {
+    const catchUp = config.catchUpOpening;
+    return catchUp?.year === config.year && Array.isArray(catchUp?.days) && catchUp.days.includes(day);
+  }
+
   function openingMinutes(day, config) {
+    if (isCatchUpDay(day, config)) return 0;
     const value = config.days?.find((item) => item.day === day)?.openAt || "00:00";
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return 0;
     const [hour, minute] = value.split(":").map(Number);
@@ -28,6 +34,7 @@
   }
 
   function openingDay(day, config) {
+    if (isCatchUpDay(day, config)) return config.catchUpOpening.day;
     return config.days?.find((item) => item.day === day)?.unlockDay || day;
   }
 
@@ -66,7 +73,7 @@
       : day.lockedImage || config.lockedImage;
   }
 
-  const rules = { dateKey, localHour, localMinutes, openingDay, isPending, isPreOpening, isUnlocked, cardImage };
+  const rules = { dateKey, localHour, localMinutes, openingDay, isCatchUpDay, isPending, isPreOpening, isUnlocked, cardImage };
   if (typeof module !== "undefined" && module.exports) module.exports = rules;
   else root.AcatoniCalendar = rules;
 })(typeof window !== "undefined" ? window : globalThis);

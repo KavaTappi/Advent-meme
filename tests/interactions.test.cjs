@@ -551,6 +551,29 @@ test("il replay ripristina il pacco illuminato fino al click senza azzerare la m
   assert.equal(reduced.get("day-dialog").open, true);
 });
 
+test("a Natale anche le caselle recuperate hanno l'animazione, il replay resta sul 25", () => {
+  const storage = new Map([["acatoni:reveal:/:2026:14", "1"]]);
+  const options = { date: "2026-12-25T12:00:00Z", storage };
+  const app = setup(options);
+  for (const day of [14, 19, 20, 25]) {
+    const card = app.card(day);
+    assert.equal(card.classList.contains("is-unlocked"), true);
+    assert.equal(card.classList.contains("is-today"), true);
+    assert.equal(card.classList.contains("is-ready"), true);
+  }
+  assert.equal(app.card(24).classList.contains("is-ready"), false);
+  assert.equal(app.get("replay-reveal").dataset.day, "25");
+  app.card(14).click();
+  assert.equal(app.card(14).classList.contains("is-revealing"), true);
+  app.card(14).emit("animationend", { animationName: "uncover" });
+  assert.equal(app.get("day-dialog").open, true);
+  assert.equal(app.get("detail-date").textContent, "14 dicembre");
+  assert.equal(setup(options).card(14).classList.contains("is-ready"), false);
+  app.advance("2026-12-26T12:00:00Z");
+  assert.equal(app.card(19).classList.contains("is-ready"), false);
+  assert.equal(app.card(19).classList.contains("is-unlocked"), true);
+});
+
 test("12–13 è un'unica casella larga, apre alle 09 del 13 e il 25 rimane presente", () => {
   const app = setup({ date: "2026-12-13T07:59:59Z" });
   assert.equal(app.get("calendar-grid").children.length, 24);
@@ -666,7 +689,7 @@ test("UNDEFINED mostra sempre locker e snackbar dedicata, senza aprire audio o f
   card.click();
   const snackbar = app.get("snackbar");
   const picture = snackbar.children[0];
-  assert.match(picture.src, /kava-dimenticato\.gif\?play=/);
+  assert.equal(picture.src.startsWith(`${app.context.window.ACATONI_CONFIG.pendingGif}?play=`), true);
   assert.equal(snackbar.children[1].textContent, "Kava si è dimenticato, arriverà prossimamente");
   assert.equal(app.get("day-dialog").open, false);
   assert.equal(app.get("day-audio").paused, true);

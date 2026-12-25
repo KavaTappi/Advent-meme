@@ -64,7 +64,8 @@
   }
 
   function revealKey(day) {
-    return `acatoni:reveal:${location.pathname}:${parsedPreview ? "preview:" : ""}${config.year}:${day}`;
+    const catchUp = rules.isCatchUpDay(day, config) ? `:catch-up:${rules.openingDay(day, config)}` : "";
+    return `acatoni:reveal:${location.pathname}:${parsedPreview ? "preview:" : ""}${config.year}:${day}${catchUp}`;
   }
 
   function prepareToday(card, day) {
@@ -238,8 +239,10 @@
     const timeKey = key * 1440 + rules.localMinutes(date, config.timeZone);
     if (timeKey === lastTimeKey) return;
     lastTimeKey = timeKey;
-    const today = days.find((day) => key === config.year * 10000 + 1200 + rules.openingDay(day.day, config));
-    const replayDay = today && rules.isUnlocked(today.day, date, config) ? today : null;
+    const today = days.filter((day) => key === config.year * 10000 + 1200 + rules.openingDay(day.day, config)
+      && rules.isUnlocked(day.day, date, config));
+    // Il replay continua a indicare la casella ordinaria del giorno, anche durante un recupero.
+    const replayDay = today.find((day) => !rules.isCatchUpDay(day.day, config)) || today[0];
     byId("replay-reveal").hidden = !replayDay;
     byId("replay-reveal").dataset.day = replayDay ? String(replayDay.day) : "";
     let unlockedCount = 0;
@@ -293,7 +296,7 @@
     }
     if (!rules.isUnlocked(day.day, now(), config)) {
       shake(card);
-      showSnackbar(config.lockedMessage.replaceAll("{day}", String(day.day)));
+      showSnackbar(config.lockedMessage.replaceAll("{day}", String(rules.openingDay(day.day, config))));
       return;
     }
     if (card.opening) return;

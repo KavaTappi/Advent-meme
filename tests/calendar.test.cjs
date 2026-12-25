@@ -43,6 +43,24 @@ test("il 24 dicembre si sblocca solo alla propria data", () => {
   assert.equal(isUnlocked(24, new Date("2026-12-23T23:00:00Z"), config), true);
 });
 
+test("il recupero di Natale sposta solo i giorni indicati ed esclusivamente nell'anno previsto", () => {
+  const catchUpOpening = { year: 2026, day: 25, days: [19, 20, 14] };
+  const settings = { ...config, catchUpOpening, days: [{ day: 20, openAt: "09:00" }] };
+  for (const day of catchUpOpening.days) {
+    assert.equal(isUnlocked(day, new Date("2026-12-24T22:59:59Z"), settings), false);
+    assert.equal(isPreOpening(day, new Date("2026-12-24T20:00:00Z"), settings), true);
+    assert.equal(isUnlocked(day, new Date("2026-12-24T23:00:00Z"), settings), true);
+    assert.equal(isUnlocked(day, new Date("2026-12-26T12:00:00Z"), settings), true);
+  }
+  assert.equal(isUnlocked(15, new Date("2026-12-24T12:00:00Z"), settings), true);
+  assert.equal(isUnlocked(25, new Date("2026-12-24T23:00:00Z"), settings), true);
+  assert.equal(isUnlocked(20, new Date("2027-12-20T07:59:59Z"), { ...settings, year: 2027 }), false);
+  assert.equal(isUnlocked(20, new Date("2027-12-20T08:00:00Z"), { ...settings, year: 2027 }), true);
+  assert.equal(isUnlocked(19, new Date("2026-12-25T12:00:00Z"), {
+    ...settings, days: [{ day: 19, title: "UNDEFINED" }],
+  }), false);
+});
+
 test("il primo giorno mostra la sua icona anche quando è bloccato", () => {
   const before = new Date("2026-11-20T12:00:00Z");
   assert.equal(cardImage({ day: 1, cardImage: "day-01.png" }, before, config), "day-01.png");
