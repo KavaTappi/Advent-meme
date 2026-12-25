@@ -3,7 +3,7 @@ window.ACATONI_CONFIG = {
   year: 2026,
   timeZone: "Europe/Rome",
   // Recupero straordinario: queste caselle si aprono insieme a quella di Natale, solo nel 2026.
-  catchUpOpening: { year: 2026, day: 25, days: [19, 20, 14] },
+  catchUpOpening: { year: 2026, day: 25, days: [19, 20, 24] },
   // Sblocco temporaneo della prima card, anche su GitHub Pages. Imposta false a sviluppo finito.
   unlockFirstDayForDevelopment: true,
   title: "Er monnezzari",
