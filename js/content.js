@@ -3,7 +3,7 @@ window.ACATONI_CONFIG = {
   year: 2026,
   timeZone: "Europe/Rome",
   // Recupero straordinario: queste caselle si aprono insieme a quella di Natale, solo nel 2026.
-  catchUpOpening: { year: 2026, day: 25, days: [19, 20, 24] },
+  catchUpOpening: { year: 2026, day: 26, days: [17, 18 ] },
   // Sblocco temporaneo della prima card, anche su GitHub Pages. Imposta false a sviluppo finito.
   unlockFirstDayForDevelopment: true,
   title: "Er monnezzari",
@@ -443,8 +443,34 @@ anche questa kavata entrò nella nostra tradizione!\n",
          videoGallery: ["./Videos/day-16/01.mp4",
     ] }, 
 
-  17: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-17/carousel/01.png", imageAlt: "Sorpresa del 17 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
-  18: { title: "UNDEFINED", description: "Contenuto in arrivo.", image: "./Images/day-18/carousel/01.png", imageAlt: "Sorpresa del 18 dicembre", audioSrc: "", gallery: [], videoGallery: [] },
+  17: { title: "Comparse", 
+    description: "I protagonisti di una storia sicurmante son importanti\n\
+    ma le nostre avventure hanno avuto anche tante aggiunte brillanti\n\n\
+    Dalla mitica Lara ad agnese tanto cara\n\
+    al grande lollo che elettronica lo portò al tracollo\n\
+    Ci ricordiamo di giangui il gran coinquilino\n\
+    che ci permise di rendere la casa un gran casino.\n\n\
+    La quota oreste, sempre presente per rallegrar le feste\n\
+    e le foto a Maratea,\n mentre noi a milano stavamo a vivere la nostra Odissea\n\n\
+    Troppe storie da raccontare e quindi di questo carosello vi dovete accontentare", 
+    image: "./Images/day-17/carousel/01.png", 
+    imageAlt: "Sorpresa del 17 dicembre", 
+    audioSrc: "./Music/day-17/OneDay.mp3",
+    gallery: [], 
+    videoGallery: ["./Videos/day-17/01-web.mp4" , "./Videos/day-17/02-web.mp4" , "./Videos/day-17/03.mp4"] 
+  },
+
+  18: { title: "Se qualcosa ti fa male, la risposta è Babbo natale",
+     description: "Il posto che kava ha amato frequentare\n Finchè la qualità non ha deciso di abbassare.\n\n\
+     A fine giornata, sempre posto c'era per una pizza appena sfornata\n\
+     anche se difficile da digerire\n troppo vicina era per non favorire\n\n\
+     Nella stanza rimangono ancora le carcasse della sua gosinanza\n\n (gosino in parmigiano vuol dire maiale)",
+      image: "./Images/day-18/carousel/01.png", 
+      imageAlt: "Sorpresa del 18 dicembre", 
+      audioSrc: "./Music/day-18/pizza.mp3", 
+      gallery: [],
+       videoGallery: ["./Videos/day-18/01-web.mp4"] 
+    },
   19: { title: "Se a colpo sicuro vuoi andare un beauty non devi regalare",
      description: "Un’altra acatona si è laureata,\n e come da tradizione, grande festeggiata!\n\n\
 Il locale era davvero carino,\n\
@@ -561,13 +587,13 @@ videoGallery: [
         Michele la mente che rese questo lavoro veramente divertente!",
       }
     ], 
-    videoGallery: ["./Videos/day-24/01.mp4" , "./Videos/day-24/02.mp4","./Videos/day-24/03.mp4","./Videos/day-24/04.mp4"] },
+    videoGallery: ["./Videos/day-24/01.mp4" , "./Videos/day-24/02.mp4","./Videos/day-24/03.mp4","./Videos/day-24/04.mp4","./Videos/day-24/05-web.mp4"] },
   25: { title: "The End (for now)",
      description: "Se ti tocca questa casella scartare\n vuol dire che il natale ha fatto in fretta ad arrivare\n\n\
-     Tutti voi siete da ringraziare, per aver creato un anno veramente speciale\n\
-     anche se qualche tonta ha scelto Roma per svernare\n deve sapere che a milano ci sarà sempre qualcuno che la vorrà ospitare\n\n\
+     Tutti voi siete da ringraziare,\n per aver creato un anno veramente speciale\n\
+     anche se qualche tonta ha scelto Roma per svernare\n anche se sà milano avrà sempre dove stare\n\n\
      Grazie mille ragazzi, pronti per un 2027 da pazzi!!", 
-     image: "./Images/day-25/carousel/01.jpg", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: ['./Videos/end.mp4'] },
+     image: "./Images/day-25/carousel/01.jpg", imageAlt: "Sorpresa del 25 dicembre", audioSrc: "", gallery: [], videoGallery: ['./Videos/end.mp4' ,'./Videos/end2-web.mp4' ] },
 };
 
 
